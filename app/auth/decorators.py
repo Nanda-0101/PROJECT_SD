@@ -5,6 +5,8 @@ from functools import wraps
 from flask import jsonify, session
 
 
+# #fungsi untuk melindungi semua endpoint Riwayat agar hanya pengguna yang sudah masuk yang bisa memuat atau menghapus data
+# Bila sesi habis, riwayat.js menerima kode 401 dan menampilkan pesan Silakan masuk terlebih dahulu di Kotak Pesan Galat
 def api_login_required(view):
     """Tolak request tanpa sesi login dengan respons JSON 401.
 

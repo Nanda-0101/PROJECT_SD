@@ -1,11 +1,36 @@
 <!-- Footer bersama. Diisi otomatis oleh js/layout.js ke #site-footer -->
 <footer class="site-footer">
   <div class="site-footer__content">
-    <h2 class="site-footer__title">Sakit-Learn</h2>
-    <p class="site-footer__text">
-      Sakit-Learn membantu Anda memahami status berat badan secara cepat dan akurat
-      melalui pendekatan ensemble model LightGBM + MLP untuk klasifikasi BMI.
-    </p>
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <h2 class="site-footer__title">Sakit-Learn</h2>
+        <p class="site-footer__text">
+          Sakit-Learn membantu Anda memahami status berat badan secara cepat dan akurat
+          melalui pendekatan ensemble model LightGBM + MLP.
+        </p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Navigasi footer">
+        <h3>Jelajahi</h3>
+        <ul>
+          <li><a href="{{ url_for('main.beranda') }}">Beranda</a></li>
+          <li><a href="{{ url_for('main.klasifikasi') }}">Klasifikasi</a></li>
+          <li><a href="{{ url_for('main.riwayat') }}">Riwayat</a></li>
+          <li><a href="{{ url_for('main.tentang') }}">Tentang</a></li>
+          {% if not current_user %}
+          <li><a href="{{ url_for('main.daftar') }}">Buat akun</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+
+      <div class="site-footer__note">
+        <h3>Perlu diingat</h3>
+        <p>
+          Hasil bersifat indikatif dan bukan pengganti diagnosis medis.
+          Konsultasikan dengan tenaga kesehatan untuk penilaian yang tepat.
+        </p>
+      </div>
+    </div>
 
     <div class="site-footer__copyright" aria-label="Hak cipta">
       © 2026 Sakit-Learn. All Rights Reserved

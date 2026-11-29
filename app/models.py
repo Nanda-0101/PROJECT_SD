@@ -31,6 +31,8 @@ class User(db.Model):
         return f"<User {self.username}>"
 
 
+# #fungsi untuk menyimpan empat nama kategori hasil (Underweight, Normal weight, Overweight, Obese)
+# Namanya tampil di Badge, Chip Filter, dan kartu Kategori Terbanyak pada halaman Riwayat
 class Category(db.Model):
     __tablename__ = "categories"
 
@@ -45,6 +47,8 @@ class Category(db.Model):
         return f"<Category {self.nama_kategori}>"
 
 
+# #fungsi untuk menyimpan satu riwayat klasifikasi milik pengguna
+# Setiap baris di Tabel dan Kartu Riwayat berasal dari satu data di tabel ini, termasuk tanggal dan empat belas jawaban
 class Prediction(db.Model):
     __tablename__ = "predictions"
 
@@ -77,6 +81,8 @@ class Prediction(db.Model):
         return f"<Prediction {self.id_prediction} cat={self.id_category}>"
 
 
+# #fungsi untuk menyimpan peluang tiap kategori pada satu klasifikasi
+# Nilai kategori terpilih menjadi Batang Keyakinan, dan keempat nilainya tampil di Modal Detail
 class PredictionProbability(db.Model):
     __tablename__ = "prediction_probabilities"
 
@@ -100,6 +106,8 @@ class PredictionProbability(db.Model):
         return f"<Prob pred={self.id_prediction} cat={self.id_category} val={self.probability}>"
 
 
+# #fungsi untuk menyimpan penilaian pengguna apakah hasil klasifikasi akurat
+# Penilaian ini tampil sebagai keterangan di Modal Detail
 class Feedback(db.Model):
     __tablename__ = "feedback"
 
