@@ -91,7 +91,7 @@ def _extract_per_model_proba(model, frame):
 
     # Fallback: bukan VotingClassifier → hanya ensemble
     if voter is None:
-        p_ens = model.predict_proba(frame.values)
+        p_ens = model.predict_proba(frame)
         return None, None, p_ens
 
     try:
@@ -100,6 +100,12 @@ def _extract_per_model_proba(model, frame):
         for step_name, step in pre_steps:
             X_processed = step.transform(X_processed)
         # X_processed sekarang: numpy (output ColumnTransformer)
+        
+        if not isinstance(X_processed, pd.DataFrame) and hasattr(model, "named_steps") and "prep" in model.named_steps:
+            X_processed = pd.DataFrame(
+                X_processed,
+                columns=model.named_steps["prep"].get_feature_names_out()
+            )
 
         lgbm_pipe = voter.named_estimators_["lgbm"]   # ImbPipeline([("smote", ...), ("clf", ...)])
         mlp_pipe  = voter.named_estimators_["mlp"]
@@ -109,7 +115,7 @@ def _extract_per_model_proba(model, frame):
         # FeatureBuilder/ColumnTransformer, maka input harus sudah
         # berupa array hasil transformasi pipeline utama.
         p_lgbm = lgbm_pipe.predict_proba(X_processed)
-        p_mlp  = mlp_pipe.predict_proba(X_processed)
+        p_mlp  = mlp_pipe.predict_proba(X_processed.values if isinstance(X_processed, pd.DataFrame) else X_processed)
 
         w = getattr(voter, "weights", None) or (0.5, 0.5)
         w_lgbm, w_mlp = float(w[0]), float(w[1])
