@@ -7,6 +7,8 @@
 """
 from flask import Blueprint
 
+# Fungsi untuk mendaftarkan semua endpoint Riwayat di bawah alamat /api/history
+# Alamat inilah yang dipanggil riwayat.js untuk mengisi seluruh halaman Riwayat
 history_bp = Blueprint("history", __name__, url_prefix="/api/history")
 
 # Import agar route terdaftar pada blueprint.

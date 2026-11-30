@@ -1,6 +1,3 @@
-/* Halaman Klasifikasi: kirim 14 fitur mentah ke /api/ml/predict (Flask),
-   render hasil dengan probabilitas per model (LightGBM, MLP, Ensemble) + feedback.
-   Sesuai model Ensemble v3 (dataset Obesity Koklu & Sulak, 2024). */
 (() => {
   "use strict";
 
@@ -63,7 +60,7 @@
   const escapeHtml = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---------- Helper: argmax per-model ---------- */
+  /* Helper: argmax per-model */
   function argmaxLabel(probMap) {
     if (!probMap) return null;
     let best = CLASS_LABELS[0];
@@ -73,7 +70,7 @@
     return best;
   }
 
-  /* ---------- Normalisasi respons backend ---------- */
+  /* Normalisasi respons backend */
   function normalize(apiData) {
     const hasPerModel = apiData.lgbm && apiData.mlp && apiData.ensemble;
     let ensemble, lgbm, mlp;
@@ -119,7 +116,7 @@
     };
   }
 
-  /* ---------- Bar probabilitas (satu kelas) ---------- */
+  /* Bar probabilitas (satu kelas) */
   function renderProbBar(label, pct, isWinner) {
     const m = META[label];
     return `
@@ -138,7 +135,7 @@
       </div>`;
   }
 
-  /* ---------- Kartu probabilitas untuk satu model ---------- */
+  /* Kartu probabilitas untuk satu model */
   function renderModelCard({ title, icon, badge, accent, probMap, subtitle }) {
     // Pemenang = argmax probabilitas model ini (bukan pemenang global)
     const modelWinner = argmaxLabel(probMap);
@@ -168,7 +165,7 @@
       </div>`;
   }
 
-  /* ---------- Tabel perbandingan ---------- */
+  /* Tabel perbandingan */
   function renderCompareTable(lgbm, mlp, ensemble, winnerLabel) {
     const modelList = [
       { key: "lgbm", title: "LightGBM", color: "#8b5cf6", icon: "bi-lightning-charge-fill", data: lgbm },
@@ -242,7 +239,7 @@
       </div>`;
   }
 
-  /* ---------- Hero winner (pakai pemenang ENSEMBLE) ---------- */
+  /* Hero winner (pakai pemenang ENSEMBLE) */
   function renderHeroCard(winnerLabel, confidence) {
     const m = META[winnerLabel];
     return `
@@ -265,7 +262,7 @@
       </div>`;
   }
 
-  /* ---------- Feedback card ---------- */
+  /* Feedback card */
   function renderFeedbackCard(idPrediction) {
     if (!idPrediction) return "";
     return `
@@ -292,7 +289,7 @@
       </div>`;
   }
 
-  /* ---------- Render hasil lengkap ---------- */
+  /* Render hasil lengkap */
   function renderResult(apiData) {
     const {
       ensemble, lgbm, mlp,
@@ -425,7 +422,7 @@
     }
   }
 
-  /* ---------- Loading / Error ---------- */
+  /* Loading / Error */
   function setLoading(on) {
     submitBtn.disabled = on;
     submitBtn.innerHTML = on
@@ -442,7 +439,7 @@
       </div></div>`;
   }
 
-  /* ---------- Submit ---------- */
+  /* Submit */
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     form.classList.add("was-validated");
@@ -484,7 +481,7 @@
     }
   });
 
-  /* ---------- Reset ---------- */
+  /* Reset */
   form.addEventListener("reset", () => {
     form.classList.remove("was-validated");
     container.innerHTML = emptyHtml;

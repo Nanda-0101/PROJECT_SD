@@ -1,5 +1,12 @@
-/* Halaman Daftar */
+/* ==========================================================================
+   Halaman Daftar
+   Memakai kartu .auth-card dari masuk.css, lalu menambah komponen form.
+   - Meter kekuatan password. daftar.js mengisi data-level (1-4) pada .strength,
+     lalu CSS mewarnai kotak sebanyak level tersebut.
+   - Daftar syarat password, bar kemajuan, dan kotak persetujuan.
+   ========================================================================== */
 
+/* #fungsi untuk menampilkan Kotak Meter Kekuatan Password */
 .strength {
   --c-good: #7cb342; /* warna level 3 ("Baik"); level lain memakai warna dari common.css */
   display: grid;
@@ -11,31 +18,32 @@
 .strength span {
   height: 5px;
   border-radius: 4px;
-  background: rgba(20, 23, 31, 0.09);
+  background: color-mix(in srgb, var(--sl-ink) 9%, transparent); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
   transition: background 0.25s; /* perubahan warna halus */
 }
 
 /* :nth-child(-n+N) = mewarnai kotak ke-1 sampai ke-N */
 .strength[data-level="1"] span:nth-child(-n + 1) {
-  background: var(--c-obese);
+  background: var(--c-obese); /* #WARNA ubah di root common.css, --c-obese (merah Obese) */
 } /* Lemah  = merah   */
 .strength[data-level="2"] span:nth-child(-n + 2) {
-  background: var(--c-over);
+  background: var(--c-over); /* #WARNA ubah di root common.css, --c-over (kuning Overweight) */
 } /* Cukup  = oranye  */
 .strength[data-level="3"] span:nth-child(-n + 3) {
-  background: var(--c-good);
+  background: var(--c-good); /* #WARNA ubah di root common.css, --c-good (hijau limau level 3) */
 } /* Baik   = hijau muda */
 .strength[data-level="4"] span:nth-child(-n + 4) {
-  background: var(--c-normal);
+  background: var(--c-normal); /* #WARNA ubah di root common.css, --c-normal (hijau Normal) */
 } /* Kuat   = hijau   */
 
 /* ---------- Bar kemajuan form ---------- */
 
+/* #fungsi untuk menampilkan Bar Kemajuan Form */
 .form-progress {
   height: 6px;
   overflow: hidden;
   border-radius: 99px;
-  background: rgba(20, 23, 31, 0.08);
+  background: color-mix(in srgb, var(--sl-ink) 8%, transparent); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
 }
 
 .form-progress span {
@@ -43,12 +51,13 @@
   width: 0; /* lebar diisi JS */
   height: 100%;
   border-radius: 99px;
-  background: linear-gradient(90deg, #3b8dff, var(--sl-blue));
+  background: linear-gradient(90deg, var(--sl-blue-sky), var(--sl-blue)); /* #WARNA ubah di root common.css, --sl-blue-sky (biru muda), --sl-blue (biru utama) */
   transition: width 0.4s;
 }
 
 /* ---------- Daftar syarat password ---------- */
 
+/* #fungsi untuk menampilkan Daftar Syarat Password */
 .pw-rules {
   display: grid;
   grid-template-columns: 1fr 1fr; /* dua kolom */
@@ -57,7 +66,7 @@
   padding: 0;
   font-size: 0.78rem;
   list-style: none;
-  color: var(--sl-muted);
+  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
 }
 
 .pw-rules li {
@@ -69,13 +78,14 @@
 
 /* syarat yang sudah terpenuhi berubah hijau */
 .pw-rules li.ok {
-  color: var(--c-normal);
+  color: var(--c-normal); /* #WARNA ubah di root common.css, --c-normal (hijau Normal) */
   font-weight: 600;
 }
 
 /* ---------- Kartu pendaftaran ---------- */
 
 /* Sedikit lebih lebar dari kartu Masuk karena isinya lebih banyak */
+/* #fungsi untuk menampilkan Kartu Pendaftaran yang lebih lebar beserta animasi masuknya */
 .auth-card-lg {
   max-width: 520px;
   animation: card-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -89,6 +99,7 @@
 }
 
 /* Manfaat akun dalam bentuk chip kecil */
+/* #fungsi untuk menampilkan Chip Manfaat Akun di atas form */
 .perks {
   display: flex;
   flex-wrap: wrap;
@@ -103,14 +114,15 @@
   gap: 0.4rem;
   padding: 0.3rem 0.75rem;
   border-radius: 999px;
-  background: var(--sl-blue-soft);
+  background: var(--sl-blue-soft); /* #WARNA ubah di root common.css, --sl-blue-soft (biru lembut) */
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--sl-blue-deep);
+  color: var(--sl-blue-deep); /* #WARNA ubah di root common.css, --sl-blue-deep (biru tua) */
 }
 
 /* ---------- Meter kekuatan password ---------- */
 
+/* #fungsi untuk menampilkan Label Kekuatan Password di sebelah meter */
 .strength-row {
   display: flex;
   align-items: center;
@@ -127,25 +139,27 @@
   font-size: 0.76rem;
   font-weight: 700;
   text-align: right;
-  color: var(--sl-muted);
+  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
   transition: color 0.25s;
 }
 
 .strength-label[data-level="1"] {
-  color: var(--c-obese);
+  color: var(--c-obese); /* #WARNA ubah di root common.css, --c-obese (merah Obese) */
 }
 .strength-label[data-level="2"] {
+  /* #WARNA #b87a00 adalah oranye gelap turunan --c-over agar teks terbaca */
   color: #b87a00; /* oranye lebih gelap agar terbaca di latar putih */
 }
 .strength-label[data-level="3"] {
-  color: #5c8a1f;
+  color: #5c8a1f; /* #WARNA #5c8a1f adalah hijau limau gelap turunan level kekuatan */
 }
 .strength-label[data-level="4"] {
-  color: var(--c-normal);
+  color: var(--c-normal); /* #WARNA ubah di root common.css, --c-normal (hijau Normal) */
 }
 
 /* ---------- Kotak persetujuan ---------- */
 
+/* #fungsi untuk menampilkan Kotak Persetujuan di dasar form */
 .agree .form-check {
   display: flex;
   flex-wrap: wrap;
@@ -154,7 +168,7 @@
   min-height: 0;
   margin: 0;
   padding: 0.8rem 0.9rem;
-  border: 1px solid var(--sl-line);
+  border: 1px solid var(--sl-line); /* #WARNA ubah di root common.css, --sl-line (garis tipis) */
   border-radius: var(--r-sm);
   background: rgba(255, 255, 255, 0.55);
 }
@@ -182,22 +196,128 @@
 }
 
 /* Cincin fokus pada tombol mata, senada dengan kolom input */
+/* #fungsi untuk menampilkan Cincin Fokus Tombol Mata */
 .pw-toggle:focus-visible {
   z-index: 3;
-  border-color: var(--sl-blue);
-  box-shadow: 0 0 0 4px rgba(10, 108, 240, 0.16);
+  border-color: var(--sl-blue); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sl-blue) 16%, transparent); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
   outline: 0;
 }
 
+/* #fungsi untuk menyesuaikan Daftar Syarat Password pada ukuran layar tertentu */
 @media (max-width: 479.98px) {
   .pw-rules {
     grid-template-columns: 1fr;
   }
 }
 
+/* ---------- Latar dan sentuhan akhir ---------- */
+
+/* Dua semburat warna di belakang kartu. Hanya untuk halaman ini */
+/* #fungsi untuk menampilkan Semburat Warna di Latar Halaman Daftar */
+body[data-page="daftar"] .auth-wrap {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip; /* semburat yang melebar tidak boleh memunculkan scroll horizontal di HP */
+}
+
+body[data-page="daftar"] .auth-wrap::before,
+body[data-page="daftar"] .auth-wrap::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+body[data-page="daftar"] .auth-wrap::before {
+  top: -60px;
+  left: 4%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--sl-blue) 18%, transparent), transparent 68%); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+}
+
+body[data-page="daftar"] .auth-wrap::after {
+  right: 4%;
+  bottom: -40px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-under) 16%, transparent), transparent 68%); /* #WARNA ubah di root common.css, --c-under (cyan Underweight) */
+}
+
+/* Gelombang halus di sekitar ikon kartu */
+/* #fungsi untuk menampilkan Gelombang di sekitar Ikon Kartu */
+.auth-card-lg .auth-logo {
+  position: relative;
+}
+
+.auth-card-lg .auth-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--sl-blue) 35%, transparent); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  animation: logo-pulse 2.8s ease-out infinite;
+}
+
+@keyframes logo-pulse {
+  to {
+    box-shadow: 0 0 0 16px color-mix(in srgb, var(--sl-blue) 0%, transparent); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  }
+}
+
+/* Cincin pada tombol daftar menandakan form siap dikirim */
+/* #fungsi untuk menampilkan Tombol Buat Akun beserta Cincin Siap Kirim */
+#btnSignup {
+  transition: box-shadow 0.3s;
+}
+
+.is-ready #btnSignup {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sl-blue) 20%, transparent); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+}
+
+/* ---------- Pembuat password acak dan peringatan Caps Lock ---------- */
+
+/* #fungsi untuk menampilkan Tombol Buat Password Acak */
+.btn-gen {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  border: 0;
+  background: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sl-blue); /* #WARNA teks tombol buat acak */
+}
+
+.btn-gen:hover {
+  text-decoration: underline;
+}
+
+.btn-gen:focus-visible {
+  border-radius: 4px;
+  outline: 3px solid color-mix(in srgb, var(--sl-blue) 30%, transparent); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  outline-offset: 2px;
+}
+
+/* #fungsi untuk menampilkan Peringatan Caps Lock */
+.caps-warning {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #b87a00; /* #WARNA teks peringatan, oranye gelap turunan --c-over */
+}
+
+.caps-warning[hidden] {
+  display: none; /* display flex di atas akan menimpa atribut hidden bila tidak ditegaskan */
+}
+
 /* Hormati pengguna yang mematikan animasi di pengaturan perangkatnya */
+/* #fungsi untuk mematikan animasi bagi pengguna yang meminta gerak dikurangi */
 @media (prefers-reduced-motion: reduce) {
-  .auth-card-lg {
+  .auth-card-lg,
+  .auth-card-lg .auth-logo::after {
     animation: none;
   }
 

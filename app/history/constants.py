@@ -10,16 +10,21 @@ dan tidak boleh menjadi syarat untuk membuka halaman riwayat.
 # Kunci kategori dipetakan dari id_category sesuai cara app/ml_routes.py
 # menyimpan data, yaitu indeks kelas model ditambah 1.
 
+# Fungsi untuk menerjemahkan id kategori dari database menjadi kunci under, normal, over, dan obese
+# Kunci ini dipakai frontend untuk memilih kelas cat-* yang menentukan warna Badge, Chip, dan Batang
 CATEGORY_KEY_BY_ID = {
     1: "under",
     2: "normal",
     3: "over",
     4: "obese",
 }
+# Fungsi untuk membalik pemetaan di atas agar pilihan Chip Filter dan Pilihan Kategori bisa diubah kembali menjadi id
 CATEGORY_ID_BY_KEY = {key: cid for cid, key in CATEGORY_KEY_BY_ID.items()}
 
 # Skema fitur. Urutan dictionary menentukan urutan tampil di modal detail.
 
+# Fungsi untuk menyediakan label dan pilihan jawaban empat belas fitur
+# Isi dan urutannya menentukan tampilan Daftar Data Masukan di Modal Detail
 FEATURE_SCHEMA = {
     "Sex": {
         "label": "Jenis kelamin",
@@ -88,6 +93,8 @@ FEATURE_SCHEMA = {
 
 # Batas dan nilai bawaan parameter query
 
+# Fungsi untuk menetapkan batas nilai yang boleh dikirim dari Pilihan Urutan, Pilihan Rentang Waktu, dan Tombol Halaman
+# DEFAULT_PER_PAGE adalah jumlah baris per halaman di Tabel dan MAX_BULK_DELETE adalah batas Hapus Terpilih
 ALLOWED_SORTS = ("asc", "desc")
 ALLOWED_RANGES = (0, 7, 30)  # 0 berarti semua waktu
 DEFAULT_PER_PAGE = 10
