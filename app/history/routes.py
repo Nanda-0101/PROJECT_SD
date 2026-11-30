@@ -31,10 +31,14 @@ from app.history.services import (
 )
 
 
+# Fungsi untuk membentuk Pesan Galat dalam bentuk JSON
+# Pesan ini yang ditampilkan frontend di Kotak Pesan Galat merah atau di toast
 def _error(message: str, status: int):
     return jsonify({"error": message}), status
 
 
+# Fungsi untuk membaca isian Kolom Pencarian, Pilihan Kategori, Pilihan Urutan, Rentang Waktu, dan nomor halaman dari alamat
+# Isian yang tidak valid ditolak dengan kode 422 supaya frontend bisa menampilkan pesannya
 def _filters_or_error():
     """Kembalikan (filters, None) bila valid atau (None, respons_error) bila tidak."""
     try:
@@ -43,6 +47,8 @@ def _filters_or_error():
         return None, _error(str(exc), 422)
 
 
+# Fungsi untuk menyiapkan pesan galat umum bila database gagal
+# Pesan ini yang tampil di Kotak Pesan Galat saat data riwayat gagal dimuat atau dihapus
 def _db_error(action: str):
     """Rollback, catat error lengkap di log, dan balas pesan umum ke klien."""
     db.session.rollback()
@@ -52,6 +58,8 @@ def _db_error(action: str):
 
 # Baca
 
+# Fungsi untuk menyediakan data Tabel Riwayat dan Kartu Riwayat
+# Respons yang sama memuat angka Chip Filter dan data Tombol Halaman
 @history_bp.route("", methods=["GET"])
 @api_login_required
 def list_route():
@@ -64,6 +72,8 @@ def list_route():
         return _db_error("memuat riwayat")
 
 
+# Fungsi untuk menyediakan angka Lima Kartu Ringkasan Statistik di atas halaman
+# Angkanya mengikuti filter yang sedang aktif
 @history_bp.route("/stats", methods=["GET"])
 @api_login_required
 def stats_route():
@@ -76,6 +86,7 @@ def stats_route():
         return _db_error("memuat statistik")
 
 
+# Fungsi untuk menyediakan file CSV yang diunduh lewat Tombol Ekspor CSV
 @history_bp.route("/export", methods=["GET"])
 @api_login_required
 def export_route():
@@ -96,6 +107,8 @@ def export_route():
     )
 
 
+# Fungsi untuk menyediakan isi Modal Detail Klasifikasi
+# Isinya probabilitas tiap kategori dan data masukan pengguna
 @history_bp.route("/<int:prediction_id>", methods=["GET"])
 @api_login_required
 def detail_route(prediction_id: int):
@@ -110,6 +123,7 @@ def detail_route(prediction_id: int):
 
 # Hapus
 
+# Fungsi untuk menghapus satu riwayat dari tombol tempat sampah di baris atau kartu
 @history_bp.route("/<int:prediction_id>", methods=["DELETE"])
 @api_login_required
 def delete_one_route(prediction_id: int):
@@ -122,13 +136,15 @@ def delete_one_route(prediction_id: int):
     return jsonify({"ok": True, "deleted": deleted}), 200
 
 
+# Fungsi untuk menghapus banyak riwayat sekaligus dari Bilah Aksi Massal
+# Bilah itu muncul saat ada baris yang dicentang dan memuat tombol Hapus Terpilih
 @history_bp.route("/bulk-delete", methods=["POST"])
 @api_login_required
 def bulk_delete_route():
     data = request.get_json(silent=True) or {}
     ids = data.get("ids")
 
-    # bool adalah turunan int di Python, jadi harus ditolak secara eksplisit.
+    # Bool adalah turunan int di Python, jadi harus ditolak secara eksplisit.
     valid = (
         isinstance(ids, list)
         and ids
@@ -146,6 +162,7 @@ def bulk_delete_route():
     return jsonify({"ok": True, "deleted": deleted}), 200
 
 
+# Fungsi untuk menghapus seluruh riwayat milik pengguna dari Tombol Hapus Semua
 @history_bp.route("", methods=["DELETE"])
 @api_login_required
 def delete_all_route():

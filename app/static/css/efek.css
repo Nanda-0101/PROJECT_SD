@@ -71,6 +71,7 @@ body {
   background-color: color-mix(in srgb, var(--sl-blue) 6%, transparent); /* baris yang disorot ikut berwarna */
 }
 
+/* #fungsi untuk menampilkan Lapisan Cahaya pada kartu ketika kursor bergerak di atasnya. Posisi cahaya dikirim oleh efek.js. */
 /* ---------- Kartu dengan cahaya yang mengikuti kursor (efek.js) ---------- */
 
 .fx-card {
@@ -91,6 +92,7 @@ body {
   opacity: 1;
 }
 
+/* #fungsi untuk menampilkan Efek Riak pada tombol atau elemen interaktif saat diklik. Efek dibuat oleh efek.js. */
 /* ---------- Efek riak saat tombol diklik ---------- */
 
 .fx-ripple-host {
@@ -117,6 +119,8 @@ body {
   }
 }
 
+/* #fungsi untuk menampilkan Garis Kemajuan Scroll di bagian paling atas halaman. Nilai skala diatur oleh efek.js. */
+/* #WARNA warna garis memakai --sl-blue dari common.css. */
 /* ---------- Bar kemajuan scroll di paling atas ---------- */
 
 #fxProgress {
@@ -131,6 +135,8 @@ body {
   transform-origin: left;
 }
 
+/* #fungsi untuk menampilkan Tombol Kembali ke Atas yang dibuat oleh efek.js. */
+/* #WARNA warna latar tombol memakai --sl-blue dari common.css, sedangkan ikon berwarna putih. */
 /* ---------- Tombol kembali ke atas ---------- */
 
 #fxTop {

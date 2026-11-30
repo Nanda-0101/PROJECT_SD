@@ -28,6 +28,7 @@ from app.models import Category, Feedback, Prediction, PredictionProbability
 
 # Parameter filter
 
+# Fungsi untuk menampung isian filter yang sudah valid dari Kolom Pencarian, Pilihan Kategori, Pilihan Urutan, Pilihan Rentang Waktu, dan Tombol Halaman
 @dataclass(frozen=True)
 class HistoryFilters:
     """Kumpulan parameter yang sudah divalidasi dari query string."""
@@ -39,12 +40,14 @@ class HistoryFilters:
     page: int = 1
     per_page: int = DEFAULT_PER_PAGE
 
+    # Fungsi untuk menandai bahwa ada filter yang mempersempit hasil sehingga daftar bukan berisi seluruh riwayat
     @property
     def is_active(self) -> bool:
         """True bila ada filter yang mempersempit hasil."""
         return bool(self.q or self.category_id or self.range_days)
 
 
+# Fungsi untuk mengubah teks pada parameter alamat menjadi angka dengan pesan galat yang jelas
 def _to_int(value, default: int, field: str) -> int:
     """Ubah teks menjadi integer atau lempar ValueError berpesan jelas."""
     if value is None or str(value).strip() == "":
@@ -55,6 +58,8 @@ def _to_int(value, default: int, field: str) -> int:
         raise ValueError(f"Parameter {field} harus berupa angka.") from None
 
 
+# Fungsi untuk memeriksa isian filter dari halaman sebelum dipakai query database
+# Isian itu berasal dari Kolom Pencarian, Pilihan Kategori, Pilihan Urutan, Pilihan Rentang Waktu, dan Tombol Halaman
 def parse_filters(args) -> HistoryFilters:
     """Validasi query string lalu bentuk HistoryFilters.
 
@@ -94,6 +99,8 @@ def parse_filters(args) -> HistoryFilters:
 
 # Pembangun query
 
+# Fungsi untuk menyusun query dasar yang hanya mengambil riwayat milik pengguna yang sedang masuk
+# Karena itu Tabel Riwayat tidak pernah memuat data orang lain. Nilai untuk Batang Keyakinan juga diambil di sini
 def _scoped_query(user_id: int, *entities):
     """Query dasar milik satu user.
 
@@ -116,6 +123,7 @@ def _scoped_query(user_id: int, *entities):
     )
 
 
+# Fungsi untuk menerapkan isian Kolom Pencarian, Pilihan Kategori, dan Pilihan Rentang Waktu ke query
 def _apply_filters(query, filters: HistoryFilters, include_category: bool = True):
     """Tambahkan filter kategori, rentang waktu, dan pencarian ke query.
 
@@ -142,6 +150,8 @@ def _apply_filters(query, filters: HistoryFilters, include_category: bool = True
     return query
 
 
+# Fungsi untuk menerapkan Pilihan Urutan Terbaru atau Terlama pada daftar
+# Pembeda id menjaga agar isi antar halaman Tombol Halaman tidak saling tumpang tindih
 def _apply_order(query, sort: str):
     """Urutkan berdasarkan waktu lalu id sebagai pembeda.
 
@@ -155,11 +165,13 @@ def _apply_order(query, sort: str):
 
 # Serializer
 
+# Fungsi untuk menyiapkan angka persen yang tampil di Batang Keyakinan dan Kartu Ringkasan
 def _pct(probability) -> float | None:
     """Ubah probabilitas 0 sampai 1 menjadi persen dengan dua desimal."""
     return None if probability is None else round(float(probability) * 100, 2)
 
 
+# Fungsi untuk merapikan angka seperti 56.0 menjadi 56 agar tampil bersih di kolom Usia dan Tinggi
 def _num(value):
     """Ubah 56.0 menjadi 56 agar rapi dan biarkan nilai desimal apa adanya."""
     if isinstance(value, float) and value.is_integer():
@@ -167,6 +179,7 @@ def _num(value):
     return value
 
 
+# Fungsi untuk menerjemahkan kode jawaban menjadi teks seperti Laki-laki yang tampil di kolom Gender dan Aktivitas
 def _option_label(feature: str, value) -> str | None:
     """Terjemahkan kode jawaban (misal 1) menjadi label (misal Laki-laki)."""
     if value is None:
@@ -177,6 +190,7 @@ def _option_label(feature: str, value) -> str | None:
         return None
 
 
+# Fungsi untuk menyiapkan teks tiap baris pada Daftar Data Masukan di Modal Detail, lengkap dengan satuannya
 def _feature_text(feature: str, value) -> str:
     """Teks siap tampil untuk satu fitur, lengkap dengan satuannya."""
     if value is None:
@@ -188,6 +202,7 @@ def _feature_text(feature: str, value) -> str:
     return f"{_num(value)} {unit}" if unit else str(_num(value))
 
 
+# Fungsi untuk membentuk data kategori berisi id, kunci warna, dan nama untuk Badge dan Chip
 def _serialize_category(category: Category) -> dict:
     return {
         "id": category.id_category,
@@ -196,6 +211,8 @@ def _serialize_category(category: Category) -> dict:
     }
 
 
+# Fungsi untuk membentuk satu Baris Tabel atau Kartu Riwayat
+# Isinya tanggal, usia, gender, tinggi, aktivitas, kategori, dan keyakinan
 def serialize_item(prediction: Prediction, category: Category, probability) -> dict:
     """Bentuk ringkas satu riwayat untuk tabel dan kartu."""
     features = prediction.features or {}
@@ -213,6 +230,7 @@ def serialize_item(prediction: Prediction, category: Category, probability) -> d
 
 # Baca data
 
+# Fungsi untuk menyusun satu halaman Tabel dan Kartu Riwayat beserta data Tombol Halaman dan angka Chip Filter
 def list_history(user_id: int, filters: HistoryFilters) -> dict:
     """Daftar riwayat satu halaman beserta informasi pagination.
 
@@ -246,6 +264,7 @@ def list_history(user_id: int, filters: HistoryFilters) -> dict:
     }
 
 
+# #fungsi untuk menghitung jumlah riwayat per kategori. Dasar bagi angka Chip Filter dan kartu Kategori Terbanyak
 def _category_rows(user_id: int, filters: HistoryFilters, include_category: bool):
     """Jumlah riwayat per kategori dalam bentuk (id, nama, jumlah)."""
     query = _scoped_query(
@@ -261,6 +280,8 @@ def _category_rows(user_id: int, filters: HistoryFilters, include_category: bool
     )
 
 
+# Fungsi untuk menyediakan angka di Lima Chip Filter Kategori
+# Angka yang sama menentukan lebar tiap warna pada Bar Sebaran Kategori
 def count_by_category(user_id: int, filters: HistoryFilters) -> dict:
     """Jumlah per kategori untuk chip, dengan kunci all, under, normal, over, obese."""
     counts = {"all": 0, **{key: 0 for key in CATEGORY_ID_BY_KEY}}
@@ -272,6 +293,7 @@ def count_by_category(user_id: int, filters: HistoryFilters) -> dict:
     return counts
 
 
+# Fungsi untuk menyediakan angka Lima Kartu Ringkasan yaitu total, rata-rata, tertinggi, terendah, dan kategori terbanyak
 def get_stats(user_id: int, filters: HistoryFilters) -> dict:
     """Ringkasan statistik mengikuti filter yang sedang aktif."""
     total, avg_p, max_p, min_p = _apply_filters(
@@ -305,6 +327,8 @@ def get_stats(user_id: int, filters: HistoryFilters) -> dict:
     }
 
 
+# Fungsi untuk menyediakan isi Modal Detail Klasifikasi
+# Berisi data masukan, probabilitas empat kategori untuk Batang Probabilitas, dan penilaian pengguna
 def get_detail(user_id: int, prediction_id: int) -> dict | None:
     """Detail lengkap satu riwayat, atau None bila tidak ada atau bukan milik user."""
     row = (
@@ -347,6 +371,8 @@ def get_detail(user_id: int, prediction_id: int) -> dict | None:
 
 # Hapus data
 
+# Fungsi untuk menghapus riwayat milik pengguna
+# Dipakai oleh tombol tempat sampah di baris, Hapus Terpilih di Bilah Aksi Massal, dan Hapus Semua
 def delete_predictions(user_id: int, ids: list[int] | None = None) -> int:
     """Hapus riwayat milik user dan kembalikan jumlah yang terhapus.
 
@@ -378,6 +404,7 @@ def delete_predictions(user_id: int, ids: list[int] | None = None) -> int:
 
 # Ekspor
 
+# Fungsi untuk menentukan judul kolom pada file CSV hasil ekspor
 CSV_HEADER = [
     "No",
     "Tanggal",
@@ -390,6 +417,7 @@ CSV_HEADER = [
 ]
 
 
+# Fungsi untuk membuat isi file CSV dari seluruh hasil filter tanpa pagination, untuk Tombol Ekspor CSV
 def build_csv(user_id: int, filters: HistoryFilters) -> str:
     """Buat isi CSV dari seluruh hasil filter tanpa pagination."""
     query = _apply_filters(

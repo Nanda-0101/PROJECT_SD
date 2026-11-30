@@ -3,8 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- #WARNA warna bilah alamat browser di HP. -->
     <meta name="theme-color" content="#eef2f9" />
     <title>Riwayat · Sakit-Learn</title>
+    <!-- #WARNA warna ikon tab browser. -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230a6cf0'/%3E%3Cpath d='M16 25.5s-8.5-5.2-8.5-11.1A4.9 4.9 0 0 1 16 11.6a4.9 4.9 0 0 1 8.5 2.8c0 5.9-8.5 11.1-8.5 11.1z' fill='white'/%3E%3C/svg%3E" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,27 +30,37 @@
 
     <main class="container pb-5" id="main">
       <!-- Keterangan yang hanya muncul saat dicetak -->
+      <!-- #fungsi untuk menampilkan Keterangan Cetak yang hanya muncul saat halaman dicetak -->
       <p class="print-only" id="printMeta"></p>
 
+      <!-- #fungsi untuk menampilkan Baris Judul Halaman beserta tombol Klasifikasi baru -->
       <div class="hist-head d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
         <div>
+          <!-- #fungsi untuk menampilkan Judul Halaman Riwayat Klasifikasi -->
           <h1 class="page-title mb-1">
             <i class="bi bi-clock-history" aria-hidden="true"></i> Riwayat Klasifikasi
           </h1>
-          <p class="page-sub">Pantau hasil klasifikasi Anda dari waktu ke waktu. Saring, ekspor, atau hapus kapan saja.</p>
+          <!-- #fungsi untuk menampilkan Subjudul dengan sapaan nama pengguna -->
+          <p class="page-sub">
+            {% if current_user %}Halo, {{ current_user.nama_lengkap.split()[0] }}. {% endif %}Pantau hasil klasifikasi Anda dari waktu ke waktu. Saring, ekspor, atau hapus kapan saja.
+          </p>
         </div>
+        <!-- #fungsi untuk menampilkan Tombol Klasifikasi Baru -->
         <a class="btn btn-sl" href="{{ url_for('main.klasifikasi') }}">
           <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Klasifikasi baru
         </a>
       </div>
 
       <!-- Pesan error saat data gagal dimuat. Diisi oleh riwayat.js -->
+      <!-- #fungsi untuk menampilkan Kotak Pesan Galat merah saat data gagal dimuat -->
       <div class="alert alert-danger mb-3" id="loadError" role="alert" hidden></div>
 
       <!-- ===== RINGKASAN STATISTIK ===== -->
+      <!-- #fungsi untuk menampilkan Lima Kartu Ringkasan Statistik -->
       <section class="mb-3" aria-label="Ringkasan riwayat">
         <div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-3">
           <div class="col">
+            <!-- #fungsi untuk menampilkan Kartu Biru Total Klasifikasi -->
             <div class="stat-card is-primary">
               <div class="stat-icon"><i class="bi bi-collection" aria-hidden="true"></i></div>
               <div class="stat-value" id="riwayatTotal">0</div>
@@ -55,6 +68,7 @@
             </div>
           </div>
           <div class="col">
+            <!-- #fungsi untuk menampilkan Kartu Rata-rata Keyakinan -->
             <div class="stat-card">
               <div class="stat-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></div>
               <div class="stat-value" id="riwayatAvgConf">0%</div>
@@ -62,21 +76,24 @@
             </div>
           </div>
           <div class="col">
-            <div class="stat-card">
+            <!-- #fungsi untuk menampilkan Kartu Keyakinan Tertinggi dengan ikon hijau -->
+            <div class="stat-card is-good">
               <div class="stat-icon"><i class="bi bi-arrow-up-circle" aria-hidden="true"></i></div>
               <div class="stat-value" id="riwayatMaxConf">0%</div>
               <div class="stat-label">Keyakinan Tertinggi</div>
             </div>
           </div>
           <div class="col">
-            <div class="stat-card">
+            <!-- #fungsi untuk menampilkan Kartu Keyakinan Terendah dengan ikon merah -->
+            <div class="stat-card is-bad">
               <div class="stat-icon"><i class="bi bi-arrow-down-circle" aria-hidden="true"></i></div>
               <div class="stat-value" id="riwayatMinConf">0%</div>
               <div class="stat-label">Keyakinan Terendah</div>
             </div>
           </div>
           <div class="col">
-            <div class="stat-card">
+            <!-- #fungsi untuk menampilkan Kartu Kategori Terbanyak dengan ikon oranye -->
+            <div class="stat-card is-warm">
               <div class="stat-icon"><i class="bi bi-trophy" aria-hidden="true"></i></div>
               <div class="stat-value stat-value-sm" id="riwayatTopCat">—</div>
               <div class="stat-label">Kategori Terbanyak</div>
@@ -90,20 +107,25 @@
       </section>
 
       <!-- ===== FILTER ===== -->
+      <!-- #fungsi untuk menampilkan Kartu Filter berisi pencarian, pilihan, dan tombol -->
       <section class="sl-card mb-3" aria-label="Filter riwayat">
         <div class="sl-card-body py-3">
           <div class="row g-2 align-items-center">
-            <div class="col-lg-5">
+            <div class="col-lg-5 position-relative">
               <label class="visually-hidden" for="fSearch">Cari</label>
+              <!-- #fungsi untuk menampilkan Kolom Pencarian dengan ikon kaca pembesar -->
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
                 <input type="search" class="form-control" id="fSearch"
                        placeholder="Cari kategori atau tanggal..." />
               </div>
+              <!-- #fungsi untuk menampilkan petunjuk pintasan keyboard di dalam kolom. Tekan / untuk mencari -->
+              <kbd class="search-hint d-none d-md-inline" title="Tekan / untuk mencari" aria-hidden="true">/</kbd>
             </div>
 
             <div class="col-6 col-lg-3">
               <label class="visually-hidden" for="fCategory">Kategori</label>
+              <!-- #fungsi untuk menampilkan Pilihan Kategori -->
               <select class="form-select" id="fCategory">
                 <option value="">Semua Kategori</option>
                 <option value="normal">Normal weight</option>
@@ -115,6 +137,7 @@
 
             <div class="col-6 col-lg-2">
               <label class="visually-hidden" for="fSort">Urutan</label>
+              <!-- #fungsi untuk menampilkan Pilihan Urutan Terbaru atau Terlama -->
               <select class="form-select" id="fSort">
                 <option value="desc">Terbaru</option>
                 <option value="asc">Terlama</option>
@@ -123,10 +146,12 @@
 
             <div class="col-lg-2">
               <div class="d-flex gap-2">
+                <!-- #fungsi untuk menampilkan Tombol Ekspor CSV -->
                 <button class="btn btn-outline-success flex-fill" id="btnExport" type="button"
                         title="Export CSV" aria-label="Export CSV">
                   <i class="bi bi-filetype-csv" aria-hidden="true"></i>
                 </button>
+                <!-- #fungsi untuk menampilkan Tombol Hapus Semua berwarna merah -->
                 <button class="btn btn-outline-danger flex-fill" id="btnClearAll" type="button"
                         title="Hapus Semua" aria-label="Hapus semua riwayat">
                   <i class="bi bi-trash" aria-hidden="true"></i>
@@ -138,6 +163,7 @@
       </section>
 
       <!-- Sebaran kategori. Lebar tiap segmen diatur oleh riwayat.js -->
+      <!-- #fungsi untuk menampilkan Bar Sebaran Kategori. Lebar tiap warna mengikuti jumlah datanya -->
       <div class="dist" id="distBar" role="img" aria-label="Sebaran kategori pada hasil yang ditampilkan" hidden>
         <i class="cat-under" data-key="under"></i>
         <i class="cat-normal" data-key="normal"></i>
@@ -146,20 +172,22 @@
       </div>
 
       <!-- Chip kategori. Angka dan status aktif diatur oleh riwayat.js -->
+      <!-- #fungsi untuk menampilkan Lima Chip Filter Kategori beserta jumlah hasilnya -->
+      <!-- #WARNA titik warna tiap chip memakai token kategori, --c-normal, --c-under, --c-over, --c-obese, dan --sl-muted untuk chip Semua -->
       <div class="chip-row mb-3" id="catChips" role="group" aria-label="Filter cepat kategori">
-        <button type="button" class="chip active" data-key="" style="--cat:#697083">
+        <button type="button" class="chip active" data-key="" style="--cat: var(--sl-muted)">
           <span class="dot"></span>Semua<span class="num">0</span>
         </button>
-        <button type="button" class="chip" data-key="normal" style="--cat:#16a34a">
+        <button type="button" class="chip" data-key="normal" style="--cat: var(--c-normal)">
           <span class="dot"></span>Normal weight<span class="num">0</span>
         </button>
-        <button type="button" class="chip" data-key="under" style="--cat:#06b6d4">
+        <button type="button" class="chip" data-key="under" style="--cat: var(--c-under)">
           <span class="dot"></span>Underweight<span class="num">0</span>
         </button>
-        <button type="button" class="chip" data-key="over" style="--cat:#f5a700">
+        <button type="button" class="chip" data-key="over" style="--cat: var(--c-over)">
           <span class="dot"></span>Overweight<span class="num">0</span>
         </button>
-        <button type="button" class="chip" data-key="obese" style="--cat:#e5384f">
+        <button type="button" class="chip" data-key="obese" style="--cat: var(--c-obese)">
           <span class="dot"></span>Obese<span class="num">0</span>
         </button>
       </div>
@@ -170,6 +198,7 @@
           <label class="small text-muted" for="fRange">
             <i class="bi bi-calendar3" aria-hidden="true"></i> Rentang
           </label>
+          <!-- #fungsi untuk menampilkan Pilihan Rentang Waktu -->
           <select class="form-select form-select-sm w-auto" id="fRange">
             <option value="0">Semua waktu</option>
             <option value="7">7 hari terakhir</option>
@@ -177,10 +206,12 @@
           </select>
         </div>
 
+        <!-- #fungsi untuk menampilkan Tombol Cetak atau PDF -->
         <button class="btn btn-sm btn-outline-secondary ms-auto me-2" id="btnPrint" type="button">
           <i class="bi bi-printer" aria-hidden="true"></i> Cetak / PDF
         </button>
 
+        <!-- #fungsi untuk menampilkan Tombol Ganti Tampilan Tabel atau Kartu -->
         <div class="view-toggle" role="group" aria-label="Pilih tampilan">
           <button type="button" id="btnViewTable" aria-pressed="true">
             <i class="bi bi-table" aria-hidden="true"></i> Tabel
@@ -192,9 +223,11 @@
       </div>
 
       <!-- ===== TABEL RIWAYAT ===== -->
+      <!-- #fungsi untuk menampilkan Kartu Besar Daftar Riwayat -->
       <section class="sl-card" aria-label="Daftar riwayat">
         <div class="sl-card-body">
           <!-- Bilah aksi massal. Muncul bila ada baris yang dicentang -->
+          <!-- #fungsi untuk menampilkan Bilah Aksi Massal berisi jumlah terpilih dan tombol hapus terpilih -->
           <div class="bulk-bar" id="bulkBar" hidden>
             <span><b id="bulkCount">0</b> riwayat dipilih</span>
             <button type="button" class="btn btn-danger btn-sm" id="btnBulkDelete">
@@ -202,12 +235,14 @@
             </button>
           </div>
 
+          <!-- #fungsi untuk menampilkan Tabel Riwayat dengan sembilan kolom -->
           <div class="table-responsive" id="tableWrap">
             <table class="table table-hover align-middle mb-0">
               <caption class="visually-hidden">Riwayat klasifikasi status berat badan</caption>
               <thead>
                 <tr>
                   <th scope="col">
+                    <!-- #fungsi untuk menampilkan Kotak Centang Pilih Semua di judul kolom -->
                     <input type="checkbox" class="form-check-input" id="selAll"
                            aria-label="Pilih semua di halaman ini" /> #
                   </th>
@@ -221,11 +256,17 @@
                   <th scope="col">Aksi</th>
                 </tr>
               </thead>
+              <!-- #fungsi untuk menampilkan Isi Tabel. Barisnya diisi riwayat.js dan awalnya berupa kerangka loading -->
               <tbody id="historyBody">
                 <tr>
-                  <td colspan="9" class="text-center text-muted py-5">
-                    <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
-                    Memuat riwayat...
+                  <td colspan="9" class="py-3">
+                    <span class="visually-hidden" role="status">Memuat riwayat...</span>
+                    <!-- #fungsi untuk menampilkan Kerangka Loading berupa garis abu berkilau sebelum data tiba -->
+                    <div class="skeleton skel-line" style="width: 100%" aria-hidden="true"></div>
+                    <div class="skeleton skel-line" style="width: 92%" aria-hidden="true"></div>
+                    <div class="skeleton skel-line" style="width: 96%" aria-hidden="true"></div>
+                    <div class="skeleton skel-line" style="width: 84%" aria-hidden="true"></div>
+                    <div class="skeleton skel-line" style="width: 90%" aria-hidden="true"></div>
                   </td>
                 </tr>
               </tbody>
@@ -233,11 +274,18 @@
           </div>
 
           <!-- Tampilan kartu. Diisi oleh riwayat.js -->
-          <div class="row g-3" id="cardList" hidden></div>
+          <!-- #fungsi untuk menampilkan Tampilan Kartu Riwayat. Isinya diisi riwayat.js -->
+          <div class="row g-3" id="cardList" hidden>
+            <!-- Kerangka loading. Diganti oleh riwayat.js saat data tiba -->
+            <div class="col-12 col-md-6" aria-hidden="true"><div class="skeleton skel-card"></div></div>
+            <div class="col-12 col-md-6" aria-hidden="true"><div class="skeleton skel-card"></div></div>
+          </div>
 
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
+            <!-- #fungsi untuk menampilkan Keterangan Jumlah Hasil di bawah daftar -->
             <div class="small text-muted" id="resultCount" aria-live="polite">0 hasil</div>
             <nav aria-label="Halaman riwayat">
+              <!-- #fungsi untuk menampilkan Tombol Halaman (pagination) -->
               <ul class="pagination pagination-sm mb-0" id="pager"></ul>
             </nav>
           </div>
@@ -250,6 +298,7 @@
     </div>
 
     <!-- Modal detail. Isi diatur oleh riwayat.js -->
+    <!-- #fungsi untuk menampilkan Jendela Modal Detail Klasifikasi -->
     <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
@@ -259,6 +308,7 @@
             </h2>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
           </div>
+          <!-- #fungsi untuk menampilkan Isi Modal Detail berupa probabilitas dan data masukan. Diisi riwayat.js -->
           <div class="modal-body" id="detailBody">
             <p class="text-muted mb-0">Memuat detail...</p>
           </div>
@@ -267,12 +317,15 @@
     </div>
 
     <!-- Modal konfirmasi hapus. Teks diatur oleh riwayat.js -->
+    <!-- #fungsi untuk menampilkan Jendela Modal Konfirmasi Hapus -->
     <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-sm">
         <div class="modal-content">
           <div class="modal-body p-4">
+            <!-- #fungsi untuk menampilkan Ikon Tempat Sampah Merah di Modal Konfirmasi -->
             <div class="confirm-icon"><i class="bi bi-trash3-fill" aria-hidden="true"></i></div>
             <h2 class="h5" id="confirmTitle">Hapus riwayat?</h2>
+            <!-- #fungsi untuk menampilkan Teks Pertanyaan Konfirmasi. Isinya diatur riwayat.js -->
             <p class="text-muted mb-4" id="confirmText"></p>
             <div class="d-flex gap-2 justify-content-end">
               <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>

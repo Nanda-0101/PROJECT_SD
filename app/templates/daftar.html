@@ -3,8 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- #WARNA warna bilah alamat browser di HP. -->
     <meta name="theme-color" content="#eef2f9" />
     <title>Daftar · Sakit-Learn</title>
+    <!-- #WARNA warna ikon tab  %230a6cf0 -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230a6cf0'/%3E%3Cpath d='M16 25.5s-8.5-5.2-8.5-11.1A4.9 4.9 0 0 1 16 11.6a4.9 4.9 0 0 1 8.5 2.8c0 5.9-8.5 11.1-8.5 11.1z' fill='white'/%3E%3C/svg%3E" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,9 +33,13 @@
     {% set form = form or {} %}
 
     <main class="container pb-5" id="main">
+      <!-- #fungsi untuk menampilkan Pembungkus Halaman Daftar beserta semburat warna latar -->
       <div class="auth-wrap">
+        <!-- #fungsi untuk menampilkan Kartu Pendaftaran berlatar kaca -->
         <div class="auth-card auth-card-lg glass">
+          <!-- #fungsi untuk menampilkan Kepala Kartu berisi ikon, judul Buat Akun, dan subjudul -->
           <div class="auth-header">
+            <!-- #fungsi untuk menampilkan Ikon Kartu berbentuk orang dengan tanda tambah beserta gelombangnya -->
             <span class="auth-logo"><i class="bi bi-person-plus-fill" aria-hidden="true"></i></span>
             <h1>Buat Akun</h1>
             <p>Mulai pantau status berat badan Anda</p>
@@ -40,26 +47,31 @@
 
           <div class="auth-body">
             <!-- Manfaat akun -->
+            <!-- #fungsi untuk menampilkan Tiga Chip Manfaat Akun -->
             <ul class="perks list-unstyled">
               <li><i class="bi bi-bar-chart-line" aria-hidden="true"></i> Peluang 4 kategori</li>
               <li><i class="bi bi-clock-history" aria-hidden="true"></i> Riwayat tersimpan</li>
               <li><i class="bi bi-shield-lock" aria-hidden="true"></i> Password aman</li>
             </ul>
 
-            <!-- Bar kemajuan. Lebarnya diisi daftar.js -->
+            <!-- Bar kemajuan -->
+            <!-- #fungsi untuk menampilkan Bar Kemajuan Form yang terisi tiap kolom valid -->
             <div class="form-progress mb-3" aria-hidden="true"><span id="formProgress"></span></div>
 
+            <!-- #fungsi untuk menampilkan Tempat Pesan Galat dari server, misalnya username sudah dipakai -->
             <div id="formAlert" aria-live="polite">
               {% if error %}
               <div class="alert alert-danger py-2 mb-3" role="alert">{{ error }}</div>
               {% endif %}
             </div>
 
+            <!-- #fungsi untuk menampilkan Form Pendaftaran yang dikirim ke route daftar -->
             <form id="signupForm" method="POST" action="{{ url_for('main.daftar') }}" novalidate>
 
               <!-- Nama lengkap -->
               <div class="mb-3 field">
                 <label class="form-label" for="nama_lengkap">Nama lengkap</label>
+                <!-- #fungsi untuk menampilkan Kolom Nama Lengkap -->
                 <div class="input-group has-validation">
                   <span class="input-group-text"><i class="bi bi-person" aria-hidden="true"></i></span>
                   <input
@@ -80,6 +92,7 @@
               <!-- Username -->
               <div class="mb-3 field">
                 <label class="form-label" for="username">Username</label>
+                <!-- #fungsi untuk menampilkan Kolom Username -->
                 <div class="input-group has-validation">
                   <span class="input-group-text"><i class="bi bi-at" aria-hidden="true"></i></span>
                   <input
@@ -102,7 +115,14 @@
 
               <!-- Password -->
               <div class="mb-3 field">
-                <label class="form-label" for="password">Password</label>
+                <div class="d-flex justify-content-between align-items-end">
+                  <label class="form-label" for="password">Password</label>
+                  <!-- #fungsi untuk menampilkan Tombol Buat Password Acak. (daftar.js) -->
+                  <button type="button" class="btn-gen" id="btnGenPw">
+                    <i class="bi bi-magic" aria-hidden="true"></i> Buat acak
+                  </button>
+                </div>
+                <!-- #fungsi untuk menampilkan Kolom Password -->
                 <div class="input-group has-validation">
                   <span class="input-group-text"><i class="bi bi-lock" aria-hidden="true"></i></span>
                   <input
@@ -115,12 +135,19 @@
                     maxlength="128"
                     required
                   />
+                  <!-- #fungsi untuk menampilkan Tombol Mata untuk menampilkan atau menyembunyikan password -->
                   <button class="btn btn-outline-secondary pw-toggle" type="button" data-target="password" aria-label="Tampilkan password">
                     <i class="bi bi-eye" aria-hidden="true"></i>
                   </button>
                   <div class="invalid-feedback">{{ errors.get('password') or 'Password minimal 8 karakter dan memuat huruf serta angka.' }}</div>
                 </div>
 
+                <!-- #fungsi untuk menampilkan Peringatan Caps Lock saat kolom password difokus -->
+                <div class="caps-warning" data-for="password" hidden>
+                  <i class="bi bi-capslock-fill" aria-hidden="true"></i> Caps Lock sedang aktif
+                </div>
+
+                <!-- #fungsi untuk menampilkan Meter Kekuatan Password berupa empat kotak dan label -->
                 <div class="strength-row" aria-live="polite">
                   <div class="strength" id="strength" data-level="0" aria-hidden="true">
                     <span></span><span></span><span></span><span></span>
@@ -128,6 +155,7 @@
                   <span class="strength-label" id="strengthLabel">Belum diisi</span>
                 </div>
 
+                <!-- #fungsi untuk menampilkan Daftar Syarat Password dengan ikon yang berubah menjadi centang -->
                 <ul class="pw-rules" id="pwRules">
                   <li data-rule="len"><i class="bi bi-circle" aria-hidden="true"></i> Minimal 8 karakter</li>
                   <li data-rule="letter"><i class="bi bi-circle" aria-hidden="true"></i> Ada huruf</li>
@@ -139,6 +167,7 @@
               <!-- Ulangi password -->
               <div class="mb-3 field">
                 <label class="form-label" for="password2">Ulangi password</label>
+                <!-- #fungsi untuk menampilkan Kolom Ulangi Password -->
                 <div class="input-group has-validation">
                   <span class="input-group-text"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
                   <input
@@ -151,14 +180,21 @@
                     maxlength="128"
                     required
                   />
+                  <!-- #fungsi untuk menampilkan Tombol Mata untuk kolom ulangi password -->
                   <button class="btn btn-outline-secondary pw-toggle" type="button" data-target="password2" aria-label="Tampilkan password">
                     <i class="bi bi-eye" aria-hidden="true"></i>
                   </button>
                   <div class="invalid-feedback">{{ errors.get('password2') or 'Konfirmasi password tidak cocok.' }}</div>
                 </div>
+
+                <!-- #fungsi untuk menampilkan Peringatan Caps Lock pada kolom ulangi password -->
+                <div class="caps-warning" data-for="password2" hidden>
+                  <i class="bi bi-capslock-fill" aria-hidden="true"></i> Caps Lock sedang aktif
+                </div>
               </div>
 
               <!-- Persetujuan -->
+              <!-- #fungsi untuk menampilkan Kotak Persetujuan bahwa hasil bukan diagnosis medis -->
               <div class="mb-3 field agree">
                 <div class="form-check">
                   <input
@@ -176,11 +212,13 @@
                 </div>
               </div>
 
+              <!-- #fungsi untuk menampilkan Tombol Buat Akun yang berubah menjadi spinner saat dikirim -->
               <button type="submit" class="btn btn-sl btn-lg w-100" id="btnSignup">
                 <i class="bi bi-person-plus me-1" aria-hidden="true"></i> Buat akun
               </button>
             </form>
 
+            <!-- #fungsi untuk menampilkan Tautan ke halaman Masuk bagi yang sudah punya akun -->
             <p class="auth-switch">Sudah punya akun? <a href="{{ url_for('main.masuk') }}">Masuk</a></p>
           </div>
         </div>

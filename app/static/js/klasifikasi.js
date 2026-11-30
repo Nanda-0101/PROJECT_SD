@@ -1,12 +1,10 @@
-/* Halaman Klasifikasi: kirim 14 fitur mentah ke /api/ml/predict (Flask),
-   render hasil dengan probabilitas per model (LightGBM, MLP, Ensemble) + feedback.
-   Sesuai model Ensemble v3 (dataset Obesity Koklu & Sulak, 2024). */
 (() => {
   "use strict";
 
   // Harus SAMA PERSIS dengan config["class_names"] di HF Hub
   const CLASS_LABELS = ["Underweight", "Normal", "Overweight", "Obesity"];
 
+  // #WARNA pusat pengaturan warna, ikon, dan latar untuk setiap kategori hasil. Ubah color, bg, dan border di sini untuk mengganti tampilan kategori pada kartu, badge, dan batang probabilitas.
   const META = {
     Underweight: {
       color: "#06b6d4",
@@ -38,6 +36,7 @@
     },
   };
 
+  // #fungsi menyediakan teks rekomendasi yang akan ditampilkan sesuai kategori hasil.
   const RECOMMENDATIONS = {
     Underweight: "Tingkatkan asupan kalori bergizi dan konsultasikan ke ahli gizi.",
     Normal: "Pertahankan pola makan sehat dan aktivitas fisik rutin.",
@@ -45,6 +44,7 @@
     Obesity: "Segera konsultasi ke dokter atau ahli gizi untuk program penurunan berat badan.",
   };
 
+  // #fungsi menentukan daftar 14 nama fitur yang dibaca dari Form Klasifikasi.
   const FEATURE_FIELDS = [
     "Sex", "Age", "Height",
     "Overweight_Obese_Family", "Consumption_of_Fast_Food",
@@ -63,7 +63,8 @@
   const escapeHtml = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---------- Helper: argmax per-model ---------- */
+  /* Helper: argmax per-model */
+  // #fungsi untuk menentukan kategori dengan nilai probabilitas paling tinggi.
   function argmaxLabel(probMap) {
     if (!probMap) return null;
     let best = CLASS_LABELS[0];
@@ -73,7 +74,8 @@
     return best;
   }
 
-  /* ---------- Normalisasi respons backend ---------- */
+  /* Normalisasi respons backend */
+  // #fungsi untuk menyiapkan data respons prediksi agar bisa dipakai oleh komponen tampilan hasil.
   function normalize(apiData) {
     const hasPerModel = apiData.lgbm && apiData.mlp && apiData.ensemble;
     let ensemble, lgbm, mlp;
@@ -119,7 +121,9 @@
     };
   }
 
-  /* ---------- Bar probabilitas (satu kelas) ---------- */
+  /* Bar probabilitas (satu kelas) */
+  // #fungsi untuk menampilkan Satu Baris Probabilitas, ikon kategori, badge Terpilih, angka persen, dan batang berwarna.
+  // #WARNA warna baris mengikuti META[label].color.
   function renderProbBar(label, pct, isWinner) {
     const m = META[label];
     return `
@@ -138,7 +142,9 @@
       </div>`;
   }
 
-  /* ---------- Kartu probabilitas untuk satu model ---------- */
+  /* Kartu probabilitas untuk satu model */
+  // #fungsi untuk menampilkan Kartu Probabilitas satu model, beserta baris probabilitas setiap kategori.
+  // #WARNA warna aksen kartu berasal dari parameter accent yang dikirim saat hasil dirakit.
   function renderModelCard({ title, icon, badge, accent, probMap, subtitle }) {
     // Pemenang = argmax probabilitas model ini (bukan pemenang global)
     const modelWinner = argmaxLabel(probMap);
@@ -168,7 +174,9 @@
       </div>`;
   }
 
-  /* ---------- Tabel perbandingan ---------- */
+  /* Tabel perbandingan */
+  // #fungsi untuk menampilkan Tabel Perbandingan nilai probabilitas LightGBM, MLP, dan Ensemble.
+  // #WARNA warna tiap model diatur pada properti color dalam modelList di bawah fungsi ini.
   function renderCompareTable(lgbm, mlp, ensemble, winnerLabel) {
     const modelList = [
       { key: "lgbm", title: "LightGBM", color: "#8b5cf6", icon: "bi-lightning-charge-fill", data: lgbm },
@@ -242,7 +250,9 @@
       </div>`;
   }
 
-  /* ---------- Hero winner (pakai pemenang ENSEMBLE) ---------- */
+  /* Hero winner (pakai pemenang ENSEMBLE) */
+  // #fungsi untuk menampilkan Kartu Hasil Utama berisi kategori terpilih dan tingkat keyakinan.
+  // #WARNA warna kartu diambil dari META kategori pemenang.
   function renderHeroCard(winnerLabel, confidence) {
     const m = META[winnerLabel];
     return `
@@ -265,7 +275,8 @@
       </div>`;
   }
 
-  /* ---------- Feedback card ---------- */
+  /* Feedback card */
+  // #fungsi untuk menampilkan Kartu Umpan Balik agar pengguna dapat menilai ketepatan hasil klasifikasi.
   function renderFeedbackCard(idPrediction) {
     if (!idPrediction) return "";
     return `
@@ -292,7 +303,8 @@
       </div>`;
   }
 
-  /* ---------- Render hasil lengkap ---------- */
+  /* Render hasil lengkap */
+  // #fungsi untuk merakit dan menampilkan seluruh hasil: kartu utama, kartu probabilitas, tabel perbandingan, rekomendasi, umpan balik, dan disclaimer.
   function renderResult(apiData) {
     const {
       ensemble, lgbm, mlp,
@@ -425,7 +437,8 @@
     }
   }
 
-  /* ---------- Loading / Error ---------- */
+  /* Loading / Error */
+  // #fungsi untuk menampilkan keadaan tombol saat proses klasifikasi berjalan atau selesai.
   function setLoading(on) {
     submitBtn.disabled = on;
     submitBtn.innerHTML = on
@@ -433,6 +446,7 @@
       : `<i class="bi bi-search me-1" aria-hidden="true"></i> Klasifikasi`;
   }
 
+  // #fungsi untuk menampilkan Kotak Pesan Kesalahan jika proses klasifikasi gagal.
   function showError(msg) {
     container.innerHTML = `
       <div class="sl-card mt-3"><div class="sl-card-body text-center">
@@ -442,7 +456,8 @@
       </div></div>`;
   }
 
-  /* ---------- Submit ---------- */
+  /* Submit */
+  // #fungsi untuk memproses pengiriman Form Klasifikasi, memanggil layanan prediksi, lalu menampilkan hasilnya.
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     form.classList.add("was-validated");
@@ -484,7 +499,8 @@
     }
   });
 
-  /* ---------- Reset ---------- */
+  /* Reset */
+  // #fungsi untuk mengembalikan Form dan Area Hasil ke tampilan awal ketika tombol Reset ditekan.
   form.addEventListener("reset", () => {
     form.classList.remove("was-validated");
     container.innerHTML = emptyHtml;

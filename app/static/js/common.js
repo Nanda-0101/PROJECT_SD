@@ -11,6 +11,7 @@
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (n, digits = 1) => Number(n).toFixed(digits);
 
+  // #fungsi untuk menampilkan Notifikasi Toast sementara, seperti pesan sukses, gagal, peringatan, atau informasi.
   function toast(message, type = "success") {
     const host = document.getElementById("toastContainer");
     if (!host) return;
@@ -27,6 +28,7 @@
     new bootstrap.Toast(el, { delay: 3500 }).show();
   }
 
+  // #fungsi untuk mengganti isi tombol menjadi indikator loading dan mengembalikannya setelah proses selesai.
   function setLoading(button, loading, loadingText = "Memproses...") {
     if (loading) {
       button.dataset.label = button.innerHTML;
@@ -38,6 +40,7 @@
     }
   }
 
+  // #fungsi untuk menampilkan Kotak Alert dengan jenis pesan dan teks yang diberikan.
   function showAlert(container, message, type = "danger") {
     container.innerHTML = `<div class="alert alert-${type} py-2 mb-3" role="alert"></div>`;
     container.firstElementChild.textContent = message;
@@ -46,6 +49,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  // #fungsi untuk mengatur titik cahaya pada kartu kaca dan gerakan lembut latar belakang mengikuti posisi kursor.
   if (canHover && !reduced) {
     document.addEventListener("pointermove", (e) => {
       const card = e.target.closest?.(".glass-spot");
@@ -66,11 +70,13 @@
     }, { passive: true });
   }
 
+  // #fungsi untuk mengubah keadaan Navbar saat halaman digulir; warna dan tampilannya ditentukan oleh common.css.
   const navHost = document.getElementById("site-navbar");
   const onScroll = () => navHost && navHost.classList.toggle("is-scrolled", scrollY > 8);
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // #fungsi untuk menampilkan Animasi Hitung Naik pada elemen yang memiliki atribut data-count.
   function countUp(el, to = Number(el.dataset.count), { duration = 1100 } = {}) {
     const decimals = Number(el.dataset.decimals || 0), suffix = el.dataset.suffix || "";
     const fmtNum = (n) =>
@@ -84,6 +90,7 @@
     };
     requestAnimationFrame(step);
   }
+  // #fungsi untuk memulai animasi hitung naik saat elemen masuk ke area yang terlihat di layar.
   function observeCounts(root = document) {
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (en.isIntersecting) { countUp(en.target); io.unobserve(en.target); }

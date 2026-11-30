@@ -1,21 +1,52 @@
+/* ==========================================================================
+   Warna merek
+     --sl-blue        biru utama untuk tombol, tautan, ikon, dan penekanan
+     --sl-blue-deep   biru tua untuk ujung gradasi dan teks penekanan
+     --sl-blue-sky    biru muda untuk awal gradasi tombol dan kartu biru
+     --sl-blue-soft   turunan otomatis dari --sl-blue, tidak perlu diganti
+     --sl-blue-light  biru terang untuk ujung gradasi kelas bg-grad-blue
+     --sl-footer-from warna awal gradasi footer di dasar halaman
+     --sl-footer-to   warna akhir gradasi footer di dasar halaman
+
+   Warna teks dan garis
+     --sl-ink         teks paling gelap untuk judul dan angka besar
+     --sl-text        teks isi biasa
+     --sl-muted       teks redup untuk keterangan
+     --sl-line        garis tipis pemisah
+
+   Warna kategori hasil, dipakai kelas cat-under, cat-normal, cat-over, cat-obese
+     --c-under        Underweight
+     --c-normal       Normal weight
+     --c-over         Overweight
+     --c-obese        Obese
+
+   Warna kaca
+     --glass, --glass-strong, --glass-edge, --glass-shadow
+   ========================================================================== */
+
 /* ---------- 1. Token desain ---------- */
+/* #WARNA pusat token warna yang dipakai bersama halaman Login, Klasifikasi, dan Tentang. Ubah nilai di bawah untuk mengganti warna global tanpa mengubah tiap komponen satu per satu. */
 :root {
-  --sl-blue: #0a6cf0;
-  --sl-blue-deep: #0650b8;
-  --sl-blue-soft: rgba(10, 108, 240, .10);
-  --sl-ink: #14171f;
-  --sl-text: #2b303b;
-  --sl-muted: #697083;
-  --sl-line: rgba(20, 23, 31, .08);
+  --sl-blue: #0a6cf0; /* #WARNA biru utama. Tombol, tautan, ikon, cincin fokus, dan semburat */
+  --sl-blue-deep: #0650b8; /* #WARNA biru tua. Ujung gradasi tombol dan kartu biru */
+  --sl-blue-sky: #3b8dff; /* #WARNA biru muda. Awal gradasi tombol, kartu biru, dan garis kemajuan */
+  --sl-blue-light: #5aa2ff; /* #WARNA biru terang. Ujung gradasi pada kelas bg-grad-blue */
+  --sl-footer-from: #1a7ad8; /* #WARNA warna awal gradasi footer di dasar halaman */
+  --sl-footer-to: #0e5cc4; /* #WARNA warna akhir gradasi footer di dasar halaman */
+  --sl-blue-soft: color-mix(in srgb, var(--sl-blue) 10%, transparent); /* #WARNA turunan otomatis dari --sl-blue untuk latar ikon dan chip */
+  --sl-ink: #14171f; /* #WARNA teks paling gelap. Judul, angka besar, dan bulatan nomor langkah */
+  --sl-text: #2b303b; /* #WARNA teks isi biasa */
+  --sl-muted: #697083; /* #WARNA teks redup untuk keterangan dan subjudul */
+  --sl-line: rgba(20, 23, 31, .08); /* #WARNA garis tipis pemisah tabel dan kartu */
 
-  --c-under: #06b6d4;
-  --c-normal: #16a34a;
-  --c-over: #f5a700;
-  --c-obese: #e5384f;
+  --c-under: #06b6d4; /* #WARNA cyan untuk kategori Underweight */
+  --c-normal: #16a34a; /* #WARNA hijau untuk kategori Normal weight */
+  --c-over: #f5a700; /* #WARNA kuning untuk kategori Overweight */
+  --c-obese: #e5384f; /* #WARNA merah untuk kategori Obese */
 
-  --glass: rgba(255, 255, 255, .58);
-  --glass-strong: rgba(255, 255, 255, .80);
-  --glass-edge: rgba(255, 255, 255, .78);
+  --glass: rgba(255, 255, 255, .58); /* #WARNA latar kaca biasa. Untuk tema gelap ganti ke warna gelap transparan */
+  --glass-strong: rgba(255, 255, 255, .80); /* #WARNA latar kaca pekat untuk navbar dan kartu penting */
+  --glass-edge: rgba(255, 255, 255, .78); /* #WARNA tepi kaca yang tampak seperti kilau */
   --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 14px 40px -14px rgba(30, 50, 100, .22), 0 2px 6px rgba(30, 50, 100, .05);
 
   --r-sm: 12px;
@@ -24,18 +55,18 @@
   --r-xl: 36px;
 
   /* selaraskan variabel Bootstrap */
-  --bs-primary: #0a6cf0;
-  --bs-primary-rgb: 10, 108, 240;
-  --bs-link-color: #0a6cf0;
-  --bs-link-hover-color: #0650b8;
-  --bs-body-color: #2b303b;
+  --bs-primary: var(--sl-blue);
+  --bs-primary-rgb: 10, 108, 240; /* #WARNA angka RGB dari --sl-blue untuk Bootstrap */
+  --bs-link-color: var(--sl-blue); /* #WARNA tidak dipakai Bootstrap 5.3, warna tautan diatur oleh aturan a di bagian bawah file ini */
+  --bs-link-hover-color: var(--sl-blue-deep); /* #WARNA sama seperti di atas, tidak dipakai Bootstrap 5.3 */
+  --bs-body-color: var(--sl-text); /* #WARNA warna teks dasar Bootstrap, mengikuti --sl-text */
   --bs-body-font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --bs-body-font-size: .95rem;
   --bs-border-radius: 14px;
 }
 
 /* ---------- 2. Dasar & latar ---------- */
-html { background: #eef2f9; scroll-behavior: smooth; }
+html { background: #eef2f9; /* #WARNA latar dasar halaman di belakang semua kaca */ scroll-behavior: smooth; }
 body {
   font-family: var(--bs-body-font-family);
   background: transparent;
@@ -45,6 +76,7 @@ body {
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
 }
+/* #fungsi untuk menampilkan Bola Warna Latar di belakang kaca (biru kanan atas, ungu kiri, cyan kanan bawah) */
 /* Bola warna di belakang kaca, tanpa ini efek blur tidak terlihat. */
 body::before {
   content: "";
@@ -53,14 +85,18 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(38vmax 38vmax at calc(88% + var(--px, 0) * 40px) calc(6% + var(--py, 0) * 40px), rgba(10, 108, 240, .26), transparent 62%),
-    radial-gradient(34vmax 34vmax at calc(6% + var(--px, 0) * -30px) calc(42% + var(--py, 0) * -30px), rgba(130, 100, 255, .16), transparent 62%),
-    radial-gradient(44vmax 44vmax at 72% 98%, rgba(6, 182, 212, .18), transparent 62%);
+    radial-gradient(38vmax 38vmax at calc(88% + var(--px, 0) * 40px) calc(6% + var(--py, 0) * 40px), color-mix(in srgb, var(--sl-blue) 26%, transparent), transparent 62%),
+    radial-gradient(34vmax 34vmax at calc(6% + var(--px, 0) * -30px) calc(42% + var(--py, 0) * -30px), rgba(130, 100, 255, .16) /* #WARNA bola ungu lembut di kiri halaman */, transparent 62%),
+    radial-gradient(44vmax 44vmax at 72% 98%, color-mix(in srgb, var(--c-under) 18%, transparent), transparent 62%);
 }
 main { flex: 1; width: 100%; padding-top: 1.1rem; }
 h1, h2, h3, h4, h5, h6 { color: var(--sl-ink); letter-spacing: -.02em; }
-a { text-decoration: none; }
-:focus-visible { outline: 3px solid rgba(10, 108, 240, .45); outline-offset: 2px; border-radius: 8px; }
+/* #fungsi untuk menampilkan Warna Tautan biasa di seluruh situs.
+   #WARNA warna tautan memakai --sl-blue dan saat disorot memakai --sl-blue-deep.
+   Aturan ini perlu karena Bootstrap 5.3 mewarnai tautan lewat --bs-link-color-rgb, bukan lewat --bs-link-color. */
+a { text-decoration: none; color: var(--sl-blue); }
+a:hover, a:focus-visible { color: var(--sl-blue-deep); }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--sl-blue) 45%, transparent); outline-offset: 2px; border-radius: 8px; }
 .skip-link { position: absolute; z-index: 2000; background: #fff; padding: .5rem 1rem; border-radius: 0 0 12px 0; }
 .text-muted { color: var(--sl-muted) !important; }
 
@@ -69,6 +105,7 @@ a { text-decoration: none; }
 .section-title { display: flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.35rem; letter-spacing: -.03em; margin: 2.2rem 0 1rem; }
 .section-title i { color: var(--sl-blue); }
 
+/* #fungsi untuk menampilkan gaya Kartu Kaca, termasuk latar, garis tepi, bayangan, dan radius. Halaman Login dan Tentang menggunakannya. */
 /* ---------- 3. Kaca ---------- */
 .glass {
   background: var(--glass);
@@ -135,18 +172,18 @@ a { text-decoration: none; }
   transition: background .2s, color .2s, transform .2s;
 }
 .nav-link-custom i { margin-right: .35rem; }
-.nav-link-custom:hover { background: rgba(20, 23, 31, .06); }
-.nav-link-custom.active { background: var(--sl-ink); color: #fff !important; box-shadow: 0 6px 16px -6px rgba(20, 23, 31, .6); }
+.nav-link-custom:hover { background: color-mix(in srgb, var(--sl-ink) 6%, transparent); }
+.nav-link-custom.active { background: var(--sl-ink); color: #fff !important; box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--sl-ink) 60%, transparent); }
 .nav-link-custom .lock-icon { margin: 0 0 0 .3rem; font-size: .68rem; opacity: .6; }
-.navbar-toggler { border: 0; border-radius: 14px; padding: .45rem .6rem; background: rgba(20, 23, 31, .05); }
-.navbar-toggler:focus { box-shadow: 0 0 0 3px rgba(10, 108, 240, .25); }
+.navbar-toggler { border: 0; border-radius: 14px; padding: .45rem .6rem; background: color-mix(in srgb, var(--sl-ink) 5%, transparent); }
+.navbar-toggler:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--sl-blue) 25%, transparent); }
 .user-chip {
   display: inline-flex; align-items: center; gap: .5rem;
   padding: .28rem .85rem .28rem .3rem; border-radius: 999px;
   background: rgba(255, 255, 255, .7); border: 1px solid var(--glass-edge);
   font-weight: 600; font-size: .85rem; color: var(--sl-ink);
 }
-.user-chip .avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #3d8bff, #0a6cf0); }
+.user-chip .avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--sl-blue-sky), var(--sl-blue)); /* #WARNA lingkaran avatar pengguna di navbar, mengikuti --sl-blue-sky dan --sl-blue */ }
 @media (max-width: 991.98px) {
   .navbar-collapse { padding: .75rem .25rem .5rem; }
   .nav-link-custom { margin: 2px 0; }
@@ -158,10 +195,10 @@ a { text-decoration: none; }
 .btn-sl {
   --bs-btn-color: #fff; --bs-btn-hover-color: #fff; --bs-btn-active-color: #fff; --bs-btn-disabled-color: #fff;
   color: #fff; border: 0; padding: .7rem 1.5rem;
-  background: linear-gradient(180deg, #3b8dff 0%, #0a6cf0 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 10px 22px -8px rgba(10, 108, 240, .7);
+  background: linear-gradient(180deg, var(--sl-blue-sky) 0%, var(--sl-blue) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 10px 22px -8px color-mix(in srgb, var(--sl-blue) 70%, transparent);
 }
-.btn-sl:hover, .btn-sl:focus-visible { color: #fff; filter: brightness(1.06); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 14px 28px -8px rgba(10, 108, 240, .75); }
+.btn-sl:hover, .btn-sl:focus-visible { color: #fff; filter: brightness(1.06); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 14px 28px -8px color-mix(in srgb, var(--sl-blue) 75%, transparent); }
 .btn-sl:disabled { opacity: .7; transform: none; }
 .btn-sl.btn-sm { padding: .42rem 1rem; }
 .btn-glass {
@@ -171,7 +208,7 @@ a { text-decoration: none; }
 }
 .btn-glass:hover { background: rgba(255, 255, 255, .9); color: var(--sl-ink); }
 .btn-outline-primary { --bs-btn-color: var(--sl-blue); --bs-btn-border-color: var(--sl-blue); --bs-btn-hover-bg: var(--sl-blue); --bs-btn-hover-border-color: var(--sl-blue); --bs-btn-active-bg: var(--sl-blue-deep); background: rgba(255, 255, 255, .5); }
-.btn-outline-secondary { --bs-btn-color: #4b5262; --bs-btn-border-color: rgba(20, 23, 31, .25); --bs-btn-hover-bg: rgba(20, 23, 31, .85); --bs-btn-hover-border-color: transparent; background: rgba(255, 255, 255, .5); }
+.btn-outline-secondary { --bs-btn-color: #4b5262; --bs-btn-border-color: color-mix(in srgb, var(--sl-ink) 25%, transparent); --bs-btn-hover-bg: color-mix(in srgb, var(--sl-ink) 85%, transparent); --bs-btn-hover-border-color: transparent; background: rgba(255, 255, 255, .5); }
 .btn-outline-success { --bs-btn-color: #138a43; --bs-btn-border-color: #138a43; --bs-btn-hover-bg: #138a43; --bs-btn-hover-border-color: #138a43; background: rgba(255, 255, 255, .5); }
 .btn-outline-danger { --bs-btn-color: var(--c-obese); --bs-btn-border-color: var(--c-obese); --bs-btn-hover-bg: var(--c-obese); --bs-btn-hover-border-color: var(--c-obese); background: rgba(255, 255, 255, .5); }
 .btn-link { color: var(--sl-blue); font-weight: 600; text-decoration: none; }
@@ -180,24 +217,24 @@ a { text-decoration: none; }
 .form-label { font-weight: 600; font-size: .85rem; color: var(--sl-ink); margin-bottom: .4rem; }
 .input-group, .form-control, .form-select { --bs-border-radius: 14px; }
 .form-control, .form-select {
-  background-color: rgba(255, 255, 255, .82); border: 1px solid rgba(20, 23, 31, .12);
-  padding: .72rem .95rem; color: var(--sl-ink); box-shadow: inset 0 1px 2px rgba(20, 23, 31, .04);
+  background-color: rgba(255, 255, 255, .82); border: 1px solid color-mix(in srgb, var(--sl-ink) 12%, transparent);
+  padding: .72rem .95rem; color: var(--sl-ink); box-shadow: inset 0 1px 2px color-mix(in srgb, var(--sl-ink) 4%, transparent);
 }
 .form-control::placeholder { color: #9aa1b2; }
-.form-control:focus, .form-select:focus { background-color: #fff; border-color: var(--sl-blue); box-shadow: 0 0 0 4px rgba(10, 108, 240, .16); }
-.input-group-text { background: rgba(240, 243, 249, .9); border: 1px solid rgba(20, 23, 31, .12); color: #6b7385; padding-inline: .95rem; }
+.form-control:focus, .form-select:focus { background-color: #fff; border-color: var(--sl-blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sl-blue) 16%, transparent); }
+.input-group-text { background: rgba(240, 243, 249, .9); border: 1px solid color-mix(in srgb, var(--sl-ink) 12%, transparent); color: #6b7385; padding-inline: .95rem; }
 .input-group:focus-within .input-group-text { color: var(--sl-blue); border-color: var(--sl-blue); }
 .form-text { color: var(--sl-muted); font-size: .78rem; }
-.form-range::-webkit-slider-thumb { background: var(--sl-blue); box-shadow: 0 0 0 4px #fff, 0 2px 8px rgba(10, 108, 240, .5); }
-.form-range::-moz-range-thumb { background: var(--sl-blue); border: 0; box-shadow: 0 0 0 4px #fff, 0 2px 8px rgba(10, 108, 240, .5); }
-.form-range::-webkit-slider-runnable-track { background: rgba(20, 23, 31, .1); height: .45rem; border-radius: 99px; }
-.form-range::-moz-range-track { background: rgba(20, 23, 31, .1); height: .45rem; border-radius: 99px; }
+.form-range::-webkit-slider-thumb { background: var(--sl-blue); box-shadow: 0 0 0 4px #fff, 0 2px 8px color-mix(in srgb, var(--sl-blue) 50%, transparent); }
+.form-range::-moz-range-thumb { background: var(--sl-blue); border: 0; box-shadow: 0 0 0 4px #fff, 0 2px 8px color-mix(in srgb, var(--sl-blue) 50%, transparent); }
+.form-range::-webkit-slider-runnable-track { background: color-mix(in srgb, var(--sl-ink) 10%, transparent); height: .45rem; border-radius: 99px; }
+.form-range::-moz-range-track { background: color-mix(in srgb, var(--sl-ink) 10%, transparent); height: .45rem; border-radius: 99px; }
 
-.note { display: flex; gap: .6rem; align-items: flex-start; padding: .8rem 1rem; border-radius: 14px; font-size: .86rem; background: rgba(20, 23, 31, .045); color: var(--sl-text); }
+.note { display: flex; gap: .6rem; align-items: flex-start; padding: .8rem 1rem; border-radius: 14px; font-size: .86rem; background: color-mix(in srgb, var(--sl-ink) 4.5%, transparent); color: var(--sl-text); }
 .note i { margin-top: .12rem; }
-.note-privacy { background: rgba(22, 163, 74, .10); color: #11693a; }
-.info-box { display: flex; gap: .6rem; padding: .8rem 1rem; border-radius: 14px; font-size: .86rem; background: rgba(20, 23, 31, .045); }
-.privacy-box { display: flex; gap: .6rem; padding: .8rem 1rem; border-radius: 14px; font-size: .86rem; background: rgba(22, 163, 74, .10); color: #11693a; }
+.note-privacy { background: color-mix(in srgb, var(--c-normal) 10%, transparent); color: #11693a; }
+.info-box { display: flex; gap: .6rem; padding: .8rem 1rem; border-radius: 14px; font-size: .86rem; background: color-mix(in srgb, var(--sl-ink) 4.5%, transparent); }
+.privacy-box { display: flex; gap: .6rem; padding: .8rem 1rem; border-radius: 14px; font-size: .86rem; background: color-mix(in srgb, var(--c-normal) 10%, transparent); color: #11693a; }
 
 /* ---------- 7. Kartu statistik, info model, badge ---------- */
 .stat-card {
@@ -211,7 +248,7 @@ a { text-decoration: none; }
 .stat-card .stat-value { font-size: 1.85rem; font-weight: 800; letter-spacing: -.03em; color: var(--sl-ink); line-height: 1.05; font-variant-numeric: tabular-nums; }
 .stat-card .stat-label { color: var(--sl-muted); font-size: .8rem; margin-top: .3rem; }
 
-.model-info { background: rgba(20, 23, 31, .04); border-radius: var(--r-md); padding: 1.15rem 1.25rem; }
+.model-info { background: color-mix(in srgb, var(--sl-ink) 4%, transparent); border-radius: var(--r-md); padding: 1.15rem 1.25rem; }
 .model-info .model-name { font-weight: 700; color: var(--sl-ink); }
 .weight-badge {
   display: inline-flex; align-items: center; gap: .35rem; padding: .38rem .85rem; border-radius: 999px;
@@ -226,11 +263,11 @@ a { text-decoration: none; }
 .cat-over { --cat: var(--c-over); } .cat-obese { --cat: var(--c-obese); }
 .cat-pill { display: inline-flex; align-items: center; padding: .22rem .8rem; border-radius: 999px; font-size: .76rem; font-weight: 700; color: #fff; background: var(--cat, #999); white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
 .cat-pill.cat-over { color: #fff; text-shadow: 0 1px 1px rgba(120, 80, 0, .35); }
-.bg-grad-green { background: linear-gradient(135deg, #16a34a, #4ade80); }
-.bg-grad-orange { background: linear-gradient(135deg, #f5a700, #fcd34d); }
-.bg-grad-red { background: linear-gradient(135deg, #e5384f, #fb7185); }
-.bg-grad-cyan { background: linear-gradient(135deg, #06b6d4, #67e8f9); }
-.bg-grad-blue { background: linear-gradient(135deg, #0a6cf0, #5aa2ff); }
+.bg-grad-green { background: linear-gradient(135deg, var(--c-normal), #4ade80); }
+.bg-grad-orange { background: linear-gradient(135deg, var(--c-over), #fcd34d); }
+.bg-grad-red { background: linear-gradient(135deg, var(--c-obese), #fb7185); }
+.bg-grad-cyan { background: linear-gradient(135deg, var(--c-under), #67e8f9); }
+.bg-grad-blue { background: linear-gradient(135deg, var(--sl-blue), var(--sl-blue-light)); /* #WARNA mengikuti --sl-blue dan --sl-blue-light */ }
 
 /* ---------- 9. Skala BMI ---------- */
 .spectrum-track { position: relative; padding-top: 6px; }
@@ -265,16 +302,16 @@ a { text-decoration: none; }
 .alert { border-radius: 14px; border: 0; }
 
 /* ---------- 11. Tabel ---------- */
-.table { --bs-table-bg: transparent; --bs-table-hover-bg: rgba(10, 108, 240, .05); --bs-table-border-color: var(--sl-line); font-size: .88rem; }
-.table > thead > tr > th { background: rgba(20, 23, 31, .04); color: var(--sl-muted); font-size: .76rem; font-weight: 700; border-bottom: 0; padding: .75rem .85rem; white-space: nowrap; }
+.table { --bs-table-bg: transparent; --bs-table-hover-bg: color-mix(in srgb, var(--sl-blue) 5%, transparent); --bs-table-border-color: var(--sl-line); font-size: .88rem; }
+.table > thead > tr > th { background: color-mix(in srgb, var(--sl-ink) 4%, transparent); color: var(--sl-muted); font-size: .76rem; font-weight: 700; border-bottom: 0; padding: .75rem .85rem; white-space: nowrap; }
 .table > thead > tr > th:first-child { border-radius: 12px 0 0 12px; }
 .table > thead > tr > th:last-child { border-radius: 0 12px 12px 0; }
 .table > tbody > tr > td { padding: .8rem .85rem; }
-.table .row-total > * { background: rgba(20, 23, 31, .04) !important; font-weight: 700; }
+.table .row-total > * { background: color-mix(in srgb, var(--sl-ink) 4%, transparent) !important; font-weight: 700; }
 
 /* ---------- 12. Footer ---------- */
 .site-footer {
-  background: linear-gradient(135deg, #1a7ad8 0%, #0e5cc4 100%);
+  background: linear-gradient(135deg, var(--sl-footer-from) 0%, var(--sl-footer-to) 100%); /* #WARNA mengikuti --sl-footer-from dan --sl-footer-to di bagian root */
   color: #edf3ff;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
@@ -309,6 +346,85 @@ a { text-decoration: none; }
   font-size: 0.80rem;
   letter-spacing: 0.02em;
   font-weight: 600;
+}
+
+/* ---------- 12b. Footer berkolom ---------- */
+/* Menimpa tata letak footer lama yang rata tengah. Kelas lama tetap dipakai. */
+.site-footer__content {
+  max-width: 1100px;
+  text-align: left;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.3fr;
+  gap: 2rem 3rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.site-footer__brand .site-footer__title {
+  font-size: 1.7rem;
+}
+
+.site-footer__brand .site-footer__text {
+  margin: 0.75rem 0 0;
+}
+
+.site-footer h3 {
+  margin: 0 0 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #f7faff;
+}
+
+.site-footer__nav ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__nav a {
+  font-size: 0.88rem;
+  color: rgba(235, 244, 255, 0.82);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.site-footer__nav a:hover,
+.site-footer__nav a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.site-footer__note p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(235, 244, 255, 0.82);
+}
+
+.site-footer__copyright {
+  margin-top: 1.2rem;
+  text-align: left;
+}
+
+@media (max-width: 767.98px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .site-footer__nav ul {
+    justify-items: center;
+  }
+
+  .site-footer__copyright {
+    text-align: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

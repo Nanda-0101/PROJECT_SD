@@ -4,11 +4,14 @@
    ============================================================ */
 
 /* ---------- Placeholder & Util ---------- */
+/* #fungsi untuk menampilkan Ikon Placeholder pada area hasil sebelum prediksi tersedia. */
+/* #WARNA warna ikon placeholder diatur melalui properti color pada blok ini. */
 .placeholder-icon {
   font-size: 4.2rem;
   color: #b6c2e2;
 }
 
+/* #fungsi untuk mengatur jarak Area Hasil saat halaman digulir menuju hasil klasifikasi. */
 #resultContainer {
   scroll-margin-top: 96px; /* navbar sticky */
 }
@@ -17,6 +20,7 @@
    HASIL KLASIFIKASI
    ============================================================ */
 
+/* #fungsi untuk menata seluruh komponen hasil secara vertikal. */
 .result-wrap {
   display: flex;
   flex-direction: column;
@@ -24,6 +28,9 @@
 }
 
 /* ---------- HERO: Winner ---------- */
+/* #fungsi untuk menampilkan Kartu Hasil Utama yang menonjolkan kategori prediksi terpilih. */
+/* #WARNA warna latar, garis tepi, dan bayangan memakai variabel --w-bg, --w-border, dan --w-color yang diisi klasifikasi.js berdasarkan kategori. */
+
 .winner-hero {
   position: relative;
   overflow: hidden;
@@ -49,6 +56,8 @@
   }
 }
 
+/* #fungsi untuk menampilkan Semburat Cahaya dekoratif pada Kartu Hasil Utama. */
+/* #WARNA intensitas warna cahaya mengikuti --w-color dari META di klasifikasi.js. */
 .winner-hero__glow {
   position: absolute;
   inset: -50% -20% auto auto;
@@ -57,6 +66,9 @@
   background: radial-gradient(circle, var(--w-color)33, transparent 70%);
   pointer-events: none;
 }
+
+/* #fungsi untuk menampilkan Kotak Ikon kategori hasil pada Kartu Hasil Utama. */
+/* #WARNA warna ikon mengikuti --w-color dari klasifikasi.js. */
 
 .winner-hero__icon {
   flex: 0 0 auto;
@@ -77,6 +89,8 @@
   min-width: 0;
 }
 
+/* #fungsi untuk menampilkan Label Kecil di atas nama kategori hasil. */
+/* #WARNA teks label memakai --w-color dari klasifikasi.js. */
 .winner-hero__eyebrow {
   font-size: 0.75rem;
   font-weight: 700;
@@ -85,6 +99,8 @@
   color: var(--w-color);
   opacity: 0.8;
 }
+
+/* #fungsi untuk menampilkan Nama Kategori Hasil dengan ukuran judul besar. */
 
 .winner-hero__title {
   margin: 2px 0 10px;
@@ -101,6 +117,8 @@
   margin-bottom: 10px;
 }
 
+/* #fungsi untuk menampilkan Angka Persentase Keyakinan Hasil. */
+/* #WARNA angka persentase mengikuti --w-color dari klasifikasi.js. */
 .winner-hero__conf-value {
   font-size: 1.75rem;
   font-weight: 800;
@@ -114,6 +132,7 @@
   font-weight: 500;
 }
 
+/* #fungsi untuk menampilkan Latar Batang Keyakinan sebelum bagian terisi. */
 .winner-hero__meter {
   height: 8px;
   background: white;
@@ -121,6 +140,8 @@
   overflow: hidden;
 }
 
+/* #fungsi untuk menampilkan Bagian Terisi pada Batang Keyakinan sesuai nilai persentase. */
+/* #WARNA gradasi batang mengikuti --w-color dari klasifikasi.js. */
 .winner-hero__meter-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--w-color)aa, var(--w-color));
@@ -144,6 +165,7 @@
 }
 
 /* ---------- GRID Probabilitas (responsive) ---------- */
+/* #fungsi untuk menampilkan Susunan Grid Kartu Probabilitas setiap model. */
 .prob-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -151,6 +173,7 @@
 }
 
 /* ---------- Kartu Probabilitas ---------- */
+/* #fungsi untuk menampilkan Kotak Kartu Probabilitas atau Kartu Perbandingan Model. */
 .prob-card {
   background: white;
   border: 1px solid #e2e8f0;
@@ -159,11 +182,15 @@
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
+/* #fungsi untuk memberi efek terangkat dan bayangan saat Kartu Probabilitas disorot. */
+/* #WARNA bayangan mengikuti variabel --accent yang dikirim klasifikasi.js. */
 .prob-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 28px -10px var(--accent, #6366f1);
 }
 
+/* #fungsi untuk menampilkan Bagian Kepala Kartu Probabilitas. */
+/* #WARNA gradasi kepala kartu mengikuti variabel --accent dari klasifikasi.js. */
 .prob-card__head {
   padding: 16px 18px;
   background: linear-gradient(180deg, var(--accent)0d, transparent);
@@ -176,6 +203,8 @@
   gap: 12px;
 }
 
+/* #fungsi untuk menampilkan Ikon Model di Kepala Kartu Probabilitas. */
+/* #WARNA warna latar dan ikon diisi langsung oleh klasifikasi.js melalui style inline. */
 .prob-card__icon {
   flex: 0 0 auto;
   width: 40px;
@@ -212,6 +241,7 @@
 }
 
 /* ---------- Baris Probabilitas ---------- */
+/* #fungsi untuk menampilkan Satu Baris Probabilitas untuk satu kategori. */
 .prob-row {
   margin-bottom: 12px;
 }
@@ -236,6 +266,8 @@
   color: #0f172a;
 }
 
+/* #fungsi untuk menampilkan Badge Terpilih di samping nama kategori dengan probabilitas tertinggi. */
+/* #WARNA latar badge diisi klasifikasi.js sesuai warna kategori pada META. */
 .prob-row__badge {
   font-size: 0.65rem;
   color: white;
@@ -252,6 +284,9 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* #fungsi untuk menampilkan Latar Batang Probabilitas. */
+/* #WARNA latar dasar batang ditentukan oleh properti background pada blok ini. */
+
 .prob-row__track {
   height: 8px;
   background: #f1f5f9;
@@ -259,6 +294,8 @@
   overflow: hidden;
 }
 
+/* #fungsi untuk menampilkan Batang Terisi sesuai persentase probabilitas yang dikirim klasifikasi.js. */
+/* #WARNA gradasi batang ditentukan klasifikasi.js sesuai warna masing-masing kategori. */
 .prob-row__fill {
   height: 100%;
   border-radius: 999px;
@@ -272,6 +309,8 @@
   }
 }
 
+/* #fungsi untuk menandai Latar Batang pada Baris Kategori yang Terpilih. */
+/* #WARNA warna penanda pemenang dapat diubah melalui background pada blok ini. */
 .prob-row--winner .prob-row__track {
   background: #dcfce7;
 }
@@ -281,6 +320,7 @@
 }
 
 /* ---------- Tabel Perbandingan ---------- */
+/* #fungsi untuk menampilkan Tabel Perbandingan probabilitas LightGBM, MLP, dan Ensemble. */
 .cmp-table {
   width: 100%;
   border-collapse: separate;
@@ -288,6 +328,8 @@
   font-size: 0.9rem;
 }
 
+/* #fungsi untuk mengatur Judul Kolom Tabel Perbandingan. */
+/* #WARNA warna teks dan garis bawah judul kolom diatur pada blok ini. */
 .cmp-table thead th {
   padding: 10px 8px;
   color: #475569;
@@ -313,6 +355,7 @@
   border-bottom: none;
 }
 
+/* #fungsi untuk menampilkan Label Kategori dan Ikon pada kolom pertama tabel. */
 .cmp-label {
   display: flex;
   align-items: center;
@@ -321,6 +364,7 @@
   color: #0f172a;
 }
 
+/* #fungsi untuk menampilkan Badge Centang pada kategori pemenang. */
 .cmp-badge {
   display: inline-block;
   width: 18px;
@@ -333,6 +377,8 @@
   text-align: center;
 }
 
+/* #fungsi untuk memberi penanda visual pada Baris Kategori Pemenang Ensemble. */
+/* #WARNA warna latar baris pemenang diubah melalui background pada blok ini. */
 .cmp-row--winner {
   background: #f0fdf4;
 }
@@ -342,6 +388,7 @@
   text-align: center;
 }
 
+/* #fungsi untuk menampilkan Latar Batang Perbandingan di setiap sel model. */
 .cmp-bar {
   height: 4px;
   background: #f1f5f9;
@@ -350,6 +397,7 @@
   margin-bottom: 4px;
 }
 
+/* #fungsi untuk menampilkan Batang Persentase pada Tabel Perbandingan. Warna batang diisi klasifikasi.js. */
 .cmp-bar__fill {
   height: 100%;
   border-radius: 999px;
@@ -367,6 +415,8 @@
 }
 
 /* ---------- Rekomendasi ---------- */
+/* #fungsi untuk menampilkan Kartu Rekomendasi berdasarkan kategori hasil klasifikasi. */
+/* #WARNA latar, garis, dan aksen memakai --reco-bg serta --reco-color yang diisi klasifikasi.js. */
 .reco-card {
   display: flex;
   gap: 14px;
@@ -377,6 +427,8 @@
   padding: 16px 18px;
 }
 
+/* #fungsi untuk menampilkan Ikon Lampu pada Kartu Rekomendasi. */
+/* #WARNA warna ikon mengikuti --reco-color dari klasifikasi.js. */
 .reco-card__icon {
   flex: 0 0 auto;
   width: 40px;
@@ -389,6 +441,8 @@
   font-size: 1.15rem;
 }
 
+/* #fungsi untuk menampilkan Judul Rekomendasi. */
+/* #WARNA warna judul mengikuti --reco-color dari klasifikasi.js. */
 .reco-card__title {
   font-weight: 700;
   color: var(--reco-color);
@@ -406,6 +460,7 @@
 }
 
 /* ---------- Feedback ---------- */
+/* #fungsi untuk menampilkan Kartu Umpan Balik yang meminta penilaian pengguna terhadap hasil. */
 .feedback-card {
   background: white;
   border: 1px solid #e2e8f0;
@@ -419,6 +474,8 @@
   margin-bottom: 14px;
 }
 
+/* #fungsi untuk menampilkan Kotak Ikon pada bagian kepala kartu umpan balik. */
+/* #WARNA warna latar dan ikon diatur melalui background dan color pada blok ini. */
 .feedback-card__icon {
   flex: 0 0 auto;
   width: 40px;
@@ -466,21 +523,29 @@
   transition: all 0.2s;
 }
 
+/* #fungsi untuk menampilkan Tampilan Tombol Umpan Balik Ya. */
+/* #WARNA warna garis dan teks tombol Ya diatur di blok ini. */
 .feedback-btn--yes {
   border-color: #22c55e;
   color: #16a34a;
 }
 
+/* #fungsi untuk memberi tampilan Tombol Ya saat disorot. */
+/* #WARNA warna latar dan teks hover tombol Ya diubah di blok ini. */
 .feedback-btn--yes:hover:not(:disabled) {
   background: #22c55e;
   color: white;
 }
 
+/* #fungsi untuk menampilkan Tampilan Tombol Umpan Balik Tidak. */
+/* #WARNA warna garis dan teks tombol Tidak diatur di blok ini. */
 .feedback-btn--no {
   border-color: #ef4444;
   color: #dc2626;
 }
 
+/* #fungsi untuk memberi tampilan Tombol Tidak saat disorot. */
+/* #WARNA warna latar dan teks hover tombol Tidak diubah di blok ini. */
 .feedback-btn--no:hover:not(:disabled) {
   background: #ef4444;
   color: white;
@@ -491,6 +556,8 @@
   cursor: not-allowed;
 }
 
+/* #fungsi untuk menampilkan Kotak Konfirmasi setelah umpan balik berhasil disimpan. */
+/* #WARNA warna latar, garis, dan teks sukses diatur di blok ini. */
 .feedback-success {
   display: flex;
   align-items: center;

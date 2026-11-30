@@ -1,6 +1,12 @@
-/* 
+/* ==========================================================================
    Halaman Daftar
-  */
+   Menangani tombol mata, meter kekuatan password, validasi langsung, bar
+   kemajuan form, peringatan Caps Lock, dan pembuat password acak.
+   Server tetap memvalidasi ulang semua data.
+
+   #WARNA Tidak ada warna yang ditulis di file ini. Warna meter, syarat, dan
+   peringatan diatur lewat atribut data-level dan kelas .ok oleh daftar.css.
+   ========================================================================== */
 (() => {
   "use strict";
 
@@ -19,6 +25,7 @@
     strength: $("strength"),
     strengthLabel: $("strengthLabel"),
     rules: $("pwRules"),
+    genBtn: $("btnGenPw"),
   };
 
   const USERNAME_RE = /^[a-z0-9._]{3,30}$/;
@@ -62,6 +69,7 @@
 
   /* ---------- Tampilan status valid atau tidak ---------- */
 
+  // #fungsi untuk menampilkan Pesan Galat merah di bawah kolom yang isinya belum benar
   function render(field) {
     const input = el[field];
     const message = validators[field]();
@@ -75,12 +83,16 @@
     }
   }
 
+  // #fungsi untuk menampilkan Bar Kemajuan Form. Lebarnya naik tiap kolom valid
   function updateProgress() {
     const fields = Object.keys(validators);
     const done = fields.filter((f) => !validators[f]()).length;
     el.progress.style.width = `${(done / fields.length) * 100}%`;
+    // Tombol daftar diberi cincin halus saat semua isian sudah valid. Gayanya di daftar.css
+    form.classList.toggle("is-ready", done === fields.length);
   }
 
+  // #fungsi untuk menampilkan Meter Kekuatan Password dan Daftar Syarat yang sudah terpenuhi
   function updateStrength() {
     const value = el.pw.value;
     const r = passwordRules(value);
@@ -92,6 +104,7 @@
       level = Math.max(level, 1);
     }
 
+    // #WARNA warna kotak meter dan label dipilih daftar.css berdasarkan data-level ini
     el.strength.dataset.level = level;
     el.strengthLabel.dataset.level = level;
     el.strengthLabel.textContent = LEVEL_LABELS[level];
@@ -129,16 +142,101 @@
     updateProgress();
   });
 
-  // Tombol mata untuk dua kolom password
+  /* ---------- Tombol mata ---------- */
+
+  // #fungsi untuk menampilkan atau menyembunyikan isi kolom password beserta ikon Tombol Mata-nya
+  function setVisible(input, show) {
+    const btn = document.querySelector(`.pw-toggle[data-target="${input.id}"]`);
+    input.type = show ? "text" : "password";
+    if (btn) {
+      btn.innerHTML = `<i class="bi bi-eye${show ? "-slash" : ""}" aria-hidden="true"></i>`;
+      btn.setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+    }
+  }
+
   document.querySelectorAll(".pw-toggle").forEach((btn) => {
     btn.addEventListener("click", () => {
       const input = $(btn.dataset.target);
-      const show = input.type === "password";
-      input.type = show ? "text" : "password";
-      btn.innerHTML = `<i class="bi bi-eye${show ? "-slash" : ""}" aria-hidden="true"></i>`;
-      btn.setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+      setVisible(input, input.type === "password");
     });
   });
+
+  /* ---------- Peringatan Caps Lock ---------- */
+
+  // #fungsi untuk menampilkan Peringatan Caps Lock saat tombol itu aktif ketika mengetik password
+  [el.pw, el.pw2].forEach((input) => {
+    const warning = document.querySelector(`.caps-warning[data-for="${input.id}"]`);
+    if (!warning) return;
+
+    const check = (e) => {
+      warning.hidden = !(e.getModifierState && e.getModifierState("CapsLock"));
+    };
+    input.addEventListener("keydown", check);
+    input.addEventListener("keyup", check);
+    input.addEventListener("blur", () => (warning.hidden = true));
+  });
+
+  /* ---------- Pembuat password acak ---------- */
+
+  // Karakter yang mirip (l, 1, I, O, 0) sengaja dibuang agar mudah dibaca bila perlu diketik ulang
+  const CHARSETS = {
+    lower: "abcdefghijkmnopqrstuvwxyz",
+    upper: "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    digit: "23456789",
+    symbol: "!@#$%^&*?-_",
+  };
+
+  // Angka acak aman secara kriptografi tanpa bias (rejection sampling)
+  function randomInt(max) {
+    const limit = Math.floor(0x100000000 / max) * max;
+    const buf = new Uint32Array(1);
+    do {
+      crypto.getRandomValues(buf);
+    } while (buf[0] >= limit);
+    return buf[0] % max;
+  }
+
+  function generatePassword(length = 16) {
+    const sets = Object.values(CHARSETS);
+    const all = sets.join("");
+    // Pastikan ada minimal satu karakter dari tiap jenis, sisanya diambil dari semua karakter
+    const chars = sets.map((s) => s[randomInt(s.length)]);
+    while (chars.length < length) chars.push(all[randomInt(all.length)]);
+    // Acak urutan (Fisher-Yates) supaya karakter wajib tidak selalu berada di depan
+    for (let i = chars.length - 1; i > 0; i--) {
+      const j = randomInt(i + 1);
+      [chars[i], chars[j]] = [chars[j], chars[i]];
+    }
+    return chars.join("");
+  }
+
+  // #fungsi untuk mengisi Kolom Password dan Ulangi Password dengan password acak lalu menampilkannya
+  el.genBtn?.addEventListener("click", async () => {
+    const value = generatePassword();
+
+    [el.pw, el.pw2].forEach((input) => {
+      input.value = value;
+      setVisible(input, true);
+      input.dispatchEvent(new Event("input", { bubbles: true })); // memperbarui meter dan validasi
+    });
+
+    // Menyalin ke clipboard membantu pengguna menyimpannya. Bisa gagal di koneksi tanpa HTTPS
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(value);
+      copied = true;
+    } catch (_) {
+      copied = false;
+    }
+    window.SL?.toast(
+      copied
+        ? "Password dibuat dan disalin. Simpan di pengelola password."
+        : "Password dibuat. Simpan di tempat yang aman.",
+      "success"
+    );
+  });
+
+  /* ---------- Kirim form ---------- */
 
   form.addEventListener("submit", (e) => {
     const fields = Object.keys(validators);
