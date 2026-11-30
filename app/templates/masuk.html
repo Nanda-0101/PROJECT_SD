@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- #WARNA warna bilah alamat browser pada perangkat seluler. -->
     <meta name="theme-color" content="#eef2f9" />
     <title>Masuk · Sakit-Learn</title>
 
@@ -10,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
+    <!-- #fungsi memuat Bootstrap, ikon, CSS global, CSS khusus Masuk, dan CSS efek interaksi. -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
 
@@ -21,31 +23,45 @@
   <body data-page="masuk">
     <a class="visually-hidden-focusable skip-link" href="#main">Lewati ke konten</a>
 
+    <!-- #fungsi untuk menampilkan Navigasi Utama dari komponen navbar. -->
     <div id="site-navbar">
       {% include 'components/navbar.html' %}
     </div>
 
+    <!-- #fungsi untuk menampilkan Area Konten Utama halaman Login. -->
     <main class="container pb-5" id="main">
+      <!-- #fungsi untuk menempatkan Kartu Login di tengah halaman. -->
       <div class="auth-wrap">
+        <!-- #fungsi untuk menampilkan Kotak/Kartu Login dengan efek kaca. -->
         <div class="auth-card glass">
+          <!-- #fungsi untuk menampilkan Bagian Kepala Kartu Login. -->
           <div class="auth-header">
+            <!-- #fungsi untuk menampilkan Ikon Logo Sakit-Learn di atas judul. -->
             <span class="auth-logo"><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i></span>
+            <!-- #fungsi untuk menampilkan Nama Aplikasi pada Kartu Login. -->
             <h1>Sakit-Learn</h1>
+            <!-- #fungsi untuk menampilkan Keterangan singkat pada Kartu Login. -->
             <p>Masuk ke akun Anda</p>
           </div>
 
+          <!-- #fungsi untuk menampilkan Area Isi Kartu yang memuat pesan dan formulir. -->
           <div class="auth-body">
+            <!-- #fungsi untuk menyediakan Tempat Pesan Kesalahan Login dari server. -->
             <div id="formAlert" aria-live="polite">
               {% if error %}
               <div class="alert alert-danger py-2 mb-3" role="alert">{{ error }}</div>
               {% endif %}
             </div>
 
+            <!-- #fungsi untuk menampilkan Form Login dengan kolom username dan password. -->
             <form id="loginForm" method="POST" action="{{ url_for('main.masuk') }}" novalidate>
+              <!-- #fungsi untuk menampilkan Label dan Kolom Input Username. -->
               <div class="mb-3 field">
                 <label class="form-label" for="username">Username</label>
                 <div class="input-group has-validation">
+                  <!-- #fungsi untuk menampilkan Ikon Pengguna di sisi kiri kolom Username. -->
                   <span class="input-group-text"><i class="bi bi-person" aria-hidden="true"></i></span>
+                  <!-- #fungsi untuk menampilkan Kolom Pengisian Username. -->
                   <input
                     type="text"
                     class="form-control"
@@ -59,14 +75,18 @@
                     required
                     value="{{ username or '' }}"
                   />
+                  <!-- #fungsi untuk menampilkan Pesan Validasi ketika Username tidak sesuai. -->
                   <div class="invalid-feedback">Masukkan username Anda (min. 3 karakter).</div>
                 </div>
               </div>
 
+              <!-- #fungsi untuk menampilkan Label dan Kolom Input Password. -->
               <div class="mb-3 field">
                 <label class="form-label" for="password">Password</label>
                 <div class="input-group has-validation">
+                  <!-- #fungsi untuk menampilkan Ikon Gembok di sisi kiri kolom Password. -->
                   <span class="input-group-text"><i class="bi bi-lock" aria-hidden="true"></i></span>
+                  <!-- #fungsi untuk menampilkan Kolom Pengisian Password dalam keadaan tersembunyi. -->
                   <input
                     type="password"
                     class="form-control"
@@ -76,6 +96,7 @@
                     autocomplete="current-password"
                     required
                   />
+                  <!-- #fungsi untuk menampilkan Tombol Mata untuk memperlihatkan atau menyembunyikan Password. -->
                   <button class="btn btn-outline-secondary pw-toggle" type="button" id="togglePw" aria-label="Tampilkan password">
                     <i class="bi bi-eye" aria-hidden="true"></i>
                   </button>
@@ -83,27 +104,32 @@
                 </div>
               </div>
 
+              <!-- #fungsi untuk menampilkan Tombol Masuk untuk mengirim Form Login. -->
               <button type="submit" class="btn btn-sl btn-lg w-100" id="btnSubmit">
                 <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i> Masuk
               </button>
             </form>
 
+            <!-- #fungsi untuk menampilkan Tautan menuju halaman Daftar bagi pengguna yang belum memiliki akun. -->
             <p class="auth-switch">Belum punya akun? <a href="{{ url_for('main.daftar') }}">Daftar</a></p>
           </div>
         </div>
       </div>
     </main>
 
+    <!-- #fungsi untuk menampilkan Footer dari komponen bersama. -->
     <div id="site-footer">
       {% include 'components/footer.html' %}
     </div>
 
+    <!-- #fungsi memuat Bootstrap JS dan JavaScript bersama untuk navigasi, utilitas tampilan, serta efek. -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ url_for('static', filename='js/config.js') }}"></script>
     <script src="{{ url_for('static', filename='js/layout.js') }}"></script>
     <script src="{{ url_for('static', filename='js/common.js') }}"></script>
     <script src="{{ url_for('static', filename='js/efek.js') }}"></script>
 
+      // #fungsi untuk mengganti tipe kolom password dan ikon tombol saat tombol mata ditekan.
     <script>
       // Toggle password — murni UI, tanpa backend
       document.getElementById("togglePw")?.addEventListener("click", (e) => {

@@ -3,6 +3,8 @@
   "use strict";
 
   // Tunggu DOM siap (navbar sudah ada di HTML hasil render Flask)
+  // #fungsi untuk memilih menu navigasi yang aktif berdasarkan atribut data-page pada body.
+  // #WARNA tampilan menu aktif diatur oleh selector .nav-link-custom.active pada common.css.
   document.addEventListener("DOMContentLoaded", () => {
     const page = document.body.dataset.page;
     document.querySelectorAll("[data-nav]").forEach((a) => {

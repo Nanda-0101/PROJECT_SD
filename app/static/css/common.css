@@ -25,6 +25,7 @@
    ========================================================================== */
 
 /* ---------- 1. Token desain ---------- */
+/* #WARNA pusat token warna yang dipakai bersama halaman Login, Klasifikasi, dan Tentang. Ubah nilai di bawah untuk mengganti warna global tanpa mengubah tiap komponen satu per satu. */
 :root {
   --sl-blue: #0a6cf0; /* #WARNA biru utama. Tombol, tautan, ikon, cincin fokus, dan semburat */
   --sl-blue-deep: #0650b8; /* #WARNA biru tua. Ujung gradasi tombol dan kartu biru */
@@ -104,6 +105,7 @@ a:hover, a:focus-visible { color: var(--sl-blue-deep); }
 .section-title { display: flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.35rem; letter-spacing: -.03em; margin: 2.2rem 0 1rem; }
 .section-title i { color: var(--sl-blue); }
 
+/* #fungsi untuk menampilkan gaya Kartu Kaca, termasuk latar, garis tepi, bayangan, dan radius. Halaman Login dan Tentang menggunakannya. */
 /* ---------- 3. Kaca ---------- */
 .glass {
   background: var(--glass);

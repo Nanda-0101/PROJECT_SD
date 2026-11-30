@@ -3,6 +3,7 @@
    Variabel seperti --r-xl, --sl-blue, --sl-muted berasal dari common.css.
    ========================================================================== */
 
+/* #fungsi untuk menampilkan Pembungkus Kartu Login dan mengatur posisi kartu di tengah halaman. */
 /* Pembungkus: menaruh kartu di tengah, sedikit di bawah atas halaman */
 .auth-wrap {
   display: grid;
@@ -10,6 +11,7 @@
   padding: clamp(1rem, 6vh, 4rem) 0 2rem;
 }
 
+/* #fungsi untuk menampilkan Kotak Kartu Autentikasi tempat seluruh elemen Login diletakkan. */
 /* Kartu: lebar penuh di HP, maksimal 460px di layar besar */
 .auth-card {
   width: 100%;
@@ -18,12 +20,15 @@
   border-radius: var(--r-xl);
 }
 
+/* #fungsi untuk menampilkan Kepala Kartu yang memuat logo, nama aplikasi, dan subjudul. */
 /* ---------- Kepala kartu ---------- */
 
 .auth-header {
   margin-bottom: 1.6rem;
 }
 
+/* #fungsi untuk menampilkan Kotak Ikon Logo di bagian atas Kartu Login. */
+/* #WARNA latar logo memakai putih transparan dan ikon memakai --sl-blue. Ubah token utama di common.css bagian :root. */
 .auth-logo {
   display: inline-grid;
   place-items: center; /* ikon tepat di tengah kotak */
@@ -39,6 +44,7 @@
   color: var(--sl-blue);
 }
 
+/* #fungsi untuk mengatur tampilan Judul Sakit-Learn pada Kepala Kartu. */
 .auth-header h1 {
   margin: 0 0 0.15rem;
   font-size: 1.6rem;
@@ -46,14 +52,18 @@
   letter-spacing: -0.04em;
 }
 
+/* #fungsi untuk mengatur tampilan Subjudul Login. */
+/* #WARNA warna subjudul memakai --sl-muted yang dapat diubah di common.css bagian :root. */
 .auth-header p {
   margin: 0;
   font-size: 0.9rem;
   color: var(--sl-muted);
 }
 
+/* #fungsi untuk menampilkan Tombol Mata di samping kolom Password. */
 /* ---------- Tombol mata (tampilkan/sembunyikan password) ---------- */
 
+/* #WARNA ubah --bs-btn-color untuk warna ikon normal, --bs-btn-hover-color saat disorot, dan --bs-btn-active-color saat ditekan. */
 .pw-toggle {
   --bs-btn-color: #6b7385;
   --bs-btn-bg: rgba(255, 255, 255, 0.82);
@@ -66,6 +76,8 @@
   --bs-btn-active-border-color: color-mix(in srgb, var(--sl-ink) 12%, transparent);
 }
 
+/* #fungsi untuk menampilkan Kotak Informasi Demo apabila elemen .demo-box dipakai pada halaman Masuk. */
+/* #WARNA latar kotak memakai --sl-blue-soft dari common.css. */
 /* ---------- Kotak info demo (dipakai halaman Masuk) ---------- */
 
 .demo-box {
@@ -80,8 +92,10 @@
   font-size: 0.84rem;
 }
 
+/* #fungsi untuk menampilkan Area Tautan Pindah Halaman di bawah kartu autentikasi. */
 /* ---------- Tautan ganti halaman di bawah kartu ---------- */
 
+/* #WARNA warna teks pengantar tautan memakai --sl-muted dari common.css. */
 .auth-switch {
   margin: 1.3rem 0 0;
   text-align: center;
@@ -89,6 +103,7 @@
   color: var(--sl-muted);
 }
 
+/* #WARNA warna tautan mengikuti aturan tautan global di common.css (--sl-blue dan --sl-blue-deep). */
 .auth-switch a {
   font-weight: 700;
 }

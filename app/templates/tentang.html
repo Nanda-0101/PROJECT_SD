@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- #WARNA warna bilah alamat browser pada perangkat seluler. -->
   <meta name="theme-color" content="#eef2f9">
   <title>Tentang · Sakit-Learn</title>
 
@@ -10,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  <!-- #fungsi memuat Bootstrap, ikon, CSS global, CSS khusus Tentang, dan CSS efek interaksi. -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
@@ -21,18 +23,26 @@
 <body data-page="tentang">
   <a class="visually-hidden-focusable skip-link" href="#main">Lewati ke konten</a>
 
+  <!-- #fungsi untuk menampilkan Navigasi Utama dari komponen navbar. -->
   <div id="site-navbar">
     {% include 'components/navbar.html' %}
   </div>
 
+  <!-- #fungsi untuk menampilkan Area Konten Utama halaman Tentang. -->
   <main class="container pb-5" id="main">
+    <!-- #fungsi untuk menampilkan Kotak Hero Tentang dengan efek kaca dan identitas aplikasi. -->
     <section class="about-hero glass">
+      <!-- #fungsi untuk menampilkan Ikon Jantung sebagai identitas visual Sakit-Learn. -->
       <i class="bi bi-heart-pulse-fill" aria-hidden="true"></i>
+      <!-- #fungsi untuk menampilkan Nama Aplikasi sebagai Judul Hero. -->
       <h1>Sakit-Learn</h1>
+      <!-- #fungsi untuk menampilkan Deskripsi singkat tujuan aplikasi. -->
       <p class="mb-0">Sistem Klasifikasi Status Berat Badan Individu Berbasis Sains Data</p>
     </section>
 
+    <!-- #fungsi untuk menampilkan Kartu Informasi Tentang Aplikasi. -->
     <section class="sl-card mt-3">
+      <!-- #fungsi untuk menampilkan Kepala Kartu Tentang Aplikasi. -->
       <div class="sl-card-head"><i class="bi bi-info-circle-fill" aria-hidden="true"></i> Tentang Aplikasi</div>
       <div class="sl-card-body">
         <p>
@@ -41,15 +51,19 @@
           untuk menghasilkan prediksi yang lebih akurat.
         </p>
 
+        <!-- #fungsi untuk menampilkan Kotak Informasi Arsitektur Model Ensemble. -->
         <div class="model-info mt-4">
+          <!-- #fungsi untuk menampilkan Judul Arsitektur Model Ensemble. -->
           <div class="model-name"><i class="bi bi-cpu-fill" aria-hidden="true"></i> Arsitektur Model Ensemble</div>
           <p class="small text-muted mt-1 mb-3">
             Sistem menggunakan pendekatan <b>weighted average ensemble</b> dengan bobot seimbang:
           </p>
+          <!-- #fungsi untuk menampilkan Dua Badge Bobot LightGBM dan MLP. -->
           <div class="d-flex flex-wrap gap-2 mb-3">
             <span class="weight-badge"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> LightGBM × 0.5</span>
             <span class="weight-badge"><i class="bi bi-diagram-3-fill" aria-hidden="true"></i> MLP × 0.5</span>
           </div>
+          <!-- #fungsi untuk menampilkan Penjelasan singkat LightGBM, MLP, dan rumus penggabungan probabilitas. -->
           <p class="small mb-0 lh-lg">
             <b>LightGBM</b> (Light Gradient Boosting Machine) — algoritma gradient boosting berbasis pohon keputusan yang cepat dan efisien.<br>
             <b>MLP</b> (Multi-Layer Perceptron) — jaringan saraf tiruan dengan beberapa hidden layer yang mampu menangkap pola non-linear.<br>
@@ -59,9 +73,12 @@
       </div>
     </section>
 
+    <!-- #fungsi untuk menampilkan Kartu Disclaimer dan Batasan Sistem. -->
     <section class="sl-card mt-3 disclaimer">
+      <!-- #fungsi untuk menampilkan Kepala Kartu Disclaimer dengan ikon peringatan. -->
       <div class="sl-card-head"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i> Disclaimer &amp; Batasan Sistem</div>
       <div class="sl-card-body">
+        <!-- #fungsi untuk menampilkan Daftar Peringatan, Rentang Data Optimal, dan Batasan Prediksi. -->
         <ul class="mb-0 ps-3">
           <li class="mb-2"><b>Hasil bersifat indikatif.</b> Sistem ini bukan pengganti diagnosis medis profesional.</li>
           <li class="mb-2"><b>Data optimal:</b> Usia 18–79 tahun, tinggi 136–201 cm, berat 26–119 kg, aktivitas 1–4.</li>
@@ -71,17 +88,21 @@
       </div>
     </section>
 
+    <!-- #fungsi untuk menampilkan Kartu FAQ berisi pertanyaan dan jawaban tentang aplikasi. -->
     <section class="sl-card mt-3">
       <div class="sl-card-head"><i class="bi bi-question-circle-fill" aria-hidden="true"></i> FAQ</div>
       <div class="sl-card-body">
+        <!-- #fungsi untuk menampilkan Komponen Accordion FAQ yang dapat dibuka dan ditutup. -->
         <div class="accordion" id="faqAccordion">
           <div class="accordion-item">
             <h3 class="accordion-header">
+              <!-- #fungsi untuk menampilkan Tombol Pertanyaan FAQ pertama. Bootstrap mengatur buka/tutup jawabannya. -->
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                       data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
                 Bagaimana sistem mengklasifikasi status berat badan?
               </button>
             </h3>
+            <!-- #fungsi untuk menampilkan Panel Jawaban FAQ pertama. -->
             <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
               <div class="accordion-body">
                 Sistem menggunakan <b>ensemble LightGBM + MLP</b>. Setiap model menghasilkan probabilitas untuk 4
@@ -93,11 +114,13 @@
 
           <div class="accordion-item">
             <h3 class="accordion-header">
+              <!-- #fungsi untuk menampilkan Tombol Pertanyaan FAQ kedua. Bootstrap mengatur buka/tutup jawabannya. -->
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                       data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
                 Apakah saya harus login untuk menggunakan klasifikasi?
               </button>
             </h3>
+            <!-- #fungsi untuk menampilkan Panel Jawaban FAQ kedua. -->
             <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
               <div class="accordion-body">
                 Ya. Untuk menggunakan fitur <b>Klasifikasi</b> dan menyimpan <b>Riwayat</b>, Anda perlu login
@@ -108,11 +131,13 @@
 
           <div class="accordion-item">
             <h3 class="accordion-header">
+              <!-- #fungsi untuk menampilkan Tombol Pertanyaan FAQ ketiga. Bootstrap mengatur buka/tutup jawabannya. -->
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                       data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
                 Apakah data saya aman?
               </button>
             </h3>
+            <!-- #fungsi untuk menampilkan Panel Jawaban FAQ ketiga. -->
             <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
               <div class="accordion-body">
                 Password Anda disimpan dalam bentuk hash di server. Data klasifikasi akan disimpan di database
@@ -125,10 +150,12 @@
     </section>
   </main>
 
+  <!-- #fungsi untuk menampilkan Footer dari komponen bersama. -->
   <div id="site-footer">
     {% include 'components/footer.html' %}
   </div>
 
+  <!-- #fungsi memuat Bootstrap JS untuk interaksi Accordion FAQ serta JavaScript bersama untuk navigasi dan efek. -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="{{ url_for('static', filename='js/config.js') }}"></script>
   <script src="{{ url_for('static', filename='js/layout.js') }}"></script>

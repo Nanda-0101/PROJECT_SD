@@ -1,19 +1,40 @@
 /* Halaman About */
+/* #fungsi untuk menampilkan Kotak Hero Tentang beserta tata letak judul dan deskripsi. */
 .about-hero { text-align: center; padding: clamp(2rem, 6vw, 3.6rem) 1.5rem; border-radius: var(--r-xl); margin-top: .5rem; position: relative; overflow: hidden; }
+/* #fungsi untuk menampilkan Semburat Bulat Biru sebagai dekorasi latar Hero. */
+/* #WARNA ubah rgba(10, 108, 240, .2) untuk mengatur warna dan transparansi semburat. */
 .about-hero::before { content: ""; position: absolute; inset: auto -80px -160px auto; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(10, 108, 240, .2), transparent 68%); }
 .about-hero > * { position: relative; }
+/* #fungsi untuk menampilkan Ikon Jantung pada Hero. */
+/* #WARNA warna ikon mengikuti --sl-blue di common.css. */
 .about-hero i { font-size: 3.4rem; color: var(--sl-blue); filter: drop-shadow(0 10px 18px rgba(10, 108, 240, .35)); }
+/* #fungsi untuk mengatur Judul Sakit-Learn pada Hero. */
 .about-hero h1 { font-weight: 800; font-size: clamp(2.2rem, 6vw, 3.2rem); letter-spacing: -.045em; margin: .9rem 0 .4rem; }
+/* #fungsi untuk mengatur Deskripsi singkat pada Hero. */
+/* #WARNA warna deskripsi mengikuti --sl-muted di common.css. */
 .about-hero p { color: var(--sl-muted); }
 
+/* #fungsi untuk menampilkan Kepala Kartu Disclaimer dengan gradasi oranye. */
+/* #WARNA ubah dua nilai warna gradasi pada background untuk mengubah warna kepala kartu Disclaimer. */
 /* Kartu disclaimer: kepala oranye seperti mockup */
 .disclaimer .sl-card-head { background: linear-gradient(100deg, #f59e0b, #f97316); color: #fff; border-bottom: 0; }
+/* #fungsi untuk menampilkan Ikon Peringatan pada Kepala Kartu Disclaimer. */
+/* #WARNA warna ikon diatur melalui properti color pada blok ini. */
 .disclaimer .sl-card-head i { color: #fff; }
+/* #fungsi untuk mengatur penanda daftar pada poin-poin Disclaimer. */
+/* #WARNA warna penanda mengikuti --sl-muted di common.css. */
 .disclaimer li::marker { color: var(--sl-muted); }
 
+/* #fungsi untuk menampilkan dan mengatur tampilan Accordion FAQ. */
 /* FAQ */
+/* #WARNA warna garis, latar aktif, teks aktif, dan cincin fokus FAQ diatur melalui variabel Bootstrap di blok ini. */
 .accordion { --bs-accordion-bg: transparent; --bs-accordion-border-color: var(--sl-line); --bs-accordion-border-radius: 16px; --bs-accordion-inner-border-radius: 15px; --bs-accordion-btn-focus-box-shadow: 0 0 0 4px rgba(10, 108, 240, .16); --bs-accordion-active-bg: rgba(10, 108, 240, .07); --bs-accordion-active-color: var(--sl-blue); }
+/* #fungsi untuk menampilkan Latar tiap Item Pertanyaan FAQ. */
+/* #WARNA transparansi latar item FAQ diatur melalui background pada blok ini. */
 .accordion-item { background: rgba(255, 255, 255, .5); }
+/* #fungsi untuk mengatur tampilan Tombol Pertanyaan FAQ. */
 .accordion-button { font-weight: 600; font-size: .92rem; background: transparent; }
 .accordion-button:not(.collapsed) { box-shadow: none; }
+/* #fungsi untuk menampilkan dan mengatur teks Jawaban FAQ ketika item dibuka. */
+/* #WARNA warna teks jawaban mengikuti --sl-text di common.css. */
 .accordion-body { color: var(--sl-text); line-height: 1.65; font-size: .9rem; }
