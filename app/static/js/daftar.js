@@ -1,12 +1,10 @@
-/* ==========================================================================
-   Halaman Daftar
-   Menangani tombol mata, meter kekuatan password, validasi langsung, bar
-   kemajuan form, peringatan Caps Lock, dan pembuat password acak.
-   Server tetap memvalidasi ulang semua data.
-
-   #WARNA Tidak ada warna yang ditulis di file ini. Warna meter, syarat, dan
-   peringatan diatur lewat atribut data-level dan kelas .ok oleh daftar.css.
-   ========================================================================== */
+/* Halaman pendaftaran
+   Mengatur validasi formulir, indikator kemajuan dan kekuatan password,
+   peringatan Caps Lock, tombol tampilkan/sembunyikan password,
+   serta pembuatan password acak. Server tetap memvalidasi seluruh data.
+   #WARNA Pengaturan warna komponen berada di daftar.css dan mengikuti
+   atribut data-level serta kelas .ok.
+*/
 (() => {
   "use strict";
 
@@ -32,8 +30,9 @@
   const LEVEL_LABELS = ["Belum diisi", "Lemah", "Cukup", "Baik", "Kuat"];
   const touched = new Set();
 
-  /* ---------- Aturan password ---------- */
+  /* ---------- Aturan validasi password ---------- */
 
+  // #fungsi Memeriksa empat syarat password: panjang minimal, huruf, angka, dan simbol. Hasilnya dipakai oleh validasi serta indikator kekuatan password.
   const passwordRules = (value) => ({
     len: value.length >= 8,
     letter: /[A-Za-z]/.test(value),
@@ -41,8 +40,9 @@
     symbol: /[^A-Za-z0-9]/.test(value),
   });
 
-  /* ---------- Validator tiap kolom (string kosong berarti valid) ---------- */
+  /* ---------- Pemeriksaan setiap kolom (kolom yang tidak wajib boleh dibiarkan kosong). ---------- */
 
+  // #fungsi Menentukan aturan validasi untuk nama, username, password, konfirmasi password, dan persetujuan pengguna.
   const validators = {
     name: () => {
       const len = el.name.value.trim().replace(/\s+/g, " ").length;
@@ -67,9 +67,9 @@
     agree: () => (el.agree.checked ? "" : "Centang pernyataan ini untuk melanjutkan."),
   };
 
-  /* ---------- Tampilan status valid atau tidak ---------- */
+  /* ---------- Pembaruan status validasi setiap kolom ---------- */
 
-  // #fungsi untuk menampilkan Pesan Galat merah di bawah kolom yang isinya belum benar
+  // #fungsi untuk menampilkan pesan kesalahan di bawah kolom yang belum memenuhi ketentuan.
   function render(field) {
     const input = el[field];
     const message = validators[field]();
@@ -83,16 +83,16 @@
     }
   }
 
-  // #fungsi untuk menampilkan Bar Kemajuan Form. Lebarnya naik tiap kolom valid
+  // #fungsi untuk memperbarui indikator kemajuan formulir setiap kali satu kolom dinyatakan valid.
   function updateProgress() {
     const fields = Object.keys(validators);
     const done = fields.filter((f) => !validators[f]()).length;
     el.progress.style.width = `${(done / fields.length) * 100}%`;
-    // Tombol daftar diberi cincin halus saat semua isian sudah valid. Gayanya di daftar.css
+    // Tombol daftar diberi penanda visual ketika seluruh isian sudah valid. Aturan tampilannya berada di daftar.css.
     form.classList.toggle("is-ready", done === fields.length);
   }
 
-  // #fungsi untuk menampilkan Meter Kekuatan Password dan Daftar Syarat yang sudah terpenuhi
+  // #fungsi untuk memperbarui indikator kekuatan password dan menandai persyaratan yang sudah terpenuhi.
   function updateStrength() {
     const value = el.pw.value;
     const r = passwordRules(value);
@@ -104,7 +104,7 @@
       level = Math.max(level, 1);
     }
 
-    // #WARNA warna kotak meter dan label dipilih daftar.css berdasarkan data-level ini
+    // #WARNA warna kotak indikator dan label status ditentukan di daftar.css berdasarkan nilai data-level.
     el.strength.dataset.level = level;
     el.strengthLabel.dataset.level = level;
     el.strengthLabel.textContent = LEVEL_LABELS[level];
@@ -118,7 +118,7 @@
     });
   }
 
-  /* ---------- Event ---------- */
+  /* ---------- Penanganan interaksi pengguna ---------- */
 
   const bind = (field, eventName = "input") => {
     el[field].addEventListener(eventName, () => {
@@ -135,16 +135,16 @@
   ["name", "user", "pw", "pw2"].forEach((f) => bind(f));
   bind("agree", "change");
 
-  // Username selalu huruf kecil agar sama dengan yang disimpan server
+  // Username diubah menjadi huruf kecil agar konsisten dengan data yang disimpan oleh server.
   el.user.addEventListener("blur", () => {
     el.user.value = el.user.value.trim().toLowerCase();
     render("user");
     updateProgress();
   });
 
-  /* ---------- Tombol mata ---------- */
+  /* ---------- Tombol tampilkan/sembunyikan password ---------- */
 
-  // #fungsi untuk menampilkan atau menyembunyikan isi kolom password beserta ikon Tombol Mata-nya
+  // #fungsi untuk menampilkan atau menyembunyikan isi kolom password sekaligus memperbarui ikon tombolnya.
   function setVisible(input, show) {
     const btn = document.querySelector(`.pw-toggle[data-target="${input.id}"]`);
     input.type = show ? "text" : "password";
@@ -163,7 +163,7 @@
 
   /* ---------- Peringatan Caps Lock ---------- */
 
-  // #fungsi untuk menampilkan Peringatan Caps Lock saat tombol itu aktif ketika mengetik password
+  // #fungsi untuk menampilkan peringatan ketika Caps Lock aktif saat pengguna mengetik password.
   [el.pw, el.pw2].forEach((input) => {
     const warning = document.querySelector(`.caps-warning[data-for="${input.id}"]`);
     if (!warning) return;
@@ -178,7 +178,7 @@
 
   /* ---------- Pembuat password acak ---------- */
 
-  // Karakter yang mirip (l, 1, I, O, 0) sengaja dibuang agar mudah dibaca bila perlu diketik ulang
+  // Karakter yang mudah tertukar (l, 1, I, O, dan 0) tidak digunakan agar password lebih mudah dibaca ketika perlu dimasukkan ulang.
   const CHARSETS = {
     lower: "abcdefghijkmnopqrstuvwxyz",
     upper: "ABCDEFGHJKLMNPQRSTUVWXYZ",
@@ -186,7 +186,7 @@
     symbol: "!@#$%^&*?-_",
   };
 
-  // Angka acak aman secara kriptografi tanpa bias (rejection sampling)
+  // Angka acak diambil dari sumber acak kriptografis. Rejection sampling digunakan untuk menghindari hasil yang bias.
   function randomInt(max) {
     const limit = Math.floor(0x100000000 / max) * max;
     const buf = new Uint32Array(1);
@@ -199,10 +199,10 @@
   function generatePassword(length = 16) {
     const sets = Object.values(CHARSETS);
     const all = sets.join("");
-    // Pastikan ada minimal satu karakter dari tiap jenis, sisanya diambil dari semua karakter
+    // Pastikan password memuat setidaknya satu karakter dari setiap kelompok. Karakter sisanya dipilih dari seluruh kelompok yang tersedia.
     const chars = sets.map((s) => s[randomInt(s.length)]);
     while (chars.length < length) chars.push(all[randomInt(all.length)]);
-    // Acak urutan (Fisher-Yates) supaya karakter wajib tidak selalu berada di depan
+    // Acak urutan karakter dengan algoritma Fisher-Yates agar karakter wajib tidak selalu berada di bagian awal password.
     for (let i = chars.length - 1; i > 0; i--) {
       const j = randomInt(i + 1);
       [chars[i], chars[j]] = [chars[j], chars[i]];
@@ -210,7 +210,7 @@
     return chars.join("");
   }
 
-  // #fungsi untuk mengisi Kolom Password dan Ulangi Password dengan password acak lalu menampilkannya
+  // #fungsi untuk mengisi kolom password dan konfirmasi password dengan password acak yang telah dibuat.
   el.genBtn?.addEventListener("click", async () => {
     const value = generatePassword();
 
@@ -220,7 +220,7 @@
       input.dispatchEvent(new Event("input", { bubbles: true })); // memperbarui meter dan validasi
     });
 
-    // Menyalin ke clipboard membantu pengguna menyimpannya. Bisa gagal di koneksi tanpa HTTPS
+    // Password disalin ke papan klip agar pengguna dapat menyimpannya. Fitur ini mungkin tidak berjalan pada koneksi yang tidak menggunakan HTTPS.
     let copied = false;
     try {
       await navigator.clipboard.writeText(value);
@@ -236,8 +236,9 @@
     );
   });
 
-  /* ---------- Kirim form ---------- */
+  /* ---------- Pengiriman formulir ---------- */
 
+  // #fungsi Memeriksa ulang seluruh kolom sebelum formulir dikirim. Jika ada isian yang salah, pengiriman dihentikan dan fokus diarahkan ke kolom pertama yang bermasalah.
   form.addEventListener("submit", (e) => {
     const fields = Object.keys(validators);
     fields.forEach((f) => {
@@ -255,7 +256,7 @@
     window.SL?.setLoading(el.btn, true, "Membuat akun...");
   });
 
-  // Pulihkan tombol jika halaman dibuka lagi lewat tombol kembali
+  // Pulihkan tampilan tombol jika pengguna membuka kembali halaman melalui tombol Kembali di browser.
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) window.SL?.setLoading(el.btn, false);
   });

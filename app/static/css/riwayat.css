@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Halaman Riwayat
+   Aturan tampilan untuk halaman riwayat klasifikasi.
    ========================================================================== */
 
 /* ---------- Kotak grafik ---------- */
 
-/* #fungsi untuk menampilkan Kotak Grafik. Saat ini tidak dipakai di halaman */
+/* #fungsi untuk mengatur tampilan area grafik. Bagian ini belum digunakan pada halaman Riwayat. */
 .chart-box {
   position: relative; /* patokan untuk kanvas yang diposisikan absolut */
   display: grid;
@@ -42,12 +42,12 @@
 
 /* ---------- Tabel ---------- */
 
-/* #fungsi untuk menampilkan Sel Tabel Riwayat */
+/* #fungsi untuk mengatur tampilan setiap sel pada tabel riwayat. */
 #historyBody td {
   white-space: nowrap; /* isi sel tidak turun baris, tabel bergeser menyamping di layar kecil */
 }
 
-/* #fungsi untuk menampilkan Tombol Aksi (lihat dan hapus) di setiap baris */
+/* #fungsi untuk mengatur tampilan tombol Lihat dan Hapus pada setiap baris riwayat. */
 .row-actions {
   display: inline-flex;
   gap: 0.35rem;
@@ -63,13 +63,13 @@
 
 /* ---------- Ringkasan statistik ---------- */
 
-/* #fungsi untuk menampilkan Daftar Ringkasan Statistik versi lama. Saat ini tidak dipakai di halaman */
+/* #fungsi untuk mengatur tampilan komponen ringkasan statistik versi lama. Komponen ini belum digunakan pada halaman Riwayat. */
 .sum-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 0;
-  border-bottom: 1px solid var(--sl-line); /* #WARNA ubah di root common.css, --sl-line (garis tipis) */
+  border-bottom: 1px solid var(--sl-line); /* #WARNA warna diatur melalui token --sl-line (garis tipis). */
 }
 
 .sum-row:last-child {
@@ -80,9 +80,9 @@
   font-variant-numeric: tabular-nums; /* lebar angka sama agar sejajar */
 }
 
-/* ---------- Modal detail ---------- */
+/* ---------- Jendela detail ---------- */
 
-/* #fungsi untuk menampilkan Daftar Data Masukan di Modal Detail */
+/* #fungsi untuk mengatur tata letak daftar data masukan pada jendela detail. */
 .detail-grid {
   display: grid;
   grid-template-columns: auto 1fr; /* kolom label menyesuaikan isi, nilai mengisi sisa ruang */
@@ -92,7 +92,7 @@
 
 .detail-grid dt {
   font-weight: 500;
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, yaitu --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
 .detail-grid dd {
@@ -100,23 +100,23 @@
   font-weight: 600;
 }
 
-/* #fungsi untuk menampilkan Batang Probabilitas kecil */
+/* #fungsi untuk mengatur tampilan batang probabilitas pada setiap kategori. */
 .mini-bar {
   height: 8px;
   overflow: hidden;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--sl-ink) 7%, transparent); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  background: color-mix(in srgb, var(--sl-ink) 7%, transparent); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
 }
 
 .mini-bar i {
   display: block;
-  height: 100%; /* lebar & warna diisi JS lewat atribut style */
+  height: 100%; /* JavaScript mengatur lebar dan warna melalui atribut style. */
   border-radius: 4px;
 }
 
-/* ---------- Modal konfirmasi hapus ---------- */
+/* ---------- Jendela konfirmasi penghapusan ---------- */
 
-/* #fungsi untuk menampilkan Ikon Tempat Sampah di Modal Konfirmasi Hapus */
+/* #fungsi untuk mengatur tampilan ikon tempat sampah pada jendela konfirmasi penghapusan. */
 .confirm-icon {
   display: grid;
   place-items: center;
@@ -124,13 +124,13 @@
   height: 48px;
   margin-bottom: 0.9rem;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--c-obese) 12%, transparent); /* #WARNA ubah di root common.css, --c-obese (merah Obese) */
+  background: color-mix(in srgb, var(--c-obese) 12%, transparent); /* #WARNA warna diatur melalui token --c-obese (merah Obese). */
   font-size: 1.2rem;
-  color: var(--c-obese); /* #WARNA ubah di root common.css, --c-obese (merah Obese) */
+  color: var(--c-obese); /* #WARNA warna diatur melalui token --c-obese (merah Obese). */
 }
 
-/* Tombol bahaya memakai warna merah kategori "obese" agar seragam dengan seluruh situs */
-/* #fungsi untuk menampilkan Tombol Hapus berwarna merah */
+/* Tombol penghapusan menggunakan warna merah agar konsisten dengan penanda kategori Obese. */
+/* #fungsi untuk mengatur tampilan tombol Hapus berwarna merah. */
 .btn-danger {
   --bs-btn-bg: var(--c-obese);
   --bs-btn-border-color: var(--c-obese);
@@ -138,9 +138,9 @@
   --bs-btn-hover-border-color: #c92a40;
 }
 
-/* ---------- Chip filter kategori ---------- */
+/* ---------- Tombol filter kategori ---------- */
 
-/* #fungsi untuk menampilkan Chip Filter Kategori */
+/* #fungsi untuk mengatur tampilan tombol filter kategori. */
 .chip-row {
   display: flex;
   flex-wrap: wrap;
@@ -152,12 +152,12 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.4rem 0.9rem;
-  border: 1px solid var(--sl-line); /* #WARNA ubah di root common.css, --sl-line (garis tipis) */
+  border: 1px solid var(--sl-line); /* #WARNA warna diatur melalui token --sl-line (garis tipis). */
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.75);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--sl-ink); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  color: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
   transition:
     transform 0.2s,
     background 0.2s,
@@ -172,21 +172,21 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  /* #WARNA ubah di root common.css, --cat (warna kategori dari kelas cat-under, cat-normal, cat-over, atau cat-obese), --sl-muted (teks redup) */
+  /* #WARNA warna diatur melalui token --cat (warna kategori dari kelas cat-under, cat-normal, cat-over, atau cat-obese), --sl-muted (teks redup). */
   background: var(--cat, var(--sl-muted)); /* warna titik mengikuti kategori */
 }
 
 .chip .num {
   padding: 0 0.45rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--sl-ink) 7%, transparent); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  background: color-mix(in srgb, var(--sl-ink) 7%, transparent); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
   font-size: 0.72rem;
 }
 
-/* chip yang sedang dipilih dibalik jadi gelap */
+/* tombol filter yang sedang dipilih menggunakan latar gelap. */
 .chip.active {
-  border-color: var(--sl-ink); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
-  background: var(--sl-ink); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  border-color: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
+  background: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
   color: #fff;
 }
 
@@ -194,9 +194,9 @@
   background: rgba(255, 255, 255, 0.2);
 }
 
-/* ---------- Batang keyakinan kecil di dalam tabel ---------- */
+/* ---------- Indikator keyakinan pada tabel ---------- */
 
-/* #fungsi untuk menampilkan Batang Keyakinan di dalam tabel */
+/* #fungsi untuk mengatur tampilan batang tingkat keyakinan pada tabel riwayat. */
 .conf-cell {
   display: inline-flex;
   align-items: center;
@@ -208,8 +208,9 @@
   flex: 1;
 }
 
-/* Baris tabel muncul halus saat dirender */
-/* #fungsi untuk menampilkan Animasi Baris Tabel saat muncul */
+/* Baris tabel muncul dengan animasi halus ketika ditampilkan. */
+/* #fungsi untuk mengatur animasi kemunculan baris pada tabel riwayat. */
+/* #fungsi Menampilkan baris tabel dengan efek muncul. Angka 0.35s mengatur durasi; ubah menjadi lebih besar untuk memperlambat atau hapus animation untuk menghentikannya. */
 #historyBody tr {
   animation: row-in 0.35s both;
 }
@@ -221,7 +222,7 @@
   }
 }
 
-/* #fungsi untuk mematikan animasi bagi pengguna yang meminta gerak dikurangi */
+/* #fungsi untuk menonaktifkan animasi ketika pengguna memilih pengurangan gerakan pada pengaturan perangkat. */
 @media (prefers-reduced-motion: reduce) {
   .chip,
   .ach,
@@ -232,15 +233,15 @@
   }
 }
 
-/* ---------- Tombol ganti tampilan (tabel atau kartu) ---------- */
+/* ---------- Tombol pilihan tampilan (tabel atau kartu) ---------- */
 
-/* #fungsi untuk menampilkan Tombol Ganti Tampilan Tabel atau Kartu */
+/* #fungsi untuk mengatur tampilan tombol pemilih tampilan tabel atau kartu. */
 .view-toggle {
   display: inline-flex;
   gap: 0.25rem;
   padding: 0.25rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--sl-ink) 6%, transparent); /* #WARNA ubah di root common.css, yaitu --sl-ink (teks gelap) */
+  background: color-mix(in srgb, var(--sl-ink) 6%, transparent); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
 }
 
 .view-toggle button {
@@ -250,7 +251,7 @@
   background: transparent;
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
   transition:
     background 0.2s,
     color 0.2s;
@@ -259,19 +260,20 @@
 /* tombol yang aktif tampil putih dengan bayangan tipis */
 .view-toggle button[aria-pressed="true"] {
   background: #fff;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--sl-ink) 14%, transparent); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
-  color: var(--sl-ink); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--sl-ink) 14%, transparent); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
+  color: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
 }
 
 /* ---------- Kartu riwayat ---------- */
 
-/* #fungsi untuk menampilkan Kartu Riwayat pada tampilan Kartu */
+/* #fungsi untuk mengatur tampilan kartu pada daftar riwayat. */
+/* #fungsi Membentuk kartu riwayat. Garis kiri dan latar kartu mengikuti warna kategori melalui variabel --cat. */
 .hist-card {
   height: 100%;
   padding: 1rem 1.1rem;
-  border: 1px solid var(--sl-line); /* #WARNA ubah di root common.css, --sl-line (garis tipis) */
-  /* #WARNA diatur lewat kelas cat-* di common.css */
-  border-left: 5px solid var(--cat); /* garis kiri berwarna sesuai kategori */
+  border: 1px solid var(--sl-line); /* #WARNA warna diatur melalui token --sl-line (garis tipis). */
+  /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
+  border-left: 5px solid var(--cat); /* garis di sisi kiri kartu mengikuti warna kategori hasil klasifikasi. */
   border-radius: var(--r-md);
   background: rgba(255, 255, 255, 0.75);
   animation: row-in 0.35s both;
@@ -285,7 +287,7 @@
   box-shadow: 0 14px 26px -16px rgba(30, 50, 100, 0.4);
 }
 
-/* #fungsi untuk menampilkan Angka BMI dan Penanda Selisih pada Kartu Riwayat. Saat ini tidak dipakai di halaman */
+/* #fungsi untuk mengatur tampilan angka BMI dan penanda perubahannya pada kartu riwayat. Bagian ini belum digunakan pada halaman Riwayat. */
 .hist-card .bmi {
   font-size: 1.9rem;
   font-weight: 800;
@@ -294,7 +296,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Lencana selisih BMI. Naik berwarna oranye, turun berwarna hijau */
+/* Penanda perubahan BMI. Kenaikan menggunakan warna oranye, sedangkan penurunan menggunakan warna hijau. */
 .delta {
   display: inline-flex;
   align-items: center;
@@ -306,21 +308,21 @@
 }
 
 .delta.up {
-  background: rgba(245, 159, 0, 0.15); /* #WARNA warna rgba tetap ini turunan kuning atau hijau kategori */
-  color: #b36f00; /* #WARNA #b36f00 adalah oranye gelap turunan --c-over agar teks terbaca */
+  background: rgba(245, 159, 0, 0.15); /* #WARNA warna rgba tetap ini turunan kuning atau hijau kategori. */
+  color: #b36f00; /* #WARNA #b36f00 adalah oranye gelap turunan --c-over agar teks terbaca. */
 }
 
 .delta.down {
-  background: rgba(43, 162, 76, 0.14); /* #WARNA warna rgba tetap ini turunan kuning atau hijau kategori */
-  color: var(--c-normal); /* #WARNA ubah di root common.css, --c-normal (hijau Normal) */
+  background: rgba(43, 162, 76, 0.14); /* #WARNA warna rgba tetap ini turunan kuning atau hijau kategori. */
+  color: var(--c-normal); /* #WARNA warna diatur melalui token --c-normal (hijau Normal). */
 }
 
 .delta.same {
-  background: color-mix(in srgb, var(--sl-ink) 7%, transparent); /* #WARNA ubah di root common.css, yaitu --sl-ink (teks gelap) */
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  background: color-mix(in srgb, var(--sl-ink) 7%, transparent); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
-/* #fungsi untuk mematikan animasi bagi pengguna yang meminta gerak dikurangi */
+/* #fungsi untuk menonaktifkan animasi ketika pengguna memilih pengurangan gerakan pada pengaturan perangkat. */
 @media (prefers-reduced-motion: reduce) {
   .hist-card,
   .compare-panel,
@@ -337,23 +339,23 @@
 
 /* ---------- Pita pencapaian ---------- */
 
-/* #fungsi untuk menampilkan Pita Pencapaian. Saat ini tidak dipakai di halaman */
+/* #fungsi untuk mengatur tampilan pita pencapaian. Komponen ini belum digunakan pada halaman Riwayat. */
 .ach {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.9rem;
   border-radius: 999px;
-  background: var(--sl-blue-soft); /* #WARNA ubah di root common.css, --sl-blue-soft (biru lembut) */
+  background: var(--sl-blue-soft); /* #WARNA warna diatur melalui token --sl-blue-soft (biru lembut). */
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--sl-blue); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  color: var(--sl-blue); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
   animation: row-in 0.4s both;
 }
 
 /* ---------- Bilah aksi massal ---------- */
 
-/* #fungsi untuk menampilkan Bilah Aksi Massal untuk baris yang dicentang */
+/* #fungsi untuk mengatur tampilan panel aksi massal ketika satu atau beberapa riwayat dipilih. */
 .bulk-bar {
   display: flex;
   flex-wrap: wrap;
@@ -363,35 +365,35 @@
   margin-bottom: 0.8rem;
   padding: 0.6rem 0.9rem;
   border-radius: 14px;
-  background: color-mix(in srgb, var(--c-obese) 10%, transparent); /* #WARNA ubah di root common.css, --c-obese (merah Obese) */
+  background: color-mix(in srgb, var(--c-obese) 10%, transparent); /* #WARNA warna diatur melalui token --c-obese (merah Obese). */
   font-size: 0.86rem;
 }
 
 /* ---------- Catatan pribadi ---------- */
 
-/* #fungsi untuk menampilkan Ikon Catatan Pribadi. Saat ini tidak dipakai di halaman */
+/* #fungsi untuk mengatur tampilan ikon catatan pribadi. Komponen ini belum digunakan pada halaman Riwayat. */
 .note-icon {
   margin-left: 0.35rem;
-  /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
   color: var(--sl-blue); /* ikon kecil penanda riwayat ini punya catatan */
 }
 
 /* ---------- Judul halaman ---------- */
 
-/* #fungsi untuk menampilkan Subjudul Halaman Riwayat */
+/* #fungsi untuk mengatur tampilan subjudul pada halaman Riwayat. */
 .page-sub {
   margin: 0;
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
 /* ---------- Kartu ringkasan di atas halaman ---------- */
 
 /* Kartu pertama berwarna biru penuh sebagai titik fokus */
-/* #fungsi untuk menampilkan Kartu Ringkasan Biru (Total Klasifikasi) */
+/* #fungsi untuk mengatur tampilan kartu ringkasan Total Klasifikasi dengan aksen biru. */
 .stat-card.is-primary {
   border: 0;
-  background: linear-gradient(135deg, var(--sl-blue-sky) 0%, var(--sl-blue-deep) 100%); /* #WARNA ubah di root common.css, --sl-blue-sky (biru muda), --sl-blue-deep (biru tua) */
-  /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  background: linear-gradient(135deg, var(--sl-blue-sky) 0%, var(--sl-blue-deep) 100%); /* #WARNA warna diatur melalui token --sl-blue-sky (biru muda), --sl-blue-deep (biru tua). */
+  /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     0 24px 44px -24px color-mix(in srgb, var(--sl-blue) 75%, transparent);
@@ -411,7 +413,7 @@
 }
 
 /* Teks kategori lebih panjang dari angka, jadi ukurannya dikecilkan */
-/* #fungsi untuk menampilkan Teks Kecil untuk Kategori Terbanyak */
+/* #fungsi untuk mengatur tampilan keterangan kategori yang paling sering muncul. */
 .stat-value-sm {
   font-size: 1.15rem;
   line-height: 1.3;
@@ -420,7 +422,7 @@
 
 /* ---------- Sebaran kategori ---------- */
 
-/* #fungsi untuk menampilkan Bar Sebaran Kategori di atas filter */
+/* #fungsi untuk mengatur tampilan batang sebaran kategori di atas panel filter. */
 .dist {
   display: flex;
   gap: 3px;
@@ -431,27 +433,27 @@
 }
 
 .dist[hidden] {
-  display: none; /* display flex di atas akan menimpa atribut hidden bila tidak ditegaskan */
+  display: none; /* Aturan display pada elemen ini perlu mempertahankan perilaku atribut hidden agar peringatan tidak selalu terlihat. */
 }
 
 .dist i {
-  flex-basis: 0; /* lebar mengikuti flex-grow yang diisi riwayat.js */
+  flex-basis: 0; /* Lebar setiap segmen mengikuti nilai flex-grow yang ditentukan riwayat.js. */
   min-width: 6px;
-  background: var(--cat); /* #WARNA diatur lewat kelas cat-* di common.css */
+  background: var(--cat); /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
   transition: flex-grow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /* ---------- Penyempurnaan tabel ---------- */
 
-/* #fungsi untuk menampilkan Judul Kolom Tabel Riwayat */
+/* #fungsi untuk mengatur tampilan judul kolom pada tabel riwayat. */
 #tableWrap thead th {
-  background: color-mix(in srgb, var(--sl-ink) 3.5%, transparent); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  background: color-mix(in srgb, var(--sl-ink) 3.5%, transparent); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
   border-bottom: 0;
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
 #tableWrap thead th:first-child {
@@ -462,23 +464,23 @@
   border-radius: 0 12px 12px 0;
 }
 
-/* #fungsi untuk menampilkan Sel Tabel Riwayat */
+/* #fungsi untuk mengatur tampilan setiap sel pada tabel riwayat. */
 #historyBody td {
   font-variant-numeric: tabular-nums;
 }
 
 /* Garis warna di sisi kiri baris menandai kategorinya */
-/* #fungsi untuk menampilkan Garis Warna Kategori di sisi kiri Baris Tabel */
+/* #fungsi untuk menampilkan garis warna kategori di sisi kiri setiap baris tabel. */
 #historyBody tr[class*="cat-"] td:first-child {
-  box-shadow: inset 3px 0 0 var(--cat); /* #WARNA diatur lewat kelas cat-* di common.css */
+  box-shadow: inset 3px 0 0 var(--cat); /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
 }
 
 #historyBody tr[class*="cat-"]:hover > td {
-  background: color-mix(in srgb, var(--cat) 6%, transparent); /* #WARNA diatur lewat kelas cat-* di common.css */
+  background: color-mix(in srgb, var(--cat) 6%, transparent); /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
 }
 
-/* Badge kategori dibuat lebih tegas agar terbaca di warna terang */
-/* #fungsi untuk menampilkan Badge Nama Kategori */
+/* Label kategori dibuat lebih tegas agar terbaca di warna terang */
+/* #fungsi untuk mengatur tampilan label nama kategori. */
 #historyBody .badge,
 .hist-card .badge,
 #detailBody .badge {
@@ -489,14 +491,14 @@
 }
 
 /* Kartu riwayat diberi semburat warna kategori di sudut atas */
-/* #fungsi untuk menampilkan Kartu Riwayat pada tampilan Kartu */
+/* #fungsi untuk mengatur tampilan kartu pada daftar riwayat. */
 .hist-card {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--cat) 9%, #fff), rgba(255, 255, 255, 0.82) 62%); /* #WARNA diatur lewat kelas cat-* di common.css */
+  background: linear-gradient(160deg, color-mix(in srgb, var(--cat) 9%, #fff), rgba(255, 255, 255, 0.82) 62%); /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
 }
 
-/* ---------- Pagination berbentuk pil ---------- */
+/* ---------- Navigasi halaman berbentuk pil ---------- */
 
-/* #fungsi untuk menampilkan Tombol Halaman (pagination) berbentuk pil */
+/* #fungsi untuk mengatur tampilan tombol navigasi halaman berbentuk pil. */
 #pager {
   gap: 0.25rem;
 }
@@ -508,35 +510,35 @@
   background: transparent;
   font-weight: 600;
   text-align: center;
-  color: var(--sl-text); /* #WARNA ubah di root common.css, --sl-text (teks isi) */
+  color: var(--sl-text); /* #WARNA warna diatur melalui token --sl-text (teks isi). */
 }
 
 #pager .page-link:hover {
-  background: var(--sl-blue-soft); /* #WARNA ubah di root common.css, --sl-blue-soft (biru lembut) */
+  background: var(--sl-blue-soft); /* #WARNA warna diatur melalui token --sl-blue-soft (biru lembut). */
 }
 
 #pager .active .page-link {
-  background: var(--sl-blue); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  background: var(--sl-blue); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
   color: #fff;
 }
 
 /* ---------- Keadaan kosong ---------- */
 
-/* #fungsi untuk menampilkan Ikon Keadaan Kosong saat belum ada riwayat */
+/* #fungsi untuk mengatur tampilan ikon ketika pengguna belum memiliki riwayat klasifikasi. */
 .sl-card .empty-state > .bi {
   display: inline-grid;
   place-items: center;
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: var(--sl-blue-soft); /* #WARNA ubah di root common.css, --sl-blue-soft (biru lembut) */
+  background: var(--sl-blue-soft); /* #WARNA warna diatur melalui token --sl-blue-soft (biru lembut). */
   font-size: 1.9rem;
-  color: var(--sl-blue); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  color: var(--sl-blue); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
 }
 
-/* ---------- Modal ---------- */
+/* ---------- Jendela modal ---------- */
 
-/* #fungsi untuk menampilkan Kotak Modal (jendela popup) */
+/* #fungsi untuk mengatur tampilan jendela modal yang digunakan pada halaman Riwayat. */
 .modal-content {
   border: 0;
   border-radius: var(--r-lg);
@@ -545,26 +547,26 @@
 
 /* ---------- Warna ikon kartu ringkasan ---------- */
 
-/* #fungsi untuk menampilkan Warna Ikon Kartu Ringkasan */
+/* #fungsi untuk mengatur warna ikon pada kartu ringkasan statistik. */
 .stat-card.is-good .stat-icon {
-  background: color-mix(in srgb, var(--c-normal) 12%, transparent); /* #WARNA ubah di root common.css, --c-normal (hijau Normal) */
-  color: var(--c-normal); /* #WARNA ubah di root common.css, --c-normal (hijau Normal) */
+  background: color-mix(in srgb, var(--c-normal) 12%, transparent); /* #WARNA warna diatur melalui token --c-normal (hijau Normal). */
+  color: var(--c-normal); /* #WARNA warna diatur melalui token --c-normal (hijau Normal). */
 }
 
 .stat-card.is-bad .stat-icon {
-  background: color-mix(in srgb, var(--c-obese) 12%, transparent); /* #WARNA ubah di root common.css, --c-obese (merah Obese) */
-  color: var(--c-obese); /* #WARNA ubah di root common.css, --c-obese (merah Obese) */
+  background: color-mix(in srgb, var(--c-obese) 12%, transparent); /* #WARNA warna diatur melalui token --c-obese (merah Obese). */
+  color: var(--c-obese); /* #WARNA warna diatur melalui token --c-obese (merah Obese). */
 }
 
 .stat-card.is-warm .stat-icon {
-  background: color-mix(in srgb, var(--c-over) 16%, transparent); /* #WARNA ubah di root common.css, --c-over (kuning Overweight) */
-  /* #WARNA #b87a00 adalah oranye gelap turunan --c-over agar teks terbaca */
+  background: color-mix(in srgb, var(--c-over) 16%, transparent); /* #WARNA warna diatur melalui token --c-over (kuning Overweight). */
+  /* #WARNA #b87a00 adalah oranye gelap turunan --c-over agar teks terbaca. */
   color: #b87a00; /* oranye lebih gelap agar ikon terbaca di latar terang */
 }
 
-/* ---------- Kerangka loading ---------- */
+/* ---------- Kerangka pemuatan ---------- */
 
-/* #fungsi untuk menampilkan Kerangka Loading saat data dimuat */
+/* #fungsi untuk mengatur tampilan kerangka pemuatan saat data riwayat sedang diambil. */
 .skel-line {
   height: 18px;
   margin: 0.85rem 0;
@@ -578,7 +580,7 @@
 /* ---------- Petunjuk pintasan pencarian ---------- */
 
 /* Petunjuk diletakkan di atas kolom input, bukan di dalam grup input, agar sudut kolom tetap membulat */
-/* #fungsi untuk menampilkan Petunjuk Pintasan / di Kolom Pencarian */
+/* #fungsi untuk mengatur tampilan petunjuk pintasan tombol / pada kolom pencarian. */
 .search-hint {
   position: absolute;
   top: 50%;
@@ -587,34 +589,35 @@
   pointer-events: none;
 }
 
-/* #fungsi untuk menyesuaikan Petunjuk Pintasan / di Kolom Pencarian pada ukuran layar tertentu */
+/* #fungsi untuk menyesuaikan tampilan petunjuk pintasan tombol / pada ukuran layar tertentu. */
 @media (min-width: 768px) {
   #fSearch {
     padding-right: 2.4rem; /* ruang untuk petunjuk agar teks tidak tertimpa */
   }
 }
 
-/* #fungsi untuk menampilkan Petunjuk Pintasan / di Kolom Pencarian */
+/* #fungsi untuk mengatur tampilan petunjuk pintasan tombol / pada kolom pencarian. */
 kbd {
   padding: 0.1rem 0.45rem;
-  border: 1px solid var(--sl-line); /* #WARNA ubah di root common.css, --sl-line (garis tipis) */
+  border: 1px solid var(--sl-line); /* #WARNA warna diatur melalui token --sl-line (garis tipis). */
   border-bottom-width: 2px;
   border-radius: 6px;
   background: #fff;
   font-family: inherit;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
 /* ---------- Cetak / PDF ---------- */
 
-/* #fungsi untuk menampilkan Teks Keterangan yang hanya muncul saat dicetak */
+/* #fungsi untuk mengatur tampilan keterangan yang hanya disertakan saat halaman dicetak. */
 .print-only {
   display: none; /* di layar biasa tidak terlihat */
 }
 
-/* #fungsi untuk menyesuaikan tampilan halaman saat dicetak atau disimpan sebagai PDF */
+/* #fungsi untuk menyesuaikan tata letak halaman ketika dicetak atau disimpan sebagai PDF. */
+/* #fungsi Mengatur ulang tampilan saat dicetak atau disimpan sebagai PDF, termasuk menyembunyikan filter dan tombol yang tidak diperlukan pada hasil cetak. */
 @media print {
   /* Sembunyikan semua yang interaktif, sisakan isi laporan */
   #site-navbar,
@@ -652,7 +655,7 @@ kbd {
 
 /* ---------- Grafik tren BMI ---------- */
 
-/* #fungsi untuk menampilkan Grafik Tren BMI. Saat ini tidak dipakai di halaman */
+/* #fungsi untuk mengatur tampilan grafik tren BMI. Komponen ini belum digunakan pada halaman Riwayat. */
 #trendBox svg {
   display: block;
   width: 100%;
@@ -660,23 +663,23 @@ kbd {
 }
 
 .trend-band {
-  fill: var(--c-normal); /* #WARNA ubah di root common.css, --c-normal (hijau Normal) */
+  fill: var(--c-normal); /* #WARNA warna diatur melalui token --c-normal (hijau Normal). */
   opacity: 0.13; /* pita hijau tipis penanda rentang BMI normal */
 }
 
 .trend-grid {
-  stroke: var(--sl-line); /* #WARNA ubah di root common.css, --sl-line (garis tipis) */
+  stroke: var(--sl-line); /* #WARNA warna diatur melalui token --sl-line (garis tipis). */
   stroke-dasharray: 3 4;
 }
 
 .trend-label {
   font-size: 11px;
-  fill: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  fill: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
 .trend-line {
   fill: none;
-  stroke: var(--sl-blue); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  stroke: var(--sl-blue); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
   stroke-width: 2.5;
   stroke-linejoin: round;
 }
@@ -694,13 +697,13 @@ kbd {
 
 /* ---------- Panel bandingkan dua tes ---------- */
 
-/* #fungsi untuk menampilkan Panel Bandingkan Dua Tes. Saat ini tidak dipakai di halaman */
+/* #fungsi untuk mengatur tampilan panel perbandingan dua hasil tes. Komponen ini belum digunakan pada halaman Riwayat. */
 .compare-panel {
   margin-bottom: 1rem;
   padding: 1rem 1.2rem;
-  border: 1px solid var(--sl-line); /* #WARNA ubah di root common.css, --sl-line (garis tipis) */
+  border: 1px solid var(--sl-line); /* #WARNA warna diatur melalui token --sl-line (garis tipis). */
   border-radius: var(--r-md);
-  background: var(--sl-blue-soft); /* #WARNA ubah di root common.css, --sl-blue-soft (biru lembut) */
+  background: var(--sl-blue-soft); /* #WARNA warna diatur melalui token --sl-blue-soft (biru lembut). */
   animation: row-in 0.35s both;
 }
 
@@ -711,12 +714,12 @@ kbd {
 }
 
 .compare-panel th {
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
   font-weight: 600;
 }
 
 /* Tombol "Klasifikasi baru" tidak perlu ikut tercetak */
-/* #fungsi untuk menyesuaikan tampilan halaman saat dicetak atau disimpan sebagai PDF */
+/* #fungsi untuk menyesuaikan tata letak halaman ketika dicetak atau disimpan sebagai PDF. */
 @media print {
   .hist-head .btn {
     display: none !important;
@@ -730,6 +733,6 @@ kbd {
 
   .stat-card.is-primary .stat-value,
   .stat-card.is-primary .stat-label {
-    color: var(--sl-ink); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+    color: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
   }
 }

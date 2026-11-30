@@ -1,7 +1,9 @@
-/* Halaman Riwayat.
-   Mengambil data dari API /api/history lalu merender tabel, kartu, chip kategori,
-   pagination, ringkasan statistik, modal detail, hapus, dan ekspor CSV.
-   Bergantung pada config.js dan common.js yang menyediakan SL_CONFIG dan SL. */
+/* Halaman Riwayat
+   Mengambil data dari API /api/history dan menampilkannya dalam bentuk
+   tabel atau kartu. File ini juga mengatur filter, ringkasan statistik,
+   detail hasil klasifikasi, penghapusan, pencetakan, dan ekspor CSV.
+   Konfigurasi API dan fungsi umum tersedia melalui config.js dan common.js.
+*/
 (() => {
   "use strict";
 
@@ -11,7 +13,8 @@
   const SEARCH_DELAY_MS = 300;
   const TABLE_COLUMNS = 9;
 
-  /* ---------- State ---------- */
+  /* ---------- Status dan data halaman ---------- */
+  // #fungsi Menyimpan kondisi halaman, seperti halaman aktif, filter, urutan, bentuk tampilan, data, dan pilihan riwayat.
   const state = {
     page: 1,
     perPage: 10,
@@ -26,7 +29,7 @@
     pendingAction: null, // fungsi async yang dijalankan saat tombol Hapus di modal ditekan
   };
 
-  /* ---------- Elemen ---------- */
+  /* ---------- Referensi elemen halaman ---------- */
   const $ = (id) => document.getElementById(id);
   const el = {
     search: $("fSearch"),
@@ -54,33 +57,33 @@
   const detailModal = bootstrap.Modal.getOrCreateInstance($("detailModal"));
   const confirmModal = bootstrap.Modal.getOrCreateInstance($("confirmModal"));
 
-  /* ---------- Helper tampilan ---------- */
+  /* ---------- Fungsi bantu untuk tampilan ---------- */
   const dateFormat = new Intl.DateTimeFormat("id-ID", {
     day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
   });
 
-  // #fungsi untuk mengubah tanggal dari server menjadi teks yang tampil di tabel dan kartu, misalnya 22 Nov 2026, 10.30
+  // #fungsi untuk mengubah tanggal dari server menjadi format yang mudah dibaca pada tabel dan kartu, misalnya 22 Nov 2026, 10.30.
   function formatDate(iso) {
     if (!iso) return "-";
     const date = new Date(iso);
     return Number.isNaN(date.getTime()) ? "-" : dateFormat.format(date);
   }
 
-  // Nilai kosong ditampilkan sebagai tanda hubung. Selain itu di-escape.
-  // #fungsi untuk menampilkan sebuah nilai, atau tanda strip bila datanya kosong
+  // Nilai yang kosong ditampilkan sebagai tanda hubung. Teks juga di-escape sebelum dimasukkan ke halaman.
+  // #fungsi untuk menampilkan nilai yang tersedia atau tanda strip ketika data tidak tersedia.
   function show(value, suffix = "") {
     if (value === null || value === undefined || value === "") return "-";
     return escapeHtml(value) + suffix;
   }
 
-  // #fungsi untuk menampilkan Badge Nama Kategori berbentuk pil
-  // #WARNA warna badge diambil dari var(--cat) milik kelas cat-under, cat-normal, cat-over, atau cat-obese. Ubah di common.css bagian root, yaitu --c-under, --c-normal, --c-over, dan --c-obese
+  // #fungsi untuk membuat label kategori berbentuk pil.
+  // #WARNA warna label mengikuti variabel --cat dari kelas cat-under, cat-normal, cat-over, atau cat-obese. Nilai warna kategori diatur melalui --c-under, --c-normal, --c-over, dan --c-obese pada bagian :root di common.css.
   function badge(category) {
     return `<span class="badge rounded-pill cat-${escapeHtml(category.key)}" style="background:var(--cat)">${escapeHtml(category.name)}</span>`;
   }
 
-  // #fungsi untuk menampilkan Batang Keyakinan beserta angka persen pada kolom Keyakinan
-  // #WARNA warna batang memakai var(--cat). Ubah lewat token kategori di common.css bagian root
+  // #fungsi untuk membuat batang tingkat keyakinan beserta nilai persentasenya pada kolom Keyakinan.
+  // #WARNA warna batang mengikuti variabel --cat dari token kategori yang didefinisikan pada bagian :root di common.css.
   function confidenceCell(value) {
     if (value === null || value === undefined) return "-";
     return `<div class="conf-cell">
@@ -94,6 +97,7 @@
   }
 
   /* ---------- API ---------- */
+  // #fungsi Menjadi penghubung ke API riwayat. Fungsi ini mengirim permintaan dan mengembalikan data JSON, serta mengarahkan pengguna ke halaman Masuk jika sesi berakhir.
   async function api(path, options = {}) {
     const headers = { Accept: "application/json" };
     if (options.body) headers["Content-Type"] = "application/json";
@@ -108,7 +112,8 @@
     return data;
   }
 
-  // Parameter yang memengaruhi isi hasil. Dipakai oleh daftar, statistik, dan ekspor.
+  // Parameter filter digunakan untuk mengambil daftar riwayat, menghitung ringkasan statistik, dan mengekspor data.
+  // #fungsi Menyusun parameter pencarian, kategori, dan rentang waktu agar filter yang dipilih ikut dikirim ke API.
   function filterParams() {
     const params = new URLSearchParams();
     if (state.q) params.set("q", state.q);
@@ -125,12 +130,13 @@
     return params;
   }
 
-  /* ---------- Muat data ---------- */
+  /* ---------- Memuat data riwayat ---------- */
   let requestSeq = 0;
 
-  // #fungsi untuk memuat daftar dan ringkasan dari server lalu menampilkannya di tabel, kartu, chip, bar sebaran, dan kartu ringkasan
+  // #fungsi untuk mengambil daftar dan ringkasan dari server, lalu memperbarui tabel, kartu, tombol filter kategori, batang sebaran, dan kartu statistik.
+  // #fungsi Memuat data sesuai filter dan halaman aktif, lalu memperbarui statistik, sebaran kategori, tabel/kartu, dan navigasi halaman.
   async function load() {
-    // Nomor urut mencegah respons lama menimpa respons yang lebih baru saat user mengetik cepat.
+    // Nomor urut permintaan mencegah respons lama menggantikan hasil terbaru ketika pengguna mengetik dengan cepat.
     const mine = ++requestSeq;
     el.body.setAttribute("aria-busy", "true");
     try {
@@ -160,27 +166,27 @@
     }
   }
 
-  // #fungsi untuk menampilkan Kotak Pesan Galat merah di atas halaman
-  // #WARNA warna kotak berasal dari alert-danger milik Bootstrap
+  // #fungsi untuk menampilkan kotak pesan kesalahan di bagian atas halaman.
+  // #WARNA warna kotak mengikuti kelas alert-danger dari Bootstrap.
   function showError(message) {
     el.loadError.textContent = message;
     el.loadError.hidden = false;
   }
 
-  // #fungsi untuk menyembunyikan lagi Kotak Pesan Galat
+  // #fungsi untuk menyembunyikan kembali kotak pesan kesalahan setelah tidak diperlukan.
   function hideError() {
     el.loadError.hidden = true;
   }
 
-  // #fungsi untuk kembali ke halaman pertama lalu menampilkan ulang hasilnya, dipakai setelah filter berubah
+  // #fungsi untuk mengembalikan daftar ke halaman pertama dan memuat ulang data setelah filter berubah.
   function reloadFromFirstPage() {
     state.page = 1;
     load();
   }
 
-  /* ---------- Render ---------- */
-  // #fungsi untuk menampilkan jumlah hasil dan status aktif pada Lima Chip Filter Kategori
-  // #WARNA titik dan warna chip aktif memakai --cat yang diisi di riwayat.html dengan token kategori
+  /* ---------- Menyusun tampilan riwayat ---------- */
+  // #fungsi untuk memperbarui jumlah hasil dan status aktif pada lima tombol filter kategori.
+  // #WARNA titik kategori dan tombol filter aktif menggunakan variabel --cat yang nilainya ditentukan di riwayat.html melalui token warna kategori.
   function renderChips(counts) {
     el.chips.querySelectorAll(".chip").forEach((chip) => {
       const key = chip.dataset.key;
@@ -192,9 +198,9 @@
     renderDistribution(counts);
   }
 
-  // Bar sebaran kategori. Lebar tiap segmen mengikuti jumlah datanya
-  // #fungsi untuk menampilkan Bar Sebaran Kategori. Lebar tiap warna mengikuti jumlah datanya
-  // #WARNA warna tiap segmen berasal dari kelas cat-* pada elemennya di riwayat.html
+  // Batang sebaran kategori. Lebar setiap segmen mengikuti jumlah data pada kategori tersebut.
+  // #fungsi untuk memperbarui batang sebaran kategori berdasarkan jumlah data pada setiap kategori.
+  // #WARNA warna setiap segmen mengikuti kelas cat-* yang ditetapkan pada elemen di riwayat.html.
   function renderDistribution(counts) {
     el.dist.hidden = !counts.all;
     el.dist.querySelectorAll("[data-key]").forEach((seg) => {
@@ -205,7 +211,7 @@
     });
   }
 
-  // #fungsi untuk menampilkan Keadaan Kosong berisi ikon, judul, dan keterangan saat tidak ada riwayat atau hasil filter
+  // #fungsi untuk menampilkan keadaan kosong beserta ikon, judul, dan keterangan ketika belum ada riwayat atau tidak ada hasil yang sesuai dengan filter.
   function emptyStateHtml() {
     if (hasActiveFilter()) {
       return `<div class="empty-state">
@@ -225,8 +231,8 @@
     </div>`;
   }
 
-  // #fungsi untuk menampilkan Tombol Lihat dan Tombol Hapus di setiap baris dan kartu
-  // #WARNA tombol Lihat memakai btn-outline-primary yang mengikuti --sl-blue, tombol Hapus memakai btn-outline-danger merah
+  // #fungsi untuk membuat tombol Lihat dan Hapus pada setiap baris tabel maupun kartu riwayat.
+  // #WARNA tombol Lihat menggunakan btn-outline-primary dengan warna --sl-blue, sedangkan tombol Hapus menggunakan btn-outline-danger.
   function actionButtons(id) {
     return `<div class="row-actions">
       <button type="button" class="btn btn-outline-primary btn-sm" data-action="detail" data-id="${id}"
@@ -240,14 +246,14 @@
     </div>`;
   }
 
-  // #fungsi untuk menampilkan Kotak Centang pemilih baris atau kartu
+  // #fungsi untuk membuat kotak centang agar pengguna dapat memilih baris atau kartu riwayat.
   function checkbox(id, label) {
     const checked = state.selected.has(id) ? "checked" : "";
     return `<input type="checkbox" class="form-check-input row-check" data-id="${id}" aria-label="${label}" ${checked} />`;
   }
 
-  // #fungsi untuk menampilkan satu Baris Tabel Riwayat lengkap dengan badge dan batang keyakinan
-  // #WARNA kelas cat-* pada baris menentukan garis warna di sisi kiri dan sorot saat disentuh. Aturannya di riwayat.css
+  // #fungsi untuk membuat satu baris tabel riwayat yang berisi informasi klasifikasi, label kategori, dan batang keyakinan.
+  // #WARNA kelas cat-* menentukan garis warna di sisi kiri baris dan efek sorot. Pengaturannya berada di riwayat.css.
   function rowHtml(item, index) {
     const number = (state.page - 1) * state.perPage + index + 1;
     return `<tr class="cat-${escapeHtml(item.category.key)}">
@@ -263,8 +269,8 @@
     </tr>`;
   }
 
-  // #fungsi untuk menampilkan satu Kartu Riwayat pada tampilan Kartu
-  // #WARNA kelas cat-* pada kartu menentukan semburat warna dan garis di atas kartu. Aturannya di riwayat.css
+  // #fungsi untuk membuat satu kartu yang menampilkan informasi riwayat klasifikasi.
+  // #WARNA kelas cat-* menentukan warna latar lembut dan garis di bagian atas kartu. Pengaturannya berada di riwayat.css.
   function cardHtml(item, index) {
     const number = (state.page - 1) * state.perPage + index + 1;
     return `<div class="col-md-6 col-xl-4">
@@ -284,8 +290,8 @@
     </div>`;
   }
 
-  // Hanya tampilan yang sedang aktif yang dirender agar tidak ada checkbox ganda.
-  // #fungsi untuk menampilkan isi Tabel atau Kartu sesuai pilihan tampilan, termasuk keadaan kosong
+  // Hanya tampilan yang sedang dipilih yang dibuat agar kotak centang tidak muncul dua kali.
+  // #fungsi untuk memperbarui isi tabel atau kartu sesuai pilihan pengguna, termasuk ketika daftar riwayat kosong.
   function renderBody() {
     const asTable = state.view === "table";
     el.tableWrap.hidden = !asTable;
@@ -302,8 +308,9 @@
     }
   }
 
+  // #fungsi Menentukan nomor halaman yang ditampilkan di sekitar halaman aktif, sekaligus mempertahankan akses ke halaman pertama dan terakhir.
   function pageWindow(page, pages) {
-    // Selalu tampilkan halaman pertama, terakhir, dan tetangga halaman aktif.
+    // Navigasi halaman selalu menampilkan halaman pertama, halaman terakhir, dan halaman di sekitar halaman aktif.
     const numbers = [...new Set([1, pages, page - 1, page, page + 1])]
       .filter((n) => n >= 1 && n <= pages)
       .sort((a, b) => a - b);
@@ -315,8 +322,8 @@
     return result;
   }
 
-  // #fungsi untuk menampilkan Tombol Halaman (pagination) berbentuk pil
-  // #WARNA warna halaman aktif memakai --sl-blue lewat aturan #pager di riwayat.css
+  // #fungsi untuk membuat tombol navigasi halaman berbentuk pil.
+  // #WARNA warna tombol halaman aktif menggunakan --sl-blue melalui aturan #pager di riwayat.css.
   function renderPager({ page, pages }) {
     if (pages <= 1) {
       el.pager.innerHTML = "";
@@ -340,7 +347,7 @@
     el.pager.innerHTML = parts.join("");
   }
 
-  // #fungsi untuk menampilkan Keterangan Jumlah Hasil di bawah daftar
+  // #fungsi untuk memperbarui keterangan jumlah hasil di bawah daftar riwayat.
   function renderCount() {
     if (!state.total) {
       el.resultCount.textContent = "0 hasil";
@@ -351,13 +358,13 @@
     el.resultCount.textContent = `Menampilkan ${from} sampai ${to} dari ${state.total} hasil`;
   }
 
-  // Angka ringkasan naik dari nol hanya pada tampilan pertama. Setelah itu langsung berganti
+  // Angka pada kartu ringkasan dianimasikan dari nol saat pertama kali ditampilkan. Pembaruan berikutnya langsung mengganti nilainya.
   let statsAnimated = false;
 
-  // #fungsi untuk menampilkan Lima Kartu Ringkasan Statistik di atas halaman, dengan angka yang naik pada tampilan pertama
-  // #WARNA warna ikon kartu diatur oleh kelas is-good, is-bad, dan is-warm di riwayat.css
+  // #fungsi untuk memperbarui lima kartu ringkasan statistik di bagian atas halaman. Angka dianimasikan saat pertama kali ditampilkan.
+  // #WARNA warna ikon kartu ditentukan oleh kelas is-good, is-bad, dan is-warm pada riwayat.css.
   function renderStats(stats) {
-    // #fungsi untuk menampilkan satu angka ringkasan, dengan animasi naik pada tampilan pertama
+    // #fungsi untuk memperbarui satu nilai statistik dengan animasi hitung naik pada tampilan pertama.
     const show = (id, value, decimals = 0, suffix = "") => {
       const node = $(id);
       if (value === null) {
@@ -383,8 +390,8 @@
       : "—";
   }
 
-  // #fungsi untuk menampilkan Bilah Aksi Massal saat ada baris yang dicentang
-  // #WARNA warna bilah merah lembut diatur oleh .bulk-bar di riwayat.css
+  // #fungsi untuk menampilkan panel aksi massal ketika pengguna memilih satu atau beberapa riwayat.
+  // #WARNA warna latar panel aksi massal diatur melalui kelas .bulk-bar pada riwayat.css.
   function renderBulkBar() {
     const count = state.selected.size;
     el.bulkBar.hidden = count === 0;
@@ -395,15 +402,15 @@
     el.selAll.indeterminate = count > 0 && count < onPage;
   }
 
-  /* ---------- Detail ---------- */
-  // #fungsi untuk menyusun teks penilaian pengguna (akurat atau tidak) yang tampil di Modal Detail
+  /* ---------- Detail hasil klasifikasi ---------- */
+  // #fungsi untuk menyusun keterangan penilaian pengguna yang ditampilkan pada jendela detail.
   function feedbackText(feedback) {
     if (!feedback) return "Belum dinilai";
     return feedback.is_accurate ? "Hasil dinilai akurat" : "Hasil dinilai kurang akurat";
   }
 
-  // #fungsi untuk menampilkan isi Modal Detail berupa probabilitas tiap kategori dan data masukan
-  // #WARNA batang probabilitas memakai var(--cat) dari kelas cat-* pada tiap barisnya
+  // #fungsi untuk menampilkan probabilitas setiap kategori dan data masukan pada jendela detail.
+  // #WARNA batang probabilitas mengikuti variabel --cat dari kelas cat-* pada setiap baris kategori.
   function renderDetail(d) {
     const probabilities = d.probabilities
       .map(
@@ -435,7 +442,7 @@
       <dl class="detail-grid small">${features}</dl>`;
   }
 
-  // #fungsi untuk membuka Modal Detail, menampilkan teks Memuat detail, lalu mengisinya dari server
+  // #fungsi untuk membuka jendela detail, menampilkan status pemuatan, lalu mengisi detail dengan data dari server.
   async function openDetail(id) {
     el.detailBody.innerHTML = '<p class="text-muted mb-0">Memuat detail...</p>';
     detailModal.show();
@@ -444,15 +451,15 @@
     } catch (err) {
       el.detailBody.innerHTML = "";
       const p = document.createElement("p");
-      p.className = "text-danger mb-0"; // #WARNA teks galat memakai text-danger, yaitu merah Bootstrap
+      p.className = "text-danger mb-0"; // #WARNA pesan kesalahan menggunakan kelas text-danger dari Bootstrap.
       p.textContent = err.message;
       el.detailBody.append(p);
     }
   }
 
-  /* ---------- Hapus ---------- */
-  // #fungsi untuk menampilkan Modal Konfirmasi Hapus dengan judul dan teks sesuai tindakan
-  // #WARNA tombol Hapus di modal memakai btn-danger merah dan ikonnya diatur .confirm-icon di riwayat.css
+  /* ---------- Penghapusan riwayat ---------- */
+  // #fungsi untuk menampilkan jendela konfirmasi penghapusan dengan judul dan keterangan sesuai tindakan.
+  // #WARNA tombol Hapus menggunakan btn-danger, sedangkan tampilan ikonnya diatur melalui .confirm-icon pada riwayat.css.
   function askConfirm({ title, text, action }) {
     state.pendingAction = action;
     el.confirmTitle.textContent = title;
@@ -474,6 +481,7 @@
     }
   });
 
+  // #fungsi Menyiapkan penghapusan satu riwayat. Data baru dihapus setelah pengguna menyetujui jendela konfirmasi.
   function confirmDeleteOne(id) {
     askConfirm({
       title: "Hapus riwayat ini?",
@@ -486,6 +494,7 @@
     });
   }
 
+  // #fungsi Menghapus beberapa riwayat yang dicentang setelah pengguna menyetujui tindakan.
   function confirmDeleteSelected() {
     const ids = [...state.selected];
     askConfirm({
@@ -499,6 +508,7 @@
     });
   }
 
+  // #fungsi Menghapus seluruh riwayat milik pengguna, termasuk data yang sedang tidak terlihat karena filter.
   function confirmDeleteAll() {
     askConfirm({
       title: "Hapus semua riwayat?",
@@ -512,7 +522,8 @@
     });
   }
 
-  /* ---------- Ekspor CSV ---------- */
+  /* ---------- Ekspor riwayat ke CSV ---------- */
+  // #fungsi Meminta file CSV ke server berdasarkan filter aktif, lalu memulai unduhan di browser.
   async function exportCsv() {
     const button = $("btnExport");
     const params = filterParams();
@@ -545,16 +556,16 @@
     }
   }
 
-  /* ---------- Cetak ---------- */
-  // #fungsi untuk menampilkan Keterangan Cetak berisi nama pengguna dan waktu cetak. Hanya terlihat saat dicetak
+  /* ---------- Cetak riwayat ---------- */
+  // #fungsi untuk memperbarui keterangan cetak yang berisi nama pengguna dan waktu pencetakan. Keterangan ini hanya terlihat pada hasil cetak.
   function updatePrintMeta() {
     el.printMeta.textContent =
       `Riwayat klasifikasi Sakit-Learn, dicetak ${dateFormat.format(new Date())}. ` +
       `Menampilkan ${state.items.length} dari ${state.total} hasil.`;
   }
 
-  /* ---------- Reset filter ---------- */
-  // #fungsi untuk mengembalikan semua isian filter ke awal sehingga seluruh riwayat tampil lagi
+  /* ---------- Mengatur ulang filter ---------- */
+  // #fungsi untuk mengembalikan semua filter ke kondisi awal agar seluruh riwayat ditampilkan kembali.
   function resetFilters() {
     state.q = "";
     state.category = "";
@@ -565,7 +576,7 @@
     reloadFromFirstPage();
   }
 
-  /* ---------- Event ---------- */
+  /* ---------- Penanganan interaksi pengguna ---------- */
   let searchTimer = 0;
   el.search.addEventListener("input", () => {
     clearTimeout(searchTimer);
@@ -605,7 +616,8 @@
     load();
   });
 
-  // Satu handler untuk tombol aksi dan checkbox di tabel maupun kartu.
+  // Satu penangan interaksi digunakan untuk tombol tindakan dan kotak centang pada tampilan tabel maupun kartu.
+  // #fungsi Menangani klik Lihat, Hapus, dan Atur Ulang pada tabel maupun kartu melalui satu event handler.
   function handleListClick(event) {
     const button = event.target.closest("[data-action]");
     if (!button) return;
@@ -615,6 +627,7 @@
     else if (button.dataset.action === "reset") resetFilters();
   }
 
+  // #fungsi Memperbarui daftar ID riwayat terpilih saat kotak centang pada baris atau kartu berubah.
   function handleListChange(event) {
     const box = event.target.closest(".row-check");
     if (!box) return;
@@ -655,9 +668,9 @@
     });
   });
 
-  /* ---------- Pintasan keyboard pencarian ---------- */
+  /* ---------- Pintasan keyboard untuk pencarian ---------- */
 
-  // #fungsi tekan / di mana saja untuk langsung mengisi kolom pencarian
+  // #fungsi untuk memindahkan fokus ke kolom pencarian ketika pengguna menekan tombol / di luar kolom input.
   document.addEventListener("keydown", (e) => {
     if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
     if (document.body.classList.contains("modal-open")) return;
@@ -671,7 +684,7 @@
     el.search.select();
   });
 
-  // #fungsi tekan Esc di kolom pencarian untuk mengosongkannya dan menampilkan semua hasil lagi
+  // #fungsi untuk mengosongkan kolom pencarian dan menampilkan seluruh hasil kembali ketika pengguna menekan Esc.
   el.search.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && el.search.value) {
       el.search.value = "";
@@ -679,8 +692,8 @@
     }
   });
 
-  /* ---------- Mulai ---------- */
-  // Di layar kecil, kartu lebih nyaman dibaca daripada tabel lebar
+  /* ---------- Inisialisasi halaman ---------- */
+  // Pada layar kecil, tampilan kartu digunakan karena lebih mudah dibaca daripada tabel yang lebar.
   if (window.matchMedia("(max-width: 575.98px)").matches) {
     state.view = "card";
     $("btnViewTable").setAttribute("aria-pressed", "false");
@@ -689,5 +702,6 @@
     el.cards.hidden = false;
   }
 
+  // #fungsi Memulai pemuatan riwayat setelah seluruh referensi elemen dan penangan interaksi disiapkan.
   load();
 })();

@@ -24,7 +24,8 @@
   </head>
 
   <body data-page="beranda">
-    <!-- #fungsi untuk menampilkan Garis Kemajuan Scroll di tepi atas layar. Lebarnya diisi beranda.js -->
+    <!-- #fungsi Struktur halaman ini memuat pengantar aplikasi, evaluasi model, cara kerja, kategori, dan FAQ. Interaksi tab serta gulir ditangani oleh beranda.js. -->
+    <!-- #fungsi untuk menampilkan indikator kemajuan gulir di bagian atas layar. Lebarnya diperbarui oleh beranda.js. -->
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
 
     <a class="visually-hidden-focusable skip-link" href="#main">Lewati ke konten</a>
@@ -34,23 +35,23 @@
     </div>
 
     <main class="container pb-5" id="main">
-      <!-- ===== HERO ===== -->
-      <!-- #fungsi untuk menampilkan Kotak Hero berlatar kaca yang memuat judul, tombol, ilustrasi, dan angka ringkasan -->
+      <!-- Bagian pembuka halaman -->
+      <!-- #fungsi untuk menampilkan kartu pembuka dengan efek kaca yang memuat judul, tombol, ilustrasi, dan angka ringkasan. -->
       <section class="hero glass" aria-labelledby="heroTitle">
         <div class="row align-items-center">
           <div class="col-lg-8">
-            <!-- #fungsi untuk menampilkan Lencana Model di atas judul -->
+            <!-- #fungsi untuk menampilkan label model di atas judul utama. -->
             <div class="hero-badge">
               <b>Model</b>
               <span>Menggunakan ensemble LightGBM + MLP</span>
             </div>
 
-            <!-- #fungsi untuk menampilkan Judul Besar Halaman -->
+            <!-- #fungsi untuk menampilkan judul utama halaman beranda. -->
             <h1 class="hero-title" id="heroTitle">
               Klasifikasi Status Berat Badan Menggunakan <span class="accent">Ensemble Learning</span>
             </h1>
 
-            <!-- #fungsi untuk menampilkan Paragraf Pengantar di bawah judul -->
+            <!-- #fungsi untuk menampilkan paragraf pengantar di bawah judul utama. -->
             <p class="hero-lead">
               <b>Sakit-Learn</b> menggunakan ensemble <b>LightGBM + Multi-Layer Perceptron (MLP)</b> untuk
               mengklasifikasikan status berat badan Anda ke dalam 4 kategori dengan probabilitas masing-masing —
@@ -58,17 +59,17 @@
             </p>
 
             <div class="d-flex flex-wrap align-items-center gap-3">
-              <!-- #fungsi untuk menampilkan Tombol Mulai Klasifikasi -->
+              <!-- #fungsi untuk menampilkan tombol untuk membuka halaman klasifikasi. -->
               <a class="btn btn-sl btn-lg px-4" href="{{ url_for('main.klasifikasi') }}">
                 <i class="bi bi-play-circle-fill me-1" aria-hidden="true"></i> Mulai Klasifikasi
               </a>
-              <!-- #fungsi untuk menampilkan Tombol Pelajari Model -->
+              <!-- #fungsi untuk menampilkan tombol menuju bagian penjelasan model. -->
               <a class="btn btn-link" href="{{ url_for('main.tentang') }}">
                 <i class="bi bi-info-circle me-1" aria-hidden="true"></i> Pelajari Model
               </a>
             </div>
 
-            <!-- #fungsi untuk menampilkan Tiga Poin Singkat di bawah tombol -->
+            <!-- #fungsi untuk menampilkan tiga informasi singkat di bawah tombol utama. -->
             <ul class="hero-points list-unstyled">
               <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> 14 pertanyaan singkat</li>
               <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Peluang untuk 4 kategori</li>
@@ -76,9 +77,9 @@
             </ul>
           </div>
 
-          <!-- Ilustrasi dekoratif. Empat titik berwarna mewakili keempat kategori -->
+          <!-- Ilustrasi dekoratif. Empat titik berwarna mewakili empat kategori hasil klasifikasi. -->
           <div class="col-lg-4 d-none d-lg-block" aria-hidden="true">
-            <!-- #fungsi untuk menampilkan Ilustrasi Orbit. Empat titik berwarna mewakili kategori dan berputar di sekeliling ikon jantung -->
+            <!-- #fungsi untuk menampilkan ilustrasi orbit. Empat titik kategori bergerak mengelilingi ikon jantung di bagian tengah. -->
             <div class="orbit">
               <span class="orbit-ring"></span>
               <span class="orbit-ring orbit-ring--inner"></span>
@@ -92,12 +93,12 @@
 
               <div class="orbit-core"><i class="bi bi-heart-pulse-fill"></i></div>
 
-              <!-- #fungsi untuk menampilkan Chip Melayang Akurasi Uji -->
+              <!-- #fungsi untuk menampilkan label informasi akurasi pengujian yang melayang di sekitar ilustrasi. -->
               <div class="orbit-chip orbit-chip--a">
                 <i class="bi bi-patch-check-fill"></i>
                 <span><small>Akurasi uji</small><b>86.3%</b></span>
               </div>
-              <!-- #fungsi untuk menampilkan Chip Melayang Nama Model -->
+              <!-- #fungsi untuk menampilkan label nama model yang melayang di sekitar ilustrasi. -->
               <div class="orbit-chip orbit-chip--b">
                 <i class="bi bi-layers-fill"></i>
                 <span><small>Model</small><b>LightGBM + MLP</b></span>
@@ -106,8 +107,8 @@
           </div>
         </div>
 
-        <!-- Angka ringkas. data-count = target animasi hitung-naik (common.js). -->
-        <!-- #fungsi untuk menampilkan Deretan Empat Angka Ringkasan dengan animasi hitung naik -->
+        <!-- Angka ringkasan. Atribut data-count menentukan nilai akhir animasi hitung naik yang diatur oleh common.js. -->
+        <!-- #fungsi untuk menampilkan empat angka ringkasan dengan animasi hitung naik. -->
         <div class="hero-stats" id="heroStats">
           <div class="item">
             <div class="val" id="hsAcc" data-count="86.3" data-decimals="1" data-suffix="%">86.3%</div>
@@ -128,12 +129,12 @@
         </div>
       </section>
 
-      <!-- ===== HASIL EVALUASI MODEL (STATIS) ===== -->
-      <!-- #fungsi untuk menampilkan Judul Bagian Hasil Evaluasi Model -->
+      <!-- Hasil evaluasi model -->
+      <!-- #fungsi untuk menampilkan judul bagian evaluasi model. -->
       <h2 class="section-title reveal">
         <i class="bi bi-bar-chart-line-fill" aria-hidden="true"></i> Hasil Evaluasi Model
       </h2>
-      <!-- #fungsi untuk menampilkan Kartu Besar Hasil Evaluasi Model -->
+      <!-- #fungsi untuk menampilkan panel utama yang memuat hasil evaluasi model. -->
       <section class="sl-card reveal" id="evaluasi">
         <div class="sl-card-head">
           <i class="bi bi-clipboard-check-fill" aria-hidden="true"></i> Performa Ensemble LightGBM + MLP
@@ -143,11 +144,11 @@
             Model ensemble diuji pada <b>322 data</b> yang tidak dipakai saat pelatihan. Berikut hasil evaluasinya.
           </p>
 
-          <!-- 4 kartu angka: Akurasi, F1, Precision, Recall (statis) -->
-          <!-- #fungsi untuk menampilkan Empat Kartu Metrik (akurasi, F1, precision, recall) -->
+          <!-- Empat kartu metrik statis: akurasi, F1-score, precision, dan recall. -->
+          <!-- #fungsi untuk menampilkan empat kartu metrik evaluasi: akurasi, F1-score, precision, dan recall. -->
           <div class="row g-3 mb-4" id="evalStats">
             <div class="col-md-3 col-6">
-              <!-- #fungsi untuk menampilkan Satu Kartu Metrik berisi ikon, angka, dan label -->
+              <!-- #fungsi untuk menampilkan satu kartu metrik yang berisi ikon, nilai, dan nama metrik. -->
               <div class="stat-card">
                 <div class="stat-icon"><i class="bi bi-bullseye" aria-hidden="true"></i></div>
                 <div class="stat-value" data-count="86.3" data-decimals="1" data-suffix="%">86.3%</div>
@@ -177,12 +178,12 @@
             </div>
           </div>
 
-          <!-- Tabel evaluasi per kategori -->
+          <!-- Tabel hasil evaluasi untuk setiap kategori. -->
           <h3 class="h6 fw-bold mb-3">
             <i class="bi bi-table text-primary" aria-hidden="true"></i> Evaluasi per Kategori
           </h3>
           <div class="table-responsive">
-            <!-- #fungsi untuk menampilkan Tabel Evaluasi per Kategori dengan batang F1 -->
+            <!-- #fungsi untuk menampilkan tabel evaluasi per kategori beserta indikator nilai F1-score. -->
             <table class="table table-hover align-middle mb-0">
               <caption class="visually-hidden">
                 Precision, recall, dan F1-score untuk setiap kategori berat badan
@@ -238,14 +239,14 @@
             </table>
           </div>
 
-          <!-- Perbandingan model tunggal dan komposisi dataset -->
+          <!-- Perbandingan kinerja model tunggal dan komposisi dataset. -->
           <div class="row g-4 mt-1">
             <div class="col-lg-7">
               <h3 class="h6 fw-bold mb-3">
                 <i class="bi bi-layers-fill text-primary" aria-hidden="true"></i> Ensemble dibanding Model Tunggal
               </h3>
               <div class="table-responsive">
-                <!-- #fungsi untuk menampilkan Tabel Perbandingan LightGBM, MLP, dan Ensemble -->
+                <!-- #fungsi untuk menampilkan tabel perbandingan kinerja LightGBM, MLP, dan model ensemble. -->
                 <table class="table table-sm align-middle mb-0 cmp">
                   <caption class="visually-hidden">
                     Perbandingan metrik LightGBM, MLP, dan Ensemble pada data uji
@@ -278,7 +279,7 @@
               </h3>
               <p class="small text-muted mb-2"><b class="text-body">1.610</b> baris data, 14 fitur, dan 4 kategori.</p>
 
-              <!-- #fungsi untuk menampilkan Bar Komposisi Dataset per kategori -->
+              <!-- #fungsi untuk menampilkan batang komposisi dataset untuk setiap kategori. -->
               <div class="seg" role="img" aria-label="Proporsi data per kategori">
                 <i class="cat-under" style="flex-grow: 73"></i>
                 <i class="cat-normal" style="flex-grow: 658"></i>
@@ -286,7 +287,7 @@
                 <i class="cat-obese" style="flex-grow: 287"></i>
               </div>
 
-              <!-- #fungsi untuk menampilkan Legenda Komposisi Dataset berisi jumlah dan persentase -->
+              <!-- #fungsi untuk menampilkan legenda komposisi dataset yang berisi jumlah dan persentase setiap kategori. -->
               <ul class="legend list-unstyled mb-0">
                 <li class="cat-under"><span class="dot"></span><span>Underweight</span><span class="n">73</span><span class="pct">4.5%</span></li>
                 <li class="cat-normal"><span class="dot"></span><span>Normal weight</span><span class="n">658</span><span class="pct">40.9%</span></li>
@@ -299,8 +300,8 @@
             </div>
           </div>
 
-          <!-- Penjelasan arsitektur ensemble -->
-          <!-- #fungsi untuk menampilkan Kotak Penjelasan Arsitektur Ensemble beserta bobot model -->
+          <!-- Penjelasan susunan model ensemble. -->
+          <!-- #fungsi untuk menampilkan panel penjelasan arsitektur ensemble beserta bobot masing-masing model. -->
           <div class="model-info mt-4">
             <div class="model-name">
               <i class="bi bi-cpu-fill" aria-hidden="true"></i> Ensemble Model Architecture
@@ -323,15 +324,15 @@
         </div>
       </section>
 
-      <!-- ===== CARA KERJA ===== -->
-      <!-- #fungsi untuk menampilkan Judul Bagian Cara Kerja Sistem -->
+      <!-- Tahapan penggunaan sistem -->
+      <!-- #fungsi untuk menampilkan judul bagian cara kerja sistem. -->
       <h2 class="section-title" id="cara-kerja">
         <i class="bi bi-diagram-3-fill" aria-hidden="true"></i> Cara Kerja Sistem
       </h2>
-      <!-- #fungsi untuk menampilkan Tiga Kartu Langkah Cara Kerja dengan panah penghubung -->
+      <!-- #fungsi untuk menampilkan tiga kartu tahapan penggunaan sistem beserta panah penghubung. -->
       <ol class="steps row g-3 list-unstyled">
         <li class="col-md-4">
-          <!-- #fungsi untuk menampilkan Satu Kartu Langkah berisi nomor, judul, dan penjelasan -->
+          <!-- #fungsi untuk menampilkan satu kartu tahapan yang berisi nomor, judul, dan penjelasan. -->
           <div class="step-card glass glass-spot">
             <div class="step-num" aria-hidden="true">1</div>
             <h3 class="h6">Masukkan Data</h3>
@@ -354,15 +355,15 @@
         </li>
       </ol>
 
-      <!-- ===== EMPAT KATEGORI ===== -->
-      <!-- #fungsi untuk menampilkan Judul Bagian Empat Kategori Hasil -->
+      <!-- Penjelasan empat kategori hasil -->
+      <!-- #fungsi untuk menampilkan judul bagian empat kategori hasil klasifikasi. -->
       <h2 class="section-title reveal" id="kategori">
         <i class="bi bi-grid-fill" aria-hidden="true"></i> Empat Kategori Hasil
       </h2>
       <p class="text-muted reveal">Pilih kategori untuk melihat artinya. Setiap hasil selalu menyertakan peluang keempatnya.</p>
 
-      <!-- Tab kategori. Isi panel diganti oleh beranda.js -->
-      <!-- #fungsi untuk menampilkan Empat Tab Kategori yang bisa diklik atau dipilih dengan panah keyboard -->
+      <!-- Tab kategori. Konten panel diperbarui oleh beranda.js sesuai kategori yang dipilih. -->
+      <!-- #fungsi untuk menampilkan empat tab kategori yang dapat dipilih dengan klik atau tombol panah pada keyboard. -->
       <div class="row g-3 mb-3 reveal" role="tablist" aria-label="Pilih kategori">
         <div class="col-6 col-lg-3">
           <button type="button" class="cat-tab cat-under" role="tab" id="tab-under" data-key="under"
@@ -390,7 +391,7 @@
         </div>
       </div>
 
-      <!-- #fungsi untuk menampilkan Panel Penjelasan yang isinya berganti sesuai tab terpilih -->
+      <!-- #fungsi untuk menampilkan panel penjelasan yang kontennya berubah mengikuti tab kategori terpilih. -->
       <div class="cat-panel glass cat-normal reveal" id="catPanel" role="tabpanel" aria-labelledby="tab-normal">
         <h3 class="h5" id="catTitle">Normal weight</h3>
         <p id="catDesc">Berat badan berada dalam rentang yang dianggap sehat untuk tinggi badan.</p>
@@ -401,12 +402,12 @@
         </ul>
       </div>
 
-      <!-- ===== PERTANYAAN UMUM ===== -->
-      <!-- #fungsi untuk menampilkan Judul Bagian Pertanyaan yang Sering Muncul -->
+      <!-- Pertanyaan yang sering diajukan -->
+      <!-- #fungsi untuk menampilkan judul bagian pertanyaan yang sering diajukan. -->
       <h2 class="section-title reveal" id="faq-judul">
         <i class="bi bi-question-circle-fill" aria-hidden="true"></i> Pertanyaan yang Sering Muncul
       </h2>
-      <!-- #fungsi untuk menampilkan Daftar Pertanyaan Umum yang bisa dibuka dan ditutup -->
+      <!-- #fungsi untuk menampilkan daftar pertanyaan umum yang jawabannya dapat dibuka dan ditutup. -->
       <div class="accordion faq reveal" id="faq">
         <div class="accordion-item">
           <h3 class="accordion-header">
@@ -462,8 +463,8 @@
         </div>
       </div>
 
-      <!-- ===== AJAKAN BERTINDAK ===== -->
-      <!-- #fungsi untuk menampilkan Pita Ajakan Bertindak berlatar biru. Isinya menyesuaikan status login -->
+      <!-- Ajakan untuk memulai klasifikasi -->
+      <!-- #fungsi untuk menampilkan bagian ajakan memulai klasifikasi dengan latar biru. Isinya menyesuaikan status login pengguna. -->
       <section class="cta-band reveal" aria-labelledby="ctaTitle">
         <div class="row align-items-center g-3">
           <div class="col-lg">
@@ -477,11 +478,11 @@
           </div>
           <div class="col-lg-auto d-flex flex-wrap gap-2">
             {% if current_user %}
-            <!-- #fungsi untuk menampilkan Tombol Putih utama pada Pita Ajakan -->
+            <!-- #fungsi untuk menampilkan tombol utama berwarna putih pada bagian ajakan. -->
             <a class="btn btn-cta btn-lg" href="{{ url_for('main.klasifikasi') }}">
               <i class="bi bi-play-circle-fill me-1" aria-hidden="true"></i> Mulai Klasifikasi
             </a>
-            <!-- #fungsi untuk menampilkan Tombol Transparan kedua pada Pita Ajakan -->
+            <!-- #fungsi untuk menampilkan tombol kedua dengan latar transparan pada bagian ajakan. -->
             <a class="btn btn-cta-ghost btn-lg" href="{{ url_for('main.riwayat') }}">
               <i class="bi bi-clock-history me-1" aria-hidden="true"></i> Lihat Riwayat
             </a>
@@ -494,7 +495,7 @@
             </a>
             {% endif %}
           </div>
-          <!-- #fungsi untuk menampilkan Catatan kecil bahwa hasil bukan diagnosis medis -->
+          <!-- #fungsi untuk menampilkan catatan bahwa hasil klasifikasi bukan diagnosis medis. -->
           <p class="col-12 cta-note">
             <i class="bi bi-info-circle" aria-hidden="true"></i>
             Hasil bersifat indikatif dan bukan pengganti diagnosis medis.
@@ -503,7 +504,7 @@
       </section>
     </main>
 
-    <!-- #fungsi untuk menampilkan Tombol Kembali ke Atas. Muncul setelah halaman di-scroll ke bawah -->
+    <!-- #fungsi untuk menampilkan tombol kembali ke atas setelah pengguna menggulir halaman ke bawah. -->
     <button type="button" class="to-top" id="toTop" aria-label="Kembali ke atas" tabindex="-1">
       <i class="bi bi-arrow-up" aria-hidden="true"></i>
     </button>
@@ -522,6 +523,7 @@
     <!-- Widget contoh hasil dan tab kategori -->
     <script src="{{ url_for('static', filename='js/beranda.js') }}"></script>
 
+    <!-- #fungsi Script ini menampilkan bagian beranda secara bertahap saat masuk ke area layar. Jika fitur pengamatan elemen tidak tersedia, konten tetap ditampilkan. -->
     <!-- ========== OPSI A: MINI REVEAL SCRIPT ========== -->
     <script>
       (() => {

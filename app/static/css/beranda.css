@@ -1,15 +1,16 @@
-/* ==========================================================================
-   Halaman Beranda
-   Variabel seperti --sl-ink, --r-xl, --c-normal berasal dari common.css.
-   ========================================================================== */
+/* Halaman Beranda
+   Mengatur tampilan bagian pembuka, evaluasi model, tahapan penggunaan,
+   penjelasan kategori, pertanyaan umum, dan komponen pendukung.
+   Variabel warna dan ukuran utama didefinisikan di common.css.
+*/
 
 :root {
   --ease-out: cubic-bezier(0.3, 0.7, 0.2, 1); /* kurva animasi yang dipakai berulang */
 }
 
-/* ---------- HERO ---------- */
+/* ---------- Bagian pembuka ---------- */
 
-/* #fungsi untuk menampilkan Kotak Hero (kaca besar tempat judul, tombol, dan angka ringkasan) */
+/* #fungsi untuk mengatur tampilan kartu pembuka dengan efek kaca yang memuat judul, tombol, dan angka ringkasan. */
 .hero {
   position: relative; /* patokan untuk lingkaran biru dekoratif (::before) */
   overflow: hidden; /* potong lingkaran yang keluar dari kartu */
@@ -19,7 +20,7 @@
 }
 
 /* Semburat biru di pojok kanan atas */
-/* #fungsi untuk menampilkan Semburat Biru di pojok kanan atas Hero */
+/* #fungsi untuk mengatur efek semburat biru di sudut kanan atas bagian pembuka. */
 .hero::before {
   content: "";
   position: absolute;
@@ -28,23 +29,23 @@
   width: 420px;
   height: 420px;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--sl-blue) 28%, transparent), transparent 68%); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  background: radial-gradient(circle, color-mix(in srgb, var(--sl-blue) 28%, transparent), transparent 68%); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
   pointer-events: none; /* tidak menghalangi klik pada tombol di bawahnya */
 }
 
-/* #fungsi untuk menampilkan Lapisan Isi Hero agar berada di atas semburat warna */
+/* #fungsi untuk memastikan isi bagian pembuka berada di atas efek semburat warna. */
 .hero > * {
-  position: relative; /* isi hero berada DI ATAS lingkaran dekoratif */
+  position: relative; /* isi bagian pembuka berada DI ATAS lingkaran dekoratif */
 }
 
-/* #fungsi untuk menampilkan Lencana Model di atas judul Hero */
+/* #fungsi untuk mengatur tampilan label model di atas judul bagian pembuka. */
 .hero-badge {
   display: inline-flex;
   flex-direction: column;
   gap: 0.05rem;
   margin-bottom: 1.4rem;
   padding: 0.55rem 1.1rem;
-  border: 1px solid var(--glass-edge); /* #WARNA ubah di root common.css, --glass-edge (tepi kaca) */
+  border: 1px solid var(--glass-edge); /* #WARNA warna diatur melalui token --glass-edge (tepi kaca). */
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.85);
   box-shadow:
@@ -54,15 +55,15 @@
 
 .hero-badge b {
   font-size: 0.85rem;
-  color: var(--sl-ink); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  color: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
 }
 
 .hero-badge span {
   font-size: 0.74rem;
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
-/* #fungsi untuk menampilkan Judul Besar Hero beserta kata berwarna biru */
+/* #fungsi untuk mengatur tampilan judul utama bagian pembuka, termasuk kata yang diberi warna biru. */
 .hero-title {
   margin-bottom: 1.2rem;
   font-size: clamp(2.1rem, 5.2vw, 3.6rem); /* judul membesar halus mengikuti layar */
@@ -72,37 +73,37 @@
 }
 
 .hero-title .accent {
-  color: var(--sl-blue); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  color: var(--sl-blue); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
 }
 
-/* #fungsi untuk menampilkan Paragraf Pengantar di bawah judul Hero */
+/* #fungsi untuk mengatur tampilan paragraf pengantar di bawah judul utama. */
 .hero-lead {
   max-width: 38rem; /* batasi lebar agar nyaman dibaca (< 80 karakter per baris) */
   margin-bottom: 1.8rem;
   font-size: 1.02rem;
   line-height: 1.7;
-  color: #4a5163; /* #WARNA #4a5163 adalah abu teks sekunder */
+  color: #4a5163; /* #WARNA #4a5163 adalah abu teks sekunder. */
 }
 
 .hero-lead b {
   font-weight: 600;
-  color: var(--sl-ink); /* #WARNA ubah di root common.css,--sl-ink (teks gelap) */
+  color: var(--sl-ink); /* #WARNA ubah pada bagian :root di common.css,--sl-ink (teks gelap). */
 }
 
-/* ---------- Deretan angka ringkas di bawah hero ---------- */
+/* ---------- Deretan angka ringkas di bawah bagian pembuka ---------- */
 
-/* #fungsi untuk menampilkan Deretan Angka Ringkasan (akurasi, kategori, model, data uji) */
+/* #fungsi untuk mengatur tampilan angka ringkasan yang mencakup akurasi, kategori, model, dan data uji. */
 .hero-stats {
   display: flex;
   flex-wrap: wrap;
   margin-top: 2.2rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--sl-line); /* #WARNA ubah di bagian root common.css, --sl-line (garis tipis) */
+  border-top: 1px solid var(--sl-line); /* #WARNA warna diatur melalui token --sl-line (garis tipis). */
 }
 
 .hero-stats .item {
   padding: 0 1.8rem;
-  /* #WARNA ubah di root common.css, --sl-line (garis tipis) */
+  /* #WARNA warna diatur melalui token --sl-line (garis tipis). */
   border-left: 1px solid var(--sl-line); /* garis pemisah antar angka */
 }
 
@@ -115,25 +116,25 @@
   font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--sl-ink); /* #WARNA di root common.css, yaitu --sl-ink (teks gelap) */
+  color: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
   font-variant-numeric: tabular-nums; /* lebar angka sama agar tidak "goyang" saat berhitung naik */
 }
 
 .hero-stats .lbl {
   font-size: 0.76rem;
-  color: var(--sl-muted); /* #WARNA ubah di  root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
-/* ---------- Skeleton (kotak abu saat data evaluasi dimuat) ---------- */
+/* ---------- Placeholder angka evaluasi ---------- */
 
-/* #fungsi untuk menampilkan Kotak Abu Pemuat angka evaluasi. Saat ini tidak dipakai di halaman */
+/* #fungsi untuk mengatur tampilan placeholder angka evaluasi. Komponen ini belum digunakan pada halaman Beranda. */
 .skeleton-stat {
   height: 132px; /* sama dengan tinggi kartu angka asli agar layout tidak melompat */
 }
 
-/* ---------- CARA KERJA ---------- */
+/* ---------- Tahapan penggunaan sistem ---------- */
 
-/* #fungsi untuk menampilkan Kartu Langkah pada bagian Cara Kerja */
+/* #fungsi untuk mengatur tampilan kartu tahapan pada bagian Cara Kerja. */
 .step-card {
   height: 100%; /* semua kartu sama tinggi */
   padding: 1.7rem 1.4rem;
@@ -148,7 +149,7 @@
   transform: translateY(-4px); /* kartu terangkat sedikit saat disentuh kursor */
 }
 
-/* #fungsi untuk menampilkan Lingkaran Nomor Langkah */
+/* #fungsi untuk mengatur tampilan lingkaran nomor pada setiap tahapan. */
 .step-num {
   display: grid;
   place-items: center; /* angka tepat di tengah lingkaran */
@@ -156,14 +157,14 @@
   height: 48px;
   margin: 0 auto 0.95rem;
   border-radius: 50%;
-  background: var(--sl-ink); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
-  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--sl-ink) 70%, transparent); /* #WARNA ubah di root common.css, yaitu --sl-ink (teks gelap) */
+  background: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--sl-ink) 70%, transparent); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
   font-size: 1.15rem;
   font-weight: 800;
   color: #fff;
 }
 
-/* #fungsi untuk menampilkan Kartu Langkah pada bagian Cara Kerja */
+/* #fungsi untuk mengatur tampilan kartu tahapan pada bagian Cara Kerja. */
 .step-card h3 {
   margin-bottom: 0.4rem;
   font-weight: 700;
@@ -173,12 +174,12 @@
   margin: 0;
   font-size: 0.84rem;
   line-height: 1.55;
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
-/* ---------- Animasi muncul saat di-scroll (kelas .reveal diberi .in oleh beranda.js) ---------- */
+/* ---------- Animasi kemunculan bagian halaman ---------- */
 
-/* #fungsi untuk menampilkan Animasi Muncul Halus saat bagian di-scroll */
+/* #fungsi untuk mengatur animasi kemunculan bagian halaman ketika masuk ke area pandang. */
 .reveal {
   opacity: 0; /* awalnya tersembunyi */
   transform: translateY(24px); /* dan sedikit turun */
@@ -194,7 +195,7 @@
 
 /* ---------- Kalkulator BMI cepat ---------- */
 
-/* #fungsi untuk menampilkan Kalkulator BMI Cepat. Saat ini tidak dipakai di halaman */
+/* #fungsi untuk mengatur tampilan kalkulator BMI cepat. Komponen ini belum digunakan pada halaman Beranda. */
 .calc {
   margin-bottom: 2.5rem;
   padding: 1.6rem;
@@ -203,10 +204,10 @@
 
 .calc-empty {
   padding: 1.4rem;
-  border: 1px dashed var(--sl-line); /* #WARNA ubah di root common.css, --sl-line (garis tipis) */
+  border: 1px dashed var(--sl-line); /* #WARNA warna diatur melalui token --sl-line (garis tipis). */
   border-radius: var(--r-md);
   text-align: center;
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
 .calc-bmi {
@@ -217,14 +218,14 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Skala empat warna. Lebar tiap bagian mengikuti rentang BMI 15 sampai 40 */
-/* #fungsi untuk menampilkan Pengukur Warna BMI. Saat ini tidak dipakai di halaman */
+/* Skala empat warna. Lebar setiap bagian mengikuti rentang BMI 15 sampai 40. */
+/* #fungsi untuk mengatur tampilan indikator rentang BMI. Komponen ini belum digunakan pada halaman Beranda. */
 .gauge {
   position: relative;
   display: flex;
   height: 12px;
   border-radius: 99px;
-  background: var(--sl-line); /* #WARNA ubah di root common.css, --sl-line (garis tipis) */
+  background: var(--sl-line); /* #WARNA warna diatur melalui token --sl-line (garis tipis). */
 }
 
 .gauge i:nth-child(1) { width: 14%; background: var(--c-under, var(--sl-blue)); border-radius: 99px 0 0 99px; }
@@ -240,26 +241,26 @@
   width: 4px;
   height: 22px;
   border-radius: 4px;
-  background: var(--sl-ink); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  background: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
   transform: translateX(-50%);
   transition: left 0.5s var(--ease-out);
 }
 
-/* #fungsi untuk menampilkan Daftar Poin di dalam Panel Kategori */
+/* #fungsi untuk mengatur tampilan daftar poin pada panel penjelasan kategori. */
 .cat-panel ul {
   margin: 0.8rem 0 0;
   padding-left: 1.1rem;
-  color: var(--sl-ink); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  color: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
   line-height: 1.7;
 }
 
 /* ---------- Kartu kategori yang bisa diklik ---------- */
 
-/* #fungsi untuk menampilkan Kartu Tab Kategori yang bisa diklik */
+/* #fungsi untuk mengatur tampilan tombol tab kategori yang dapat dipilih. */
 .cat-tab {
   width: 100%;
   padding: 1.1rem 1rem;
-  border: 1px solid var(--glass-edge); /* #WARNA ubah di root common.css, --glass-edge (tepi kaca) */
+  border: 1px solid var(--glass-edge); /* #WARNA warna diatur melalui token --glass-edge (tepi kaca). */
   border-radius: var(--r-md);
   background: rgba(255, 255, 255, 0.7);
   text-align: left;
@@ -279,46 +280,46 @@
   height: 12px;
   margin-bottom: 0.6rem;
   border-radius: 50%;
-  /* #WARNA diatur lewat kelas cat-* di common.css */
+  /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
   background: var(--cat); /* warna diisi JS lewat variabel --cat */
 }
 
 .cat-tab b {
   display: block;
-  color: var(--sl-ink); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  color: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
 }
 
 .cat-tab small {
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
 /* kartu terpilih diberi garis berwarna sesuai kategorinya */
 .cat-tab[aria-selected="true"] {
-  border-color: var(--cat); /* #WARNA diatur lewat kelas cat-* di common.css */
-  box-shadow: 0 12px 24px -14px var(--cat); /* #WARNA diatur lewat kelas cat-* di common.css */
+  border-color: var(--cat); /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
+  box-shadow: 0 12px 24px -14px var(--cat); /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
 }
 
-/* #fungsi untuk menampilkan Panel Penjelasan Kategori */
+/* #fungsi untuk mengatur tampilan panel penjelasan kategori yang sedang dipilih. */
 .cat-panel {
   padding: 1.4rem 1.6rem;
   border-radius: var(--r-md);
-  border-left: 5px solid var(--cat, var(--sl-blue)); /* #WARNA ubah di root common.css, --cat (warna kategori dari kelas cat-under, cat-normal, cat-over, atau cat-obese), --sl-blue (biru utama) */
+  border-left: 5px solid var(--cat, var(--sl-blue)); /* #WARNA warna diatur melalui token --cat (warna kategori dari kelas cat-under, cat-normal, cat-over, atau cat-obese), --sl-blue (biru utama). */
 }
 
 .cat-panel h3 {
   margin-bottom: 0.4rem;
-  color: var(--cat); /* #WARNA diatur lewat kelas cat-* di common.css */
+  color: var(--cat); /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
 }
 
 .cat-panel p {
   margin: 0;
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
   line-height: 1.65;
 }
 
-/* ---------- Poin singkat di bawah tombol hero ---------- */
+/* ---------- Poin singkat di bawah tombol bagian pembuka ---------- */
 
-/* #fungsi untuk menampilkan Poin Singkat di bawah tombol Hero */
+/* #fungsi untuk mengatur tampilan poin informasi singkat di bawah tombol utama. */
 .hero-points {
   display: flex;
   flex-wrap: wrap;
@@ -326,7 +327,7 @@
   margin: 1.4rem 0 0;
   padding: 0;
   font-size: 0.84rem;
-  color: var(--sl-text); /* #WARNA ubah di root common.css, --sl-text (teks isi) */
+  color: var(--sl-text); /* #WARNA warna diatur melalui token --sl-text (teks isi). */
 }
 
 .hero-points li {
@@ -336,11 +337,11 @@
 }
 
 .hero-points i {
-  color: var(--c-normal); /* #WARNA ubah di root common.css, --c-normal (hijau Normal) */
+  color: var(--c-normal); /* #WARNA warna diatur melalui token --c-normal (hijau Normal). */
 }
 
 /* Semburat cyan di pojok kiri bawah. Menyeimbangkan semburat biru di kanan atas */
-/* #fungsi untuk menampilkan Semburat Cyan di pojok kiri bawah Hero */
+/* #fungsi untuk mengatur efek semburat cyan di sudut kiri bawah bagian pembuka. */
 .hero::after {
   content: "";
   position: absolute;
@@ -349,13 +350,13 @@
   width: 360px;
   height: 360px;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--c-under) 16%, transparent), transparent 68%); /* #WARNA ubah di root common.css, --c-under (cyan Underweight) */
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-under) 16%, transparent), transparent 68%); /* #WARNA warna diatur melalui token --c-under (cyan Underweight). */
   pointer-events: none;
 }
 
 /* ---------- Perbandingan model dan komposisi dataset ---------- */
 
-/* #fungsi untuk menampilkan Tabel Perbandingan LightGBM, MLP, dan Ensemble */
+/* #fungsi untuk mengatur tampilan tabel perbandingan kinerja LightGBM, MLP, dan model ensemble. */
 .cmp {
   font-variant-numeric: tabular-nums;
 }
@@ -371,31 +372,31 @@
 }
 
 .cmp td {
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
 /* Kolom ensemble diberi latar biru lembut agar jadi pusat perhatian */
 .cmp .col-ens {
-  background: color-mix(in srgb, var(--sl-blue) 7%, transparent); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  background: color-mix(in srgb, var(--sl-blue) 7%, transparent); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
 }
 
 .cmp thead .col-ens {
-  background: color-mix(in srgb, var(--sl-blue) 12%, transparent); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
-  color: var(--sl-blue-deep); /* #WARNA ubah di root common.css, --sl-blue-deep (biru tua) */
+  background: color-mix(in srgb, var(--sl-blue) 12%, transparent); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
+  color: var(--sl-blue-deep); /* #WARNA warna diatur melalui token --sl-blue-deep (biru tua). */
 }
 
 .cmp td.col-ens {
   font-weight: 600;
-  color: var(--sl-ink); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  color: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
 }
 
 .cmp td.best {
   font-weight: 800;
-  color: var(--sl-blue-deep); /* #WARNA ubah di root common.css, --sl-blue-deep (biru tua) */
+  color: var(--sl-blue-deep); /* #WARNA warna diatur melalui token --sl-blue-deep (biru tua). */
 }
 
-/* Bar komposisi. Lebar tiap segmen mengikuti flex-grow di HTML */
-/* #fungsi untuk menampilkan Bar Komposisi Dataset */
+/* Batang komposisi. Lebar setiap segmen mengikuti nilai flex-grow di HTML. */
+/* #fungsi untuk mengatur tampilan batang komposisi dataset. */
 .seg {
   display: flex;
   gap: 3px;
@@ -408,17 +409,17 @@
 .seg i {
   flex-basis: 0;
   min-width: 6px;
-  background: var(--cat); /* #WARNA diatur lewat kelas cat-* di common.css */
+  background: var(--cat); /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
 }
 
-/* #fungsi untuk menampilkan Legenda Komposisi Dataset */
+/* #fungsi untuk mengatur tampilan legenda komposisi dataset. */
 .legend li {
   display: grid;
   grid-template-columns: 0.75rem 1fr auto 3.4rem;
   align-items: center;
   gap: 0.65rem;
   padding: 0.45rem 0;
-  border-bottom: 1px solid var(--sl-line); /* #WARNA ubah di root common.css, --sl-line (garis tipis) */
+  border-bottom: 1px solid var(--sl-line); /* #WARNA warna diatur melalui token --sl-line (garis tipis). */
   font-size: 0.86rem;
 }
 
@@ -430,11 +431,11 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--cat); /* #WARNA diatur lewat kelas cat-* di common.css */
+  background: var(--cat); /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
 }
 
 .legend .n {
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
   font-variant-numeric: tabular-nums;
 }
 
@@ -446,24 +447,24 @@
 
 /* ---------- Penyempurnaan panel kategori ---------- */
 
-/* #fungsi untuk menampilkan Kartu Tab Kategori yang bisa diklik */
+/* #fungsi untuk mengatur tampilan tombol tab kategori yang dapat dipilih. */
 .cat-tab {
   cursor: pointer;
 }
 
 /* Judul diberi warna yang sedikit digelapkan agar tetap terbaca di latar putih */
-/* #fungsi untuk menampilkan Panel Penjelasan Kategori */
+/* #fungsi untuk mengatur tampilan panel penjelasan kategori yang sedang dipilih. */
 .cat-panel h3 {
-  color: color-mix(in srgb, var(--cat) 72%, var(--sl-ink)); /* #WARNA ubah di root common.css, --cat (warna kategori dari kelas cat-under, cat-normal, cat-over, atau cat-obese), --sl-ink (teks gelap) */
+  color: color-mix(in srgb, var(--cat) 72%, var(--sl-ink)); /* #WARNA warna diatur melalui token --cat (warna kategori dari kelas cat-under, cat-normal, cat-over, atau cat-obese), --sl-ink (teks gelap). */
 }
 
 .cat-panel ul li::marker {
-  color: var(--cat); /* #WARNA diatur lewat kelas cat-* di common.css */
+  color: var(--cat); /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
 }
 
 /* ---------- Pertanyaan umum ---------- */
 
-/* #fungsi untuk menampilkan Daftar Pertanyaan Umum (accordion) */
+/* #fungsi untuk mengatur tampilan daftar pertanyaan umum yang menggunakan komponen accordion. */
 .faq {
   --bs-accordion-bg: transparent;
   --bs-accordion-border-width: 0;
@@ -481,29 +482,29 @@
   overflow: hidden;
   border: 0;
   border-radius: var(--r-md) !important; /* menimpa sudut yang diatur Bootstrap per item */
-  background: var(--glass); /* #WARNA ubah di root common.css, --glass (kaca) */
-  box-shadow: var(--glass-shadow); /* #WARNA ubah di root common.css, --glass-shadow (bayangan kaca) */
+  background: var(--glass); /* #WARNA warna diatur melalui token --glass (kaca). */
+  box-shadow: var(--glass-shadow); /* #WARNA warna diatur melalui token --glass-shadow (bayangan kaca). */
 }
 
 .faq .accordion-button {
   font-weight: 600;
-  color: var(--sl-ink); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  color: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
 }
 
 .faq .accordion-button:not(.collapsed) {
-  color: var(--sl-blue); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  color: var(--sl-blue); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
   box-shadow: none;
 }
 
 .faq .accordion-body {
   padding-top: 0;
   font-size: 0.93rem;
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
-/* ---------- Pita ajakan bertindak ---------- */
+/* ---------- Ajakan untuk memulai klasifikasi ---------- */
 
-/* #fungsi untuk menampilkan Pita Ajakan Bertindak berlatar biru di dasar halaman */
+/* #fungsi untuk mengatur tampilan bagian ajakan memulai klasifikasi dengan latar biru di bagian bawah halaman. */
 .cta-band {
   position: relative;
   overflow: hidden;
@@ -511,8 +512,8 @@
   padding: clamp(1.6rem, 4vw, 2.6rem);
   border-radius: var(--r-xl);
   color: #fff;
-  background: linear-gradient(135deg, var(--sl-blue-sky) 0%, var(--sl-blue) 45%, var(--sl-blue-deep) 100%); /* #WARNA ubah di root common.css, --sl-blue-sky (biru muda), --sl-blue (biru utama), --sl-blue-deep (biru tua) */
-  /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  background: linear-gradient(135deg, var(--sl-blue-sky) 0%, var(--sl-blue) 45%, var(--sl-blue-deep) 100%); /* #WARNA warna diatur melalui token --sl-blue-sky (biru muda), --sl-blue (biru utama), --sl-blue-deep (biru tua). */
+  /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     0 30px 60px -30px color-mix(in srgb, var(--sl-blue) 70%, transparent);
@@ -559,19 +560,19 @@
   color: rgba(255, 255, 255, 0.82);
 }
 
-/* #fungsi untuk menampilkan Tombol Putih dan Tombol Transparan di dalam Pita Ajakan */
+/* #fungsi untuk mengatur tampilan tombol utama berwarna putih dan tombol kedua berlatar transparan pada bagian ajakan. */
 .btn-cta {
   border: 0;
   background: #fff;
   font-weight: 700;
-  color: var(--sl-blue-deep); /* #WARNA ubah di root common.css, --sl-blue-deep (biru tua) */
+  color: var(--sl-blue-deep); /* #WARNA warna diatur melalui token --sl-blue-deep (biru tua). */
   box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35);
 }
 
 .btn-cta:hover,
 .btn-cta:focus-visible {
   background: #fff;
-  color: var(--sl-blue); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  color: var(--sl-blue); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
   transform: translateY(-1px);
 }
 
@@ -588,10 +589,10 @@
   color: #fff;
 }
 
-/* ---------- Ilustrasi dekoratif di hero ---------- */
+/* ---------- Ilustrasi dekoratif di bagian pembuka ---------- */
 
 /* Titik kategori berputar mengelilingi ikon utama. Murni dekorasi, tanpa data */
-/* #fungsi untuk menampilkan Cincin Ilustrasi Orbit di sisi kanan Hero */
+/* #fungsi untuk mengatur tampilan ilustrasi orbit di sisi kanan bagian pembuka. */
 .orbit {
   --s: 300px; /* diameter lingkaran luar */
   position: relative;
@@ -600,28 +601,29 @@
   margin-inline: auto;
 }
 
-/* #fungsi untuk menyesuaikan Cincin Ilustrasi Orbit di sisi kanan Hero pada ukuran layar tertentu */
+/* #fungsi untuk menyesuaikan ukuran ilustrasi orbit di sisi kanan bagian pembuka pada ukuran layar tertentu. */
 @media (min-width: 1200px) {
   .orbit {
     --s: 340px;
   }
 }
 
-/* #fungsi untuk menampilkan Cincin Ilustrasi Orbit di sisi kanan Hero */
+/* #fungsi untuk mengatur tampilan ilustrasi orbit di sisi kanan bagian pembuka. */
 .orbit-ring {
   position: absolute;
   inset: 0;
-  border: 1.5px dashed color-mix(in srgb, var(--sl-blue) 28%, transparent); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  border: 1.5px dashed color-mix(in srgb, var(--sl-blue) 28%, transparent); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
   border-radius: 50%;
 }
 
 .orbit-ring--inner {
   inset: 17%;
   border-style: solid;
-  border-color: color-mix(in srgb, var(--sl-blue) 14%, transparent); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  border-color: color-mix(in srgb, var(--sl-blue) 14%, transparent); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
 }
 
-/* #fungsi untuk menampilkan Titik Kategori yang berputar di Orbit */
+/* #fungsi untuk mengatur tampilan titik kategori yang bergerak mengelilingi ilustrasi orbit. */
+/* #fungsi Memutar seluruh titik kategori mengelilingi ikon utama. Ubah 40s menjadi durasi lebih besar untuk memperlambat putaran, atau gunakan animation: none untuk menghentikannya. */
 .orbit-spin {
   position: absolute;
   inset: 0;
@@ -637,23 +639,23 @@
   height: 16px;
   margin: -8px 0 0 -8px;
   border-radius: 50%;
-  background: var(--cat); /* #WARNA diatur lewat kelas cat-* di common.css */
-  /* #WARNA diatur lewat kelas cat-* di common.css */
+  background: var(--cat); /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
+  /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
   box-shadow:
     0 0 0 6px color-mix(in srgb, var(--cat) 18%, transparent),
     0 8px 18px -4px color-mix(in srgb, var(--cat) 70%, transparent);
   transform: rotate(var(--a)) translateY(calc(var(--s) / -2));
 }
 
-/* #fungsi untuk menampilkan Ikon Jantung di tengah Orbit beserta gelombangnya */
+/* #fungsi untuk mengatur tampilan ikon jantung di tengah ilustrasi orbit beserta animasi gelombangnya. */
 .orbit-core {
   position: absolute;
   inset: 29%;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: linear-gradient(145deg, var(--sl-blue-sky), var(--sl-blue-deep)); /* #WARNA ubah di root common.css, --sl-blue-sky (biru muda), --sl-blue-deep (biru tua) */
-  /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  background: linear-gradient(145deg, var(--sl-blue-sky), var(--sl-blue-deep)); /* #WARNA warna diatur melalui token --sl-blue-sky (biru muda), --sl-blue-deep (biru tua). */
+  /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.4),
     0 30px 60px -20px color-mix(in srgb, var(--sl-blue) 70%, transparent);
@@ -662,16 +664,18 @@
 }
 
 /* Gelombang halus yang memancar dari ikon utama */
+/* #fungsi Membuat gelombang yang membesar lalu memudar di sekitar ikon jantung. Durasi 3s mengatur kecepatannya; animation: none menghentikan gelombang. */
 .orbit-core::after {
   content: "";
   position: absolute;
   inset: 0;
-  border: 2px solid color-mix(in srgb, var(--sl-blue) 35%, transparent); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  border: 2px solid color-mix(in srgb, var(--sl-blue) 35%, transparent); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
   border-radius: 50%;
   animation: orbit-pulse 3s ease-out infinite;
 }
 
-/* #fungsi untuk menampilkan Chip Melayang (Akurasi uji dan Model) di sekitar Orbit */
+/* #fungsi untuk mengatur tampilan label informasi akurasi pengujian dan model yang melayang di sekitar ilustrasi orbit. */
+/* #fungsi Menggerakkan kotak informasi akurasi dan model secara naik-turun. Durasi 6s dapat diperbesar agar gerakannya lebih lambat. */
 .orbit-chip {
   position: absolute;
   display: flex;
@@ -693,21 +697,21 @@
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: var(--sl-blue-soft); /* #WARNA ubah di root common.css, --sl-blue-soft (biru lembut) */
-  color: var(--sl-blue); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  background: var(--sl-blue-soft); /* #WARNA warna diatur melalui token --sl-blue-soft (biru lembut). */
+  color: var(--sl-blue); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
 }
 
 .orbit-chip small {
   display: block;
   line-height: 1.1;
-  color: var(--sl-muted); /* #WARNA ubah di root common.css, --sl-muted (teks redup) */
+  color: var(--sl-muted); /* #WARNA warna diatur melalui token --sl-muted (teks redup). */
 }
 
 .orbit-chip b {
   display: block;
   font-size: 0.88rem;
   white-space: nowrap;
-  color: var(--sl-ink); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  color: var(--sl-ink); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
 }
 
 .orbit-chip--a {
@@ -721,7 +725,7 @@
   animation-delay: -3s;
 }
 
-/* #fungsi untuk menampilkan Animasi Orbit (putar, gelombang, dan melayang) */
+/* #fungsi untuk mengatur animasi ilustrasi orbit, termasuk gerakan berputar, gelombang, dan melayang. */
 @keyframes orbit-spin {
   to {
     transform: rotate(360deg);
@@ -751,12 +755,12 @@
 
 /* ---------- Penghubung antar langkah cara kerja ---------- */
 
-/* #fungsi untuk menampilkan Panah Penghubung antar Kartu Langkah */
+/* #fungsi untuk mengatur tampilan panah penghubung di antara kartu tahapan. */
 .steps > li {
   position: relative;
 }
 
-/* #fungsi untuk menyesuaikan Panah Penghubung antar Kartu Langkah pada ukuran layar tertentu */
+/* #fungsi untuk menyesuaikan tampilan panah penghubung di antara kartu tahapan pada ukuran layar tertentu. */
 @media (min-width: 768px) {
   /* Panah kecil di sela dua kartu. Memakai li agar tidak bentrok dengan efek kaca di .step-card */
   .steps > li:not(:last-child)::after {
@@ -771,17 +775,17 @@
     height: 28px;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--sl-blue) 50%, transparent); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+    box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--sl-blue) 50%, transparent); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
     font-family: "bootstrap-icons";
     font-size: 0.8rem;
-    color: var(--sl-blue); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+    color: var(--sl-blue); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
     transform: translateY(-50%);
   }
 }
 
 /* ---------- Batang F1 di tabel per kategori ---------- */
 
-/* #fungsi untuk menampilkan Batang F1 pada tabel evaluasi per kategori */
+/* #fungsi untuk mengatur tampilan indikator nilai F1-score pada tabel evaluasi per kategori. */
 .f1 {
   display: flex;
   align-items: center;
@@ -794,7 +798,7 @@
   height: 8px;
   overflow: hidden;
   border-radius: 99px;
-  background: color-mix(in srgb, var(--sl-ink) 7%, transparent); /* #WARNA ubah di root common.css, --sl-ink (teks gelap) */
+  background: color-mix(in srgb, var(--sl-ink) 7%, transparent); /* #WARNA warna diatur melalui token --sl-ink (teks gelap). */
 }
 
 .f1-bar i {
@@ -802,7 +806,7 @@
   width: calc(var(--v) * 1%);
   height: 100%;
   border-radius: inherit;
-  background: var(--cat); /* #WARNA diatur lewat kelas cat-* di common.css */
+  background: var(--cat); /* #WARNA warna mengikuti kelas cat-* yang didefinisikan di common.css. */
 }
 
 .f1 b {
@@ -812,7 +816,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* #fungsi untuk menyesuaikan Batang F1 pada tabel evaluasi per kategori pada ukuran layar tertentu */
+/* #fungsi untuk menyesuaikan tampilan indikator F1-score pada ukuran layar tertentu. */
 @media (max-width: 575.98px) {
   /* Di layar sempit batang disembunyikan agar kolom F1 tidak terpotong */
   .f1 {
@@ -824,9 +828,9 @@
   }
 }
 
-/* ---------- Garis kemajuan scroll ---------- */
+/* ---------- Garis kemajuan gulir ---------- */
 
-/* #fungsi untuk menampilkan Garis Kemajuan Scroll di tepi atas layar */
+/* #fungsi untuk mengatur tampilan indikator kemajuan gulir di tepi atas layar. */
 .scroll-progress {
   position: fixed;
   inset: 0 0 auto 0;
@@ -840,12 +844,12 @@
   height: 100%;
   transform: scaleX(var(--p, 0)); /* --p diisi beranda.js, dari 0 sampai 1 */
   transform-origin: left;
-  background: linear-gradient(90deg, var(--sl-blue-sky), var(--sl-blue)); /* #WARNA garis kemajuan */
+  background: linear-gradient(90deg, var(--sl-blue-sky), var(--sl-blue)); /* #WARNA garis kemajuan. */
 }
 
 /* ---------- Tombol kembali ke atas ---------- */
 
-/* #fungsi untuk menampilkan Tombol Kembali ke Atas */
+/* #fungsi untuk mengatur tampilan tombol yang membawa pengguna kembali ke bagian atas halaman. */
 .to-top {
   position: fixed;
   right: 1.25rem;
@@ -855,13 +859,13 @@
   place-items: center;
   width: 46px;
   height: 46px;
-  border: 1px solid var(--glass-edge); /* #WARNA ubah di root common.css, --glass-edge (tepi kaca) */
+  border: 1px solid var(--glass-edge); /* #WARNA warna diatur melalui token --glass-edge (tepi kaca). */
   border-radius: 50%;
-  background: var(--glass-strong); /* #WARNA ubah di root common.css, --glass-strong (kaca pekat) */
+  background: var(--glass-strong); /* #WARNA warna diatur melalui token --glass-strong (kaca pekat). */
   backdrop-filter: blur(14px);
-  box-shadow: var(--glass-shadow); /* #WARNA ubah di root common.css, --glass-shadow (bayangan kaca) */
+  box-shadow: var(--glass-shadow); /* #WARNA warna diatur melalui token --glass-shadow (bayangan kaca). */
   font-size: 1.1rem;
-  color: var(--sl-blue); /* #WARNA ikon panah */
+  color: var(--sl-blue); /* #WARNA ikon panah. */
   opacity: 0;
   transform: translateY(12px);
   pointer-events: none;
@@ -882,14 +886,15 @@
 }
 
 .to-top:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--sl-blue) 35%, transparent); /* #WARNA ubah di root common.css, --sl-blue (biru utama) */
+  outline: 3px solid color-mix(in srgb, var(--sl-blue) 35%, transparent); /* #WARNA warna diatur melalui token --sl-blue (biru utama). */
   outline-offset: 2px;
 }
 
 /* ==========================================================================
-   Gaya di bawah ini TIDAK dipakai index.html. Disimpan karena kemungkinan dipakai
-   halaman lain (mis. klasifikasi). Cek dulu dengan pencarian "pred-" dan "bmi-value"
-   di seluruh proyek; jika tidak ditemukan di mana pun, bagian ini aman dihapus.
+   Aturan di bawah ini belum digunakan oleh index.html. Bagian ini
+   dipertahankan untuk kemungkinan digunakan pada halaman lain, misalnya
+   Klasifikasi. Sebelum menghapusnya, periksa apakah selector "pred-" dan
+   "bmi-value" masih digunakan di file lain.
    ========================================================================== */
 
 /* ---------- Widget contoh hasil prediksi ---------- */
@@ -936,7 +941,7 @@
 .pred-ring svg {
   width: 100%;
   height: 100%;
-  transform: rotate(-90deg); /* mulai gambar lingkaran dari jam 12 */
+  transform: rotate(-90deg); /* Gambar lingkaran dimulai dari posisi pukul 12. */
 }
 
 .pred-ring circle {
@@ -1018,7 +1023,7 @@
 
 .pb-fill {
   display: block;
-  width: 0; /* lebar diisi JS lalu beranimasi */
+  width: 0; /* Lebar elemen diperbarui oleh JavaScript, kemudian dianimasikan. */
   height: 100%;
   border-radius: 99px;
   background: var(--cat);
@@ -1089,8 +1094,9 @@
   }
 }
 
-/* ---------- Hormati pengguna yang mematikan animasi di pengaturan perangkatnya ---------- */
+/* ---------- Ikuti pengaturan perangkat pengguna yang membatasi gerakan animasi. ---------- */
 
+/* #fungsi Menonaktifkan gerakan dekoratif ketika pengguna memilih pengurangan animasi pada pengaturan perangkat. */
 @media (prefers-reduced-motion: reduce) {
   .orbit-spin,
   .orbit-core::after,

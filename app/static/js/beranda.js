@@ -1,19 +1,17 @@
-/* ==========================================================================
-   Beranda
-   1. Tab kategori (.cat-tab) yang mengganti isi panel penjelasan.
-   2. Garis kemajuan scroll di tepi atas layar.
-   3. Tombol kembali ke atas.
-   Gaya semua komponen ada di beranda.css.
-   ========================================================================== */
+/* Halaman Beranda
+   Mengatur pergantian panel penjelasan kategori, indikator kemajuan gulir,
+   dan tombol kembali ke atas. Tampilan komponen diatur melalui beranda.css.
+*/
 
-/* ---------- 1. Tab kategori ---------- */
+/* ---------- 1. Pergantian tab kategori ---------- */
 (() => {
   "use strict";
 
   const KEYS = ["under", "normal", "over", "obese"];
   const NAMES = { under: "Underweight", normal: "Normal weight", over: "Overweight", obese: "Obese" };
 
-  // Isi panel untuk tiap kategori. Ubah teks di sini untuk mengganti penjelasan
+  // Teks penjelasan untuk setiap kategori. Ubah bagian ini jika isi penjelasan perlu diperbarui.
+  // #fungsi Menyimpan teks penjelasan dan saran untuk setiap kategori. Objek ini menjadi sumber isi panel ketika tab kategori dipilih.
   const CATEGORIES = {
     under: {
       desc: "Berat badan berada di bawah rentang yang dianggap sehat untuk tinggi badan.",
@@ -54,18 +52,18 @@
 
   if (!panel || !tabs.length) return;
 
-  // #fungsi untuk menampilkan isi Panel Penjelasan sesuai kategori yang dipilih
+  // #fungsi untuk memperbarui panel penjelasan sesuai kategori yang dipilih pengguna.
   const select = (key) => {
     const data = CATEGORIES[key];
 
-    // Hanya tab terpilih yang bisa difokus dengan Tab. Tab lain dijangkau dengan tombol panah
+    // Hanya tab yang sedang dipilih yang dapat menerima fokus melalui tombol Tab. Tab lainnya dapat dipilih menggunakan tombol panah.
     tabs.forEach((tab) => {
       const active = tab.dataset.key === key;
       tab.setAttribute("aria-selected", String(active));
       tab.setAttribute("tabindex", active ? "0" : "-1");
     });
 
-    // #WARNA warna panel mengikuti kelas cat-* yang warnanya diatur di common.css
+    // #WARNA warna panel mengikuti kelas cat-* yang didefinisikan di common.css.
     panel.classList.remove(...KEYS.map((k) => `cat-${k}`));
     panel.classList.add(`cat-${key}`);
     panel.setAttribute("aria-labelledby", `tab-${key}`);
@@ -73,7 +71,7 @@
     document.getElementById("catTitle").textContent = NAMES[key];
     document.getElementById("catDesc").textContent = data.desc;
 
-    // textContent aman dari injeksi karena teks berasal dari konstanta di atas
+    // textContent digunakan karena teks berasal dari konstanta pada bagian atas file, sehingga tidak diperlakukan sebagai HTML.
     document.getElementById("catTips").replaceChildren(
       ...data.tips.map((text) => {
         const li = document.createElement("li");
@@ -85,7 +83,7 @@
 
   tabs.forEach((tab) => tab.addEventListener("click", () => select(tab.dataset.key)));
 
-  // #fungsi untuk memindah pilihan tab dengan panah kiri, panah kanan, Home, dan End
+  // #fungsi untuk memindahkan pilihan tab menggunakan tombol panah kiri, panah kanan, Home, dan End.
   tabs[0].closest('[role="tablist"]').addEventListener("keydown", (e) => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
 
@@ -103,21 +101,22 @@
     select(tabs[next].dataset.key);
   });
 
-  // Keadaan awal. Tab yang terpilih di HTML menjadi satu-satunya yang bisa difokus
+  // Kondisi awal. Hanya tab yang ditandai terpilih pada HTML yang dapat menerima fokus.
   select(tabs.find((tab) => tab.getAttribute("aria-selected") === "true")?.dataset.key || "normal");
 })();
 
-/* ---------- 2 dan 3. Garis kemajuan dan tombol kembali ke atas ---------- */
+/* ---------- 2 dan 3. Indikator kemajuan gulir dan tombol kembali ke atas ---------- */
 (() => {
   "use strict";
 
   const bar = document.getElementById("scrollProgress");
   const toTop = document.getElementById("toTop");
-  const SHOW_AFTER_PX = 600; // jarak scroll sebelum tombol muncul
+  // #fungsi Menentukan jarak gulir minimum sebelum tombol kembali ke atas ditampilkan. Perbesar nilai 600 agar tombol muncul lebih lambat.
+  const SHOW_AFTER_PX = 600; // Batas jarak gulir sebelum tombol ditampilkan.
 
   if (!bar && !toTop) return;
 
-  // #fungsi untuk menghitung seberapa jauh halaman sudah di-scroll lalu menampilkannya di Garis Kemajuan
+  // #fungsi untuk menghitung posisi gulir halaman dan memperbarui panjang indikator kemajuan.
   const update = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
@@ -131,7 +130,7 @@
     }
   };
 
-  // requestAnimationFrame menjaga perhitungan hanya sekali per frame saat scroll cepat
+  // requestAnimationFrame membatasi pembaruan agar perhitungan dilakukan paling banyak sekali dalam satu frame saat halaman digulir dengan cepat.
   let queued = false;
   window.addEventListener(
     "scroll",
@@ -147,7 +146,7 @@
   );
   window.addEventListener("resize", update);
 
-  // #fungsi untuk menggulir halaman kembali ke atas. Tanpa animasi bila pengguna mematikan gerak
+  // #fungsi untuk menggulir halaman kembali ke bagian atas. Animasi dinonaktifkan jika pengguna memilih pengurangan gerakan pada pengaturan perangkat.
   toTop?.addEventListener("click", () => {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
